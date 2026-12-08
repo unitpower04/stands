@@ -1,6 +1,57 @@
 {
-  "_doc": "Design je Stadion (Schlüssel = Stadion-id). Felder siehe scripts/lib/designer.mjs: n (Form 2=oval … 10=eckig), A/B (halbe Außenmaße m), height, tiers, roof (ring|dome|none), roofInset, roofOut, facade (band|full|none), facadeBand, corners (open), towers, pylons, cube, bank.",
-  "_default": {},
+  "_doc": "Grundstruktur je Stadion (Schlüssel = Stadion-id). shape \"box\": vier Tribünen stands.main/opp (Längsseiten) und endA/endB (Hintertor) als [Tiefe m, Höhe m, Dach 1/0, Längenanteil]; die größere Tribüne wird automatisch auf die Seite gelegt, wo OSM die tiefere Tribüne zeigt. corners \"closed\"|\"open\"|[4 Werte]; lights {h} = 4 Flutlichtmasten; towers/pylons. Ohne shape: runde/ovale Schüssel (n, A, B, height, roof ring|dome, facade, cube, bank). Siehe scripts/lib/designer.mjs.",
+  "_default": {
+    "shape": "box",
+    "stands": {
+      "default": [
+        18,
+        14,
+        1,
+        1
+      ]
+    },
+    "corners": "open"
+  },
+  "allianz-arena": {
+    "n": 2.2,
+    "height": 44,
+    "facade": "full",
+    "roofInset": 0.2,
+    "A": 129,
+    "B": 113,
+    "roof": "dome",
+    "roofSteps": 2,
+    "roofRise": 3
+  },
+  "bayarena": {
+    "n": 3.5,
+    "height": 26,
+    "roofOut": 10,
+    "roofInset": 0.05
+  },
+  "red-bull-arena-leipzig": {
+    "n": 2.6,
+    "height": 30,
+    "bank": {
+      "width": 30,
+      "gap": 3,
+      "height": 10
+    }
+  },
+  "deutsche-bank-park": {
+    "n": 3,
+    "height": 36,
+    "cube": {
+      "size": 7,
+      "height": 9
+    },
+    "roofInset": 0.15
+  },
+  "mhparena": {
+    "n": 4,
+    "height": 36,
+    "roofOut": 5
+  },
   "veltins-arena": {
     "n": 3.2,
     "height": 36,
@@ -16,97 +67,19 @@
     "A": 112,
     "B": 96
   },
-  "allianz-arena": {
-    "n": 2.2,
-    "height": 44,
-    "facade": "full",
-    "roofInset": 0.2,
-    "A": 129,
-    "B": 113,
-    "roof": "dome",
-    "roofSteps": 2,
-    "roofRise": 3
-  },
-  "signal-iduna-park": {
-    "n": 9,
-    "height": 38,
-    "tiers": 2,
-    "tierHeights": [
-      0.45,
-      1
+  "max-morlock-stadion": {
+    "n": 2.3,
+    "height": 22,
+    "inner": [
+      70,
+      50
     ],
-    "facade": "none",
-    "pylons": {
-      "perSide": 4,
-      "height": 62,
-      "dist": 9
-    },
-    "roofInset": 0.25,
-    "roofOut": 4
+    "roofInset": 0.25
   },
-  "deutsche-bank-park": {
-    "n": 3,
-    "height": 36,
-    "cube": {
-      "size": 7,
-      "height": 9
-    },
-    "roofInset": 0.15
-  },
-  "red-bull-arena-leipzig": {
-    "n": 2.6,
-    "height": 30,
-    "bank": {
-      "width": 30,
-      "gap": 3,
-      "height": 10
-    }
-  },
-  "rheinenergiestadion": {
-    "n": 10,
-    "height": 30,
-    "towers": {
-      "size": 10,
-      "height": 54,
-      "pos": 1.0
-    },
-    "facade": "none"
-  },
-  "alte-foersterei": {
-    "corners": "open",
-    "height": 16,
-    "tiers": 1,
-    "sides": {
-      "main": 1.3,
-      "opp": 0.85,
-      "endA": 0.8,
-      "endB": 0.8
-    }
-  },
-  "bayarena": {
-    "n": 3.5,
-    "height": 26,
-    "roofOut": 10,
-    "roofInset": 0.05
-  },
-  "weserstadion": {
-    "n": 6,
-    "height": 30,
-    "facade": "full"
-  },
-  "borussia-park": {
-    "n": 5,
-    "height": 32
-  },
-  "mhparena": {
+  "heinz-von-heiden-arena": {
     "n": 4,
-    "height": 36,
-    "roofOut": 5
-  },
-  "volksparkstadion": {
-    "n": 3.6,
-    "height": 38,
-    "roofOut": 4
+    "height": 30,
+    "roofInset": 0.0
   },
   "olympiastadion-berlin": {
     "n": 2.1,
@@ -126,37 +99,648 @@
     "roofInset": 0.55,
     "roofOut": 2
   },
-  "max-morlock-stadion": {
-    "n": 2.3,
-    "height": 22,
-    "inner": [
-      70,
-      50
-    ],
-    "roofInset": 0.25
+  "signal-iduna-park": {
+    "shape": "box",
+    "stands": {
+      "main": [
+        40,
+        40
+      ],
+      "opp": [
+        40,
+        40
+      ],
+      "endA": [
+        46,
+        40
+      ],
+      "endB": [
+        40,
+        40
+      ]
+    },
+    "corners": "closed",
+    "pylons": {
+      "perSide": 4,
+      "height": 62,
+      "dist": 4
+    }
   },
-  "volkswagen-arena": {
-    "n": 8,
-    "height": 26,
-    "facade": "full"
+  "europa-park-stadion": {
+    "shape": "box",
+    "stands": {
+      "main": [
+        30,
+        28
+      ],
+      "opp": [
+        28,
+        26
+      ],
+      "endA": [
+        28,
+        26
+      ],
+      "endB": [
+        28,
+        26
+      ]
+    },
+    "corners": "closed"
+  },
+  "mewa-arena": {
+    "shape": "box",
+    "stands": {
+      "main": [
+        26,
+        25
+      ],
+      "opp": [
+        24,
+        24
+      ],
+      "endA": [
+        24,
+        24
+      ],
+      "endB": [
+        24,
+        24
+      ]
+    },
+    "corners": "closed"
+  },
+  "borussia-park": {
+    "shape": "box",
+    "stands": {
+      "main": [
+        32,
+        31
+      ],
+      "opp": [
+        32,
+        30
+      ],
+      "endA": [
+        32,
+        30
+      ],
+      "endB": [
+        32,
+        30
+      ]
+    },
+    "corners": "closed"
+  },
+  "weserstadion": {
+    "shape": "box",
+    "stands": {
+      "main": [
+        30,
+        32
+      ],
+      "opp": [
+        28,
+        30
+      ],
+      "endA": [
+        26,
+        28
+      ],
+      "endB": [
+        26,
+        28
+      ]
+    },
+    "corners": "closed",
+    "lights": {
+      "h": 62,
+      "dist": 2
+    }
+  },
+  "wwk-arena": {
+    "shape": "box",
+    "stands": {
+      "main": [
+        26,
+        25
+      ],
+      "opp": [
+        26,
+        24
+      ],
+      "endA": [
+        24,
+        23
+      ],
+      "endB": [
+        24,
+        23
+      ]
+    },
+    "corners": "closed"
+  },
+  "snp-arena": {
+    "shape": "box",
+    "stands": {
+      "main": [
+        26,
+        25
+      ],
+      "opp": [
+        24,
+        24
+      ],
+      "endA": [
+        24,
+        23
+      ],
+      "endB": [
+        24,
+        23
+      ]
+    },
+    "corners": "closed"
+  },
+  "alte-foersterei": {
+    "shape": "box",
+    "stands": {
+      "main": [
+        22,
+        20
+      ],
+      "opp": [
+        16,
+        12
+      ],
+      "endA": [
+        16,
+        12
+      ],
+      "endB": [
+        16,
+        12
+      ]
+    },
+    "corners": "open",
+    "lights": {
+      "h": 40
+    }
+  },
+  "rheinenergiestadion": {
+    "shape": "box",
+    "stands": {
+      "main": [
+        30,
+        32
+      ],
+      "opp": [
+        30,
+        32
+      ],
+      "endA": [
+        30,
+        30
+      ],
+      "endB": [
+        30,
+        30
+      ]
+    },
+    "corners": "closed",
+    "towers": {
+      "size": 10,
+      "height": 52
+    }
+  },
+  "volksparkstadion": {
+    "shape": "box",
+    "stands": {
+      "main": [
+        34,
+        37
+      ],
+      "opp": [
+        34,
+        36
+      ],
+      "endA": [
+        34,
+        36
+      ],
+      "endB": [
+        34,
+        36
+      ]
+    },
+    "corners": "closed"
+  },
+  "home-deluxe-arena": {
+    "shape": "box",
+    "stands": {
+      "main": [
+        20,
+        18
+      ],
+      "opp": [
+        16,
+        16
+      ],
+      "endA": [
+        16,
+        15
+      ],
+      "endB": [
+        16,
+        15
+      ]
+    },
+    "corners": "open"
+  },
+  "ursapharm-arena": {
+    "shape": "box",
+    "stands": {
+      "main": [
+        18,
+        15
+      ],
+      "opp": [
+        14,
+        10
+      ],
+      "endA": [
+        10,
+        6,
+        0
+      ],
+      "endB": [
+        10,
+        6,
+        0
+      ]
+    },
+    "corners": "open",
+    "lights": {
+      "h": 35
+    }
+  },
+  "voith-arena": {
+    "shape": "box",
+    "stands": {
+      "main": [
+        20,
+        18
+      ],
+      "opp": [
+        16,
+        15
+      ],
+      "endA": [
+        14,
+        14
+      ],
+      "endB": [
+        14,
+        14
+      ]
+    },
+    "corners": "closed"
   },
   "fritz-walter-stadion": {
-    "n": 9,
-    "height": 34,
-    "tiers": 2
+    "shape": "box",
+    "stands": {
+      "main": [
+        34,
+        36
+      ],
+      "opp": [
+        32,
+        32
+      ],
+      "endA": [
+        28,
+        28
+      ],
+      "endB": [
+        28,
+        28
+      ]
+    },
+    "corners": "closed"
   },
-  "heinz-von-heiden-arena": {
-    "n": 4,
-    "height": 30,
-    "roofInset": 0.0
+  "avnet-arena": {
+    "shape": "box",
+    "stands": {
+      "main": [
+        22,
+        21
+      ],
+      "opp": [
+        22,
+        20
+      ],
+      "endA": [
+        20,
+        20
+      ],
+      "endB": [
+        20,
+        20
+      ]
+    },
+    "corners": "closed"
+  },
+  "schuecoarena": {
+    "shape": "box",
+    "stands": {
+      "main": [
+        30,
+        26
+      ],
+      "opp": [
+        22,
+        20
+      ],
+      "endA": [
+        24,
+        22
+      ],
+      "endB": [
+        22,
+        20
+      ]
+    },
+    "corners": "closed"
+  },
+  "rudolf-harbig-stadion": {
+    "shape": "box",
+    "stands": {
+      "main": [
+        26,
+        26
+      ],
+      "opp": [
+        24,
+        24
+      ],
+      "endA": [
+        24,
+        24
+      ],
+      "endB": [
+        24,
+        24
+      ]
+    },
+    "corners": "closed"
+  },
+  "eintracht-stadion": {
+    "shape": "box",
+    "stands": {
+      "main": [
+        26,
+        22
+      ],
+      "opp": [
+        22,
+        18
+      ],
+      "endA": [
+        22,
+        16
+      ],
+      "endB": [
+        22,
+        16
+      ]
+    },
+    "corners": "open",
+    "gap": [
+      13,
+      10
+    ],
+    "lights": {
+      "h": 50
+    }
   },
   "leag-energie-stadion": {
+    "shape": "box",
+    "stands": {
+      "main": [
+        20,
+        16
+      ],
+      "opp": [
+        16,
+        10,
+        0
+      ],
+      "endA": [
+        16,
+        8,
+        0
+      ],
+      "endB": [
+        16,
+        8,
+        0
+      ]
+    },
     "corners": "open",
-    "height": 15,
-    "tiers": 1
+    "lights": {
+      "h": 45
+    }
   },
   "millerntor-stadion": {
-    "n": 8,
-    "height": 22
+    "shape": "box",
+    "stands": {
+      "main": [
+        22,
+        20
+      ],
+      "opp": [
+        22,
+        20
+      ],
+      "endA": [
+        20,
+        18
+      ],
+      "endB": [
+        20,
+        18
+      ]
+    },
+    "corners": "closed",
+    "lights": {
+      "h": 42
+    }
+  },
+  "holstein-stadion": {
+    "shape": "box",
+    "stands": {
+      "main": [
+        16,
+        14
+      ],
+      "opp": [
+        14,
+        12
+      ],
+      "endA": [
+        12,
+        10
+      ],
+      "endB": [
+        10,
+        6,
+        0
+      ]
+    },
+    "corners": "open",
+    "lights": {
+      "h": 35
+    }
+  },
+  "wildparkstadion": {
+    "shape": "box",
+    "stands": {
+      "main": [
+        28,
+        26
+      ],
+      "opp": [
+        26,
+        24
+      ],
+      "endA": [
+        26,
+        24
+      ],
+      "endB": [
+        26,
+        24
+      ]
+    },
+    "corners": "closed"
+  },
+  "sportpark-ronhof": {
+    "shape": "box",
+    "stands": {
+      "main": [
+        22,
+        18
+      ],
+      "opp": [
+        14,
+        10
+      ],
+      "endA": [
+        14,
+        12
+      ],
+      "endB": [
+        14,
+        10
+      ]
+    },
+    "corners": "open",
+    "lights": {
+      "h": 38
+    }
+  },
+  "boellenfalltor": {
+    "shape": "box",
+    "stands": {
+      "main": [
+        26,
+        22
+      ],
+      "opp": [
+        18,
+        15
+      ],
+      "endA": [
+        16,
+        12
+      ],
+      "endB": [
+        12,
+        8
+      ]
+    },
+    "corners": "open",
+    "lights": {
+      "h": 45
+    }
+  },
+  "vonovia-ruhrstadion": {
+    "shape": "box",
+    "stands": {
+      "main": [
+        22,
+        20
+      ],
+      "opp": [
+        22,
+        20
+      ],
+      "endA": [
+        22,
+        19
+      ],
+      "endB": [
+        22,
+        19
+      ]
+    },
+    "corners": "closed"
+  },
+  "bremer-bruecke": {
+    "shape": "box",
+    "stands": {
+      "main": [
+        16,
+        14
+      ],
+      "opp": [
+        16,
+        12
+      ],
+      "endA": [
+        14,
+        10
+      ],
+      "endB": [
+        12,
+        9
+      ]
+    },
+    "corners": "open",
+    "lights": {
+      "h": 38
+    }
+  },
+  "volkswagen-arena": {
+    "shape": "box",
+    "stands": {
+      "main": [
+        26,
+        25
+      ],
+      "opp": [
+        26,
+        24
+      ],
+      "endA": [
+        26,
+        24
+      ],
+      "endB": [
+        26,
+        24
+      ]
+    },
+    "corners": "closed"
   }
 }

@@ -114,6 +114,8 @@ export function designStadium(p, d = {}) {
       properties: { k, h: Math.round(h * 10) / 10, b: Math.round(b * 10) / 10 },
     });
 
+  if (d.shape === "box") return designBox(d, add, out);
+
   // --- Maße ---
   const L = d.pitch?.[0] ?? 105;
   const W = d.pitch?.[1] ?? 68;
@@ -241,5 +243,133 @@ export function designStadium(p, d = {}) {
     add("bank", [shape(1, d.bank.width ?? 26), reverse(shape(1, d.bank.gap ?? 4))], d.bank.height ?? 9);
   }
 
+  return out;
+}
+
+/**
+ * Eckiges Stadion aus vier einzelnen Tribünen (Grundstruktur wie bei den meisten deutschen Fußballstadien).
+ * d.stands: { main, opp, endA, endB } je [Tiefe m, Höhe m, Dach? (1/0), Länge-Anteil] – main/opp = Längsseiten, endA/endB = Kurven/Hintertor.
+ * d.corners: "closed" | "open" | [mainA, mainB, oppA, oppB] (true = Ecke geschlossen)
+ * d.lights: { h, dist } – vier Flutlichtmasten in den Ecken
+ */
+function designBox(d, add, out) {
+  const L = d.pitch?.[0] ?? 105;
+  const W = d.pitch?.[1] ?? 68;
+  const ge = d.gap?.[0] ?? 9; // Abstand Torlinie → Tribüne
+  const gs = d.gap?.[1] ?? 7; // Abstand Seitenlinie → Tribüne
+  const X = L / 2 + ge;
+  const Y = W / 2 + gs;
+  const def = d.stands?.default ?? [20, 16, 1, 1];
+  const norm = (v) => {
+    const a = v ?? def;
+    return { d: a[0], h: a[1], roof: (a[2] ?? 1) === 1, len: a[3] ?? 1 };
+  };
+  const S = { main: norm(d.stands?.main), opp: norm(d.stands?.opp), endA: norm(d.stands?.endA), endB: norm(d.stands?.endB) };
+
+  // Rasen mit Streifen
+  const stripes = 12;
+  for (let i = 0; i < stripes; i++) {
+    const x0 = -L / 2 + (L / stripes) * i;
+    add(i % 2 ? "pitch2" : "pitch", [rect(x0, -W / 2, x0 + L / stripes, W / 2)], 0.35);
+  }
+
+  // Ein Tribünenblock: Rechteck mit Richtung zum Feld (axis: "y+" = Tribüne liegt bei +y, wächst nach außen)
+  // u0..u1 = Ausdehnung entlang der Tribüne, v0 = Innenkante, dep = Tiefe
+  const block = (axis, u0, u1, v0, dep, h, roof) => {
+    const sgn = axis[1] === "+" ? 1 : -1;
+    const r = (t0, t1) => {
+      const a = v0 + dep * t0;
+      const b = v0 + dep * t1;
+      return axis[0] === "y"
+        ? rect(u0, Math.min(sgn * a, sgn * b), u1, Math.max(sgn * a, sgn * b))
+        : rect(Math.min(sgn * a, sgn * b), u0, Math.max(sgn * a, sgn * b), u1);
+    };
+    const top = roof ? h * 0.86 : h;
+    // Ränge: unten flach, nach hinten ansteigend (3 Stufen)
+    add("stand", [r(0, 0.34)], top * 0.34);
+    add("stand", [r(0.34, 0.67)], top * 0.67);
+    add("stand", [r(0.67, 0.97)], top);
+    add("facade", [r(0.97, 1)], top * 0.98, top * 0.25);
+    if (roof) add("roof", [r(0.12, 1.01)], h, h - 1.4);
+  };
+
+  const len = (s, half) => half * s.len;
+  // Längsseiten
+  if (S.main.h > 0) block("y+", -len(S.main, X), len(S.main, X), Y, S.main.d, S.main.h, S.main.roof);
+  if (S.opp.h > 0) block("y-", -len(S.opp, X), len(S.opp, X), Y, S.opp.d, S.opp.h, S.opp.roof);
+  // Hintertor
+  if (S.endA.h > 0) block("x+", -len(S.endA, Y), len(S.endA, Y), X, S.endA.d, S.endA.h, S.endA.roof);
+  if (S.endB.h > 0) block("x-", -len(S.endB, Y), len(S.endB, Y), X, S.endB.d, S.endB.h, S.endB.roof);
+
+  // Ecken
+  const c = d.corners === "closed" ? [1, 1, 1, 1] : Array.isArray(d.corners) ? d.corners : [0, 0, 0, 0];
+  const corners = [
+    [S.main, S.endA, 1, 1],
+    [S.main, S.endB, -1, 1],
+    [S.opp, S.endA, 1, -1],
+    [S.opp, S.endB, -1, -1],
+  ];
+  corners.forEach(([side, end, sx, sy], i) => {
+    if (!c[i] || side.h <= 0 || end.h <= 0) return;
+    const h = Math.min(side.h, end.h);
+    const x0 = sx * X;
+    const x1 = sx * (X + end.d);
+    const y0 = sy * Y;
+    const y1 = sy * (Y + side.d);
+    const R = (t0, t1) => rect(Math.min(x0 + (x1 - x0) * t0, x0 + (x1 - x0) * t1), Math.min(y0 + (y1 - y0) * t0, y0 + (y1 - y0) * t1), Math.max(x0 + (x1 - x0) * t0, x0 + (x1 - x0) * t1), Math.max(y0 + (y1 - y0) * t0, y0 + (y1 - y0) * t1));
+    const roof = side.roof && end.roof;
+    const top = roof ? h * 0.86 : h;
+    add("stand", [R(0, 0.5)], top * 0.5);
+    add("stand", [R(0.5, 1)], top);
+    if (roof) add("roof", [R(-0.05, 1)], h, h - 1.4);
+  });
+
+  // Flutlichtmasten in den Ecken
+  if (d.lights) {
+    const h = d.lights.h ?? 40;
+    const dist = d.lights.dist ?? 6;
+    for (const [sx, sy, side, end] of [
+      [1, 1, S.main, S.endA],
+      [-1, 1, S.main, S.endB],
+      [1, -1, S.opp, S.endA],
+      [-1, -1, S.opp, S.endB],
+    ]) {
+      const x = sx * (X + Math.max(end.d * 0.35, 4) + dist);
+      const y = sy * (Y + Math.max(side.d * 0.35, 4) + dist);
+      add("mast", [rect(x - 0.9, y - 0.9, x + 0.9, y + 0.9)], h);
+      // Lampenfeld oben, leicht zum Feld hin versetzt
+      const lx = x - sx * 1.5;
+      const ly = y - sy * 1.5;
+      add("lamp", [rect(lx - 3.2, ly - 3.2, lx + 3.2, ly + 3.2)], h + 1, h - 4);
+    }
+  }
+
+  // Extras auch für eckige Stadien
+  if (d.towers) {
+    const size = d.towers.size ?? 9;
+    for (const [sx, sy] of [
+      [1, 1],
+      [1, -1],
+      [-1, 1],
+      [-1, -1],
+    ]) {
+      const x = sx * (X + (sx > 0 ? S.endA : S.endB).d);
+      const y = sy * (Y + (sy > 0 ? S.main : S.opp).d);
+      add("tower", [rect(x - size / 2, y - size / 2, x + size / 2, y + size / 2)], d.towers.height ?? 50);
+    }
+  }
+  if (d.pylons) {
+    const per = d.pylons.perSide ?? 4;
+    for (const [sy, side] of [
+      [1, S.main],
+      [-1, S.opp],
+    ]) {
+      for (let i = 0; i < per; i++) {
+        const x = -X * 0.85 + ((X * 1.7) / (per - 1 || 1)) * i;
+        const y = sy * (Y + side.d + (d.pylons.dist ?? 6));
+        add("pylon", [rect(x - 1.6, y - 1.6, x + 1.6, y + 1.6)], d.pylons.height ?? 60);
+      }
+    }
+  }
   return out;
 }

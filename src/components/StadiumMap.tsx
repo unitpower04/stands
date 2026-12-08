@@ -20,6 +20,8 @@ const GREY: Palette = {
   pylon: "#c9ced3",
   cube: "#3a4047",
   bank: "#6e757c",
+  mast: "#8d949c",
+  lamp: "#e9ecef",
 };
 const DE_BOUNDS: [[number, number], [number, number]] = [
   [5.6, 47.2],
@@ -65,6 +67,8 @@ function colorsFor(clubs: Club[] | undefined): Palette {
     pylon: lighten(accent, 0.1),
     cube: "#20252b",
     bank: "#5d8a3e",
+    mast: "#b9bec4",
+    lamp: "#fffbe6",
   };
 }
 

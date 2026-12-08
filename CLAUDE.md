@@ -17,10 +17,10 @@ Daten-Skripte in der Sandbox mit `NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/root
 ## Daten-Pipeline (neue Liga/Stadien)
 1. `data/<liga>.json` anlegen (vorhanden: `bundesliga.json`, `2bundesliga.json`) (Format wie `data/bundesliga.json`: Liga + Vereine mit `openligadb_id`, Farben, Stadion-`id` + deutschem Wikipedia-Titel `dewiki`).
 2. `npm run data:wikidata -- data/<liga>.json` (WDQS drosselt zeitweise auf 1 Anfrage/min – Skript wartet).
-3. `npm run data:build -- data/<liga>.json` → stilisierte Modelle ("Lego-Prinzip", `scripts/lib/designer.mjs`): OSM (Overpass, Cache `data/raw/osm/`) liefert nur Lage, Ausrichtung, Umriss, Höhe; Erkennungsmerkmale je Stadion in `data/stadium-designs.json` (Form `n`, Kuppeldach, Pylonen, Ecktürme, Videowürfel, Wall, offene Ecken …). Fehlende Fakten per `data/stadium-overrides.json` (lat/lng, name, capacity, opened …).
+3. `npm run data:build -- data/<liga>.json` → stilisierte Modelle ("Lego-Prinzip", `scripts/lib/designer.mjs`): OSM (Overpass, Cache `data/raw/osm/`) liefert nur Lage, Ausrichtung, Umriss, Höhe; Grundstruktur je Stadion in `data/stadium-designs.json`: meist `shape: "box"` = vier Tribünen mit [Tiefe, Höhe, Dach, Länge], Ecken offen/zu, Flutlichtmasten (`lights`); die größere Tribüne legt der Build per OSM-Tiefe auf die richtige Seite. Runde Schüsseln ohne `shape` (Form `n`, Kuppeldach, Videowürfel, Wall …). Stadien ohne Eintrag bekommen `_default`. Hilfe: `node scripts/analyze-stands.mjs data/stadiums/<liga>.json <id>` zeigt OSM-Gebäude je Seite. Fehlende Fakten per `data/stadium-overrides.json` (lat/lng, name, capacity, opened …).
 4. Modelle prüfen (Screenshots: Karte mit `?stadion=<id>` öffnen). `model_source: generated` = Ersatzmodell.
 5. `npm run data:import -- data/<liga>.json`.
-Modell-Features: `{k: pitch|pitch2|stand|roof|facade|tower|pylon|cube|bank, h, b}` – Farben (grau / Vereinsfarben) in `StadiumMap.tsx` (Höhe/Basis in m). Stadion-IDs und Vereins-IDs sind stabile Slugs – nie ändern (Besuche verweisen darauf).
+Modell-Features: `{k: pitch|pitch2|stand|roof|facade|tower|pylon|cube|bank|mast|lamp, h, b}` – Farben (grau / Vereinsfarben) in `StadiumMap.tsx` (Höhe/Basis in m). Stadion-IDs und Vereins-IDs sind stabile Slugs – nie ändern (Besuche verweisen darauf).
 
 ## Datenbank (`supabase/migrations`, per Supabase-MCP eingespielt)
 - Stammdaten: `leagues`, `stadiums` (inkl. `model` jsonb), `clubs` – öffentlich lesbar, Schreiben nur über `import_catalog(secret, payload)` (Schlüssel in `private.settings`, lokal `.env.local` → `IMPORT_SECRET`).

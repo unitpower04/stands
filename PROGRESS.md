@@ -16,6 +16,10 @@
   ✓ entfernt wieder, Toast mit „Rückgängig“/„Zur Karte“, Saison per Pfeil wechseln (Verein bleibt).
 - 2. Bundesliga 2026/27: 18 Vereine + Stadien.
 
+## Phase 3 – Grundstruktur der Stadien (08.12.2026) ✅
+- Modelle zeigen jetzt die echte Grundstruktur statt Einheitsoval: eckig mit vier einzelnen Tribünen (eigene Tiefe/Höhe/Dach), Ecken offen oder geschlossen,
+  Flutlichtmasten (z. B. Darmstadt, Millerntor, Bremen, Bremer Brücke, Alte Försterei). Runde Schüsseln nur, wo das Stadion rund ist (Olympiastadion, Allianz, Veltins …).
+
 ## Offen / nächste Schritte
 - Feedback zur Optik einholen, dann 2. Bundesliga, 3. Liga, Regionalligen (4.), Oberligen (5.), 6. Liga; danach international.
   - Ab 4. Liga liefert OpenLigaDB kaum Daten → Spiele manuell oder andere Quelle; Stadionliste aus Wikidata/OSM.

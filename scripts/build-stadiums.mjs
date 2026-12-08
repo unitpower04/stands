@@ -74,6 +74,7 @@ async function fetchOsm(id, lat, lng) {
       if (!res.ok || !txt.startsWith("{")) throw new Error(`HTTP ${res.status}`);
       const json = JSON.parse(txt);
       fs.writeFileSync(file, JSON.stringify(json));
+      await sleep(1500); // Overpass schonen
       return json;
     } catch (e) {
       console.warn(`  Overpass ${id} Versuch ${i + 1}: ${e.message}`);
@@ -176,6 +177,46 @@ function round(geom) {
 }
 
 
+// Größte Tribünentiefe je Spielfeldseite laut OSM (nur längere Gebäude)
+function sideDepths(feats, frame) {
+  const L = 52.5;
+  const W = 34;
+  const out = { main: 0, opp: 0, endA: 0, endB: 0 };
+  for (const f of feats) {
+    const t = f.properties;
+    if (!(t.building || t["building:part"]) || f.geometry.type !== "Polygon") continue;
+    const pts = f.geometry.coordinates[0].map(frame.toLocal);
+    const cx = pts.reduce((a, p) => a + p[0], 0) / pts.length;
+    const cy = pts.reduce((a, p) => a + p[1], 0) / pts.length;
+    if (Math.abs(cx) > L + 70 || Math.abs(cy) > W + 70 || (Math.abs(cx) < L && Math.abs(cy) < W)) continue;
+    const dx = Math.abs(cx) - L;
+    const dy = Math.abs(cy) - W;
+    if (dx > 8 && dy > 8) continue;
+    const end = dx > dy;
+    const span = end ? Math.max(...pts.map((p) => p[1])) - Math.min(...pts.map((p) => p[1])) : Math.max(...pts.map((p) => p[0])) - Math.min(...pts.map((p) => p[0]));
+    if (span < 30) continue;
+    const depth = end ? Math.max(...pts.map((p) => Math.abs(p[0]))) - L : Math.max(...pts.map((p) => Math.abs(p[1]))) - W;
+    if (depth > 70) continue;
+    const k = end ? (cx > 0 ? "endA" : "endB") : cy > 0 ? "main" : "opp";
+    out[k] = Math.max(out[k], depth);
+  }
+  return out;
+}
+
+// Größere Tribüne laut Design auf die Seite legen, auf der OSM die tiefere Tribüne zeigt
+function orientStands(design, osm) {
+  const st = { ...design.stands };
+  const size = (v) => (v ? v[0] * v[1] : 0);
+  const swap = (a, b) => {
+    if (Math.abs(osm[a] - osm[b]) < 3 || size(st[a]) === size(st[b])) return;
+    if (size(st[a]) > size(st[b]) !== osm[a] > osm[b]) [st[a], st[b]] = [st[b], st[a]];
+  };
+  swap("main", "opp");
+  swap("endA", "endB");
+  if (process.env.DEBUG) console.log("  osm-Tiefen", osm);
+  return { ...design, stands: st };
+}
+
 function buildModel(osm, center, capacity, design = {}) {
   const feats = osm.elements.map(elementToFeature).filter(Boolean);
   const centerPt = turf.point(center);
@@ -251,6 +292,7 @@ function buildModel(osm, center, capacity, design = {}) {
     if (hs.length) osmHeight = Math.max(...hs);
   }
   const source = envelope ? "osm" : "generated";
+  if (design.shape === "box" && design.stands) design = orientStands(design, sideDepths(feats, frame));
   const out = designStadium({ center: pitchCenter, bearing: rect.bearing, capacity, outline, osmHeight, pitchSize: [rect.length, rect.width] }, design);
   if (process.env.DEBUG) console.log("  outline", outline, "osmHeight", osmHeight);
 
@@ -276,7 +318,7 @@ for (const club of cfg.clubs) {
   }
   process.stdout.write(`${st.id} … `);
   const osm = await fetchOsm(st.id, info.lat, info.lng);
-  const m = buildModel(osm, [info.lng, info.lat], info.capacity, { ...(designs._default || {}), ...(designs[st.id] || {}) });
+  const m = buildModel(osm, [info.lng, info.lat], info.capacity, designs[st.id] || designs._default || {});
   console.log(`${m.source}, ${m.model.features.length} Bauteile`);
   result.push({
     id: st.id,
@@ -300,7 +342,6 @@ for (const club of cfg.clubs) {
     model_source: m.source,
     model: m.model,
   });
-  await sleep(1500);
 }
 
 const outFile = path.join(ROOT, "data/stadiums", `${cfg.league.id}.json`);
