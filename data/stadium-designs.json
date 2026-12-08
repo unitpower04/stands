@@ -1,0 +1,162 @@
+{
+  "_doc": "Design je Stadion (Schlüssel = Stadion-id). Felder siehe scripts/lib/designer.mjs: n (Form 2=oval … 10=eckig), A/B (halbe Außenmaße m), height, tiers, roof (ring|dome|none), roofInset, roofOut, facade (band|full|none), facadeBand, corners (open), towers, pylons, cube, bank.",
+  "_default": {},
+  "veltins-arena": {
+    "n": 3.2,
+    "height": 36,
+    "tiers": 2,
+    "roof": "dome",
+    "roofSteps": 4,
+    "roofRise": 12,
+    "roofInset": 0.15,
+    "facadeBand": [
+      0.3,
+      0.62
+    ],
+    "A": 112,
+    "B": 96
+  },
+  "allianz-arena": {
+    "n": 2.2,
+    "height": 44,
+    "facade": "full",
+    "roofInset": 0.2,
+    "A": 129,
+    "B": 113,
+    "roof": "dome",
+    "roofSteps": 2,
+    "roofRise": 3
+  },
+  "signal-iduna-park": {
+    "n": 9,
+    "height": 38,
+    "tiers": 2,
+    "tierHeights": [
+      0.45,
+      1
+    ],
+    "facade": "none",
+    "pylons": {
+      "perSide": 4,
+      "height": 62,
+      "dist": 9
+    },
+    "roofInset": 0.25,
+    "roofOut": 4
+  },
+  "deutsche-bank-park": {
+    "n": 3,
+    "height": 36,
+    "cube": {
+      "size": 7,
+      "height": 9
+    },
+    "roofInset": 0.15
+  },
+  "red-bull-arena-leipzig": {
+    "n": 2.6,
+    "height": 30,
+    "bank": {
+      "width": 30,
+      "gap": 3,
+      "height": 10
+    }
+  },
+  "rheinenergiestadion": {
+    "n": 10,
+    "height": 30,
+    "towers": {
+      "size": 10,
+      "height": 54,
+      "pos": 1.0
+    },
+    "facade": "none"
+  },
+  "alte-foersterei": {
+    "corners": "open",
+    "height": 16,
+    "tiers": 1,
+    "sides": {
+      "main": 1.3,
+      "opp": 0.85,
+      "endA": 0.8,
+      "endB": 0.8
+    }
+  },
+  "bayarena": {
+    "n": 3.5,
+    "height": 26,
+    "roofOut": 10,
+    "roofInset": 0.05
+  },
+  "weserstadion": {
+    "n": 6,
+    "height": 30,
+    "facade": "full"
+  },
+  "borussia-park": {
+    "n": 5,
+    "height": 32
+  },
+  "mhparena": {
+    "n": 4,
+    "height": 36,
+    "roofOut": 5
+  },
+  "volksparkstadion": {
+    "n": 3.6,
+    "height": 38,
+    "roofOut": 4
+  },
+  "olympiastadion-berlin": {
+    "n": 2.1,
+    "A": 150,
+    "B": 118,
+    "inner": [
+      78,
+      56
+    ],
+    "height": 20,
+    "tiers": 2,
+    "tierHeights": [
+      0.55,
+      1
+    ],
+    "facade": "none",
+    "roofInset": 0.55,
+    "roofOut": 2
+  },
+  "max-morlock-stadion": {
+    "n": 2.3,
+    "height": 22,
+    "inner": [
+      70,
+      50
+    ],
+    "roofInset": 0.25
+  },
+  "volkswagen-arena": {
+    "n": 8,
+    "height": 26,
+    "facade": "full"
+  },
+  "fritz-walter-stadion": {
+    "n": 9,
+    "height": 34,
+    "tiers": 2
+  },
+  "heinz-von-heiden-arena": {
+    "n": 4,
+    "height": 30,
+    "roofInset": 0.0
+  },
+  "leag-energie-stadion": {
+    "corners": "open",
+    "height": 15,
+    "tiers": 1
+  },
+  "millerntor-stadion": {
+    "n": 8,
+    "height": 22
+  }
+}

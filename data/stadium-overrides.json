@@ -10,5 +10,12 @@
   },
   "europa-park-stadion": {
     "opened": 2021
+  },
+  "schuecoarena": {
+    "name": "SchücoArena",
+    "lat": 52.0316,
+    "lng": 8.5166,
+    "capacity": 26515,
+    "opened": 1926
   }
 }

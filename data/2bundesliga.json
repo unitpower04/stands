@@ -1,0 +1,282 @@
+{
+  "league": {
+    "id": "de-bl2",
+    "name": "2. Bundesliga",
+    "country": "DE",
+    "level": 2,
+    "openligadb": "bl2",
+    "season": 2026
+  },
+  "clubs": [
+    {
+      "id": "heidenheim",
+      "openligadb_id": 199,
+      "name": "1. FC Heidenheim 1846",
+      "short": "Heidenheim",
+      "city": "Heidenheim",
+      "colors": [
+        "#E30613",
+        "#003B79"
+      ],
+      "stadium": {
+        "id": "voith-arena",
+        "dewiki": "Voith-Arena"
+      }
+    },
+    {
+      "id": "fck",
+      "openligadb_id": 76,
+      "name": "1. FC Kaiserslautern",
+      "short": "Kaiserslautern",
+      "city": "Kaiserslautern",
+      "colors": [
+        "#C8102E",
+        "#FFFFFF"
+      ],
+      "stadium": {
+        "id": "fritz-walter-stadion",
+        "dewiki": "Fritz-Walter-Stadion"
+      }
+    },
+    {
+      "id": "fc-magdeburg",
+      "openligadb_id": 78,
+      "name": "1. FC Magdeburg",
+      "short": "Magdeburg",
+      "city": "Magdeburg",
+      "colors": [
+        "#0057A8",
+        "#FFFFFF"
+      ],
+      "stadium": {
+        "id": "avnet-arena",
+        "dewiki": "Avnet Arena"
+      }
+    },
+    {
+      "id": "fc-nuernberg",
+      "openligadb_id": 79,
+      "name": "1. FC Nürnberg",
+      "short": "Nürnberg",
+      "city": "Nürnberg",
+      "colors": [
+        "#9B1B30",
+        "#1A1A1A"
+      ],
+      "stadium": {
+        "id": "max-morlock-stadion",
+        "dewiki": "Max-Morlock-Stadion"
+      }
+    },
+    {
+      "id": "arminia-bielefeld",
+      "openligadb_id": 83,
+      "name": "DSC Arminia Bielefeld",
+      "short": "Bielefeld",
+      "city": "Bielefeld",
+      "colors": [
+        "#004E95",
+        "#1A1A1A"
+      ],
+      "stadium": {
+        "id": "schuecoarena",
+        "dewiki": "Bielefelder Alm"
+      }
+    },
+    {
+      "id": "dynamo-dresden",
+      "openligadb_id": 177,
+      "name": "Dynamo Dresden",
+      "short": "Dresden",
+      "city": "Dresden",
+      "colors": [
+        "#FDD400",
+        "#1A1A1A"
+      ],
+      "stadium": {
+        "id": "rudolf-harbig-stadion",
+        "dewiki": "Rudolf-Harbig-Stadion"
+      }
+    },
+    {
+      "id": "eintracht-braunschweig",
+      "openligadb_id": 74,
+      "name": "Eintracht Braunschweig",
+      "short": "Braunschweig",
+      "city": "Braunschweig",
+      "colors": [
+        "#FFD200",
+        "#1C3F94"
+      ],
+      "stadium": {
+        "id": "eintracht-stadion",
+        "dewiki": "Eintracht-Stadion"
+      }
+    },
+    {
+      "id": "energie-cottbus",
+      "openligadb_id": 93,
+      "name": "Energie Cottbus",
+      "short": "Cottbus",
+      "city": "Cottbus",
+      "colors": [
+        "#E2001A",
+        "#FFFFFF"
+      ],
+      "stadium": {
+        "id": "leag-energie-stadion",
+        "dewiki": "LEAG Energie Stadion"
+      }
+    },
+    {
+      "id": "st-pauli",
+      "openligadb_id": 98,
+      "name": "FC St. Pauli",
+      "short": "St. Pauli",
+      "city": "Hamburg",
+      "colors": [
+        "#6B4226",
+        "#FFFFFF"
+      ],
+      "stadium": {
+        "id": "millerntor-stadion",
+        "dewiki": "Millerntor-Stadion"
+      }
+    },
+    {
+      "id": "hannover-96",
+      "openligadb_id": 55,
+      "name": "Hannover 96",
+      "short": "Hannover",
+      "city": "Hannover",
+      "colors": [
+        "#00843D",
+        "#1A1A1A"
+      ],
+      "stadium": {
+        "id": "heinz-von-heiden-arena",
+        "dewiki": "Heinz-von-Heiden-Arena"
+      }
+    },
+    {
+      "id": "hertha-bsc",
+      "openligadb_id": 54,
+      "name": "Hertha BSC",
+      "short": "Hertha",
+      "city": "Berlin",
+      "colors": [
+        "#005CA9",
+        "#FFFFFF"
+      ],
+      "stadium": {
+        "id": "olympiastadion-berlin",
+        "dewiki": "Olympiastadion Berlin"
+      }
+    },
+    {
+      "id": "holstein-kiel",
+      "openligadb_id": 104,
+      "name": "Holstein Kiel",
+      "short": "Kiel",
+      "city": "Kiel",
+      "colors": [
+        "#00519E",
+        "#E30613"
+      ],
+      "stadium": {
+        "id": "holstein-stadion",
+        "dewiki": "Holstein-Stadion"
+      }
+    },
+    {
+      "id": "karlsruher-sc",
+      "openligadb_id": 105,
+      "name": "Karlsruher SC",
+      "short": "Karlsruhe",
+      "city": "Karlsruhe",
+      "colors": [
+        "#0B4A9C",
+        "#FFFFFF"
+      ],
+      "stadium": {
+        "id": "wildparkstadion",
+        "dewiki": "Wildparkstadion"
+      }
+    },
+    {
+      "id": "greuther-fuerth",
+      "openligadb_id": 115,
+      "name": "SpVgg Greuther Fürth",
+      "short": "Fürth",
+      "city": "Fürth",
+      "colors": [
+        "#009B4E",
+        "#FFFFFF"
+      ],
+      "stadium": {
+        "id": "sportpark-ronhof",
+        "dewiki": "Sportpark Ronhof"
+      }
+    },
+    {
+      "id": "darmstadt-98",
+      "openligadb_id": 118,
+      "name": "SV Darmstadt 98",
+      "short": "Darmstadt",
+      "city": "Darmstadt",
+      "colors": [
+        "#004C99",
+        "#FFFFFF"
+      ],
+      "stadium": {
+        "id": "boellenfalltor",
+        "dewiki": "Stadion am Böllenfalltor"
+      }
+    },
+    {
+      "id": "vfl-bochum",
+      "openligadb_id": 129,
+      "name": "VfL Bochum",
+      "short": "Bochum",
+      "city": "Bochum",
+      "colors": [
+        "#005CA9",
+        "#FFFFFF"
+      ],
+      "stadium": {
+        "id": "vonovia-ruhrstadion",
+        "dewiki": "Ruhrstadion"
+      }
+    },
+    {
+      "id": "vfl-osnabrueck",
+      "openligadb_id": 36,
+      "name": "VfL Osnabrück",
+      "short": "Osnabrück",
+      "city": "Osnabrück",
+      "colors": [
+        "#5B2C83",
+        "#FFFFFF"
+      ],
+      "stadium": {
+        "id": "bremer-bruecke",
+        "dewiki": "Bremer Brücke"
+      }
+    },
+    {
+      "id": "vfl-wolfsburg",
+      "openligadb_id": 131,
+      "name": "VfL Wolfsburg",
+      "short": "Wolfsburg",
+      "city": "Wolfsburg",
+      "colors": [
+        "#65B32E",
+        "#FFFFFF"
+      ],
+      "stadium": {
+        "id": "volkswagen-arena",
+        "dewiki": "Volkswagen Arena"
+      }
+    }
+  ]
+}

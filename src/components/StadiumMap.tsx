@@ -8,9 +8,19 @@ import type { Club, Stadium } from "../lib/types";
 
 setWorkerUrl(workerUrl);
 
-// Farben für noch nicht besuchte Stadien (grau, leicht abgestuft wie Beton/Dach)
-const GREY = { stand: "#aab1b9", roof: "#dde1e6", pitch: "#474e55" };
-const PITCH_GREEN = "#3c9d3f";
+// Farben für noch nicht besuchte Stadien (Grautöne wie ein unbemaltes Modell)
+type Palette = Record<string, string>;
+const GREY: Palette = {
+  stand: "#9ea5ad",
+  roof: "#dfe3e7",
+  facade: "#7f868e",
+  pitch: "#4d545b",
+  pitch2: "#575e65",
+  tower: "#bfc5cb",
+  pylon: "#c9ced3",
+  cube: "#3a4047",
+  bank: "#6e757c",
+};
 const DE_BOUNDS: [[number, number], [number, number]] = [
   [5.6, 47.2],
   [15.2, 55.1],
@@ -32,12 +42,30 @@ function lighten(hex: string, amt: number) {
   return `#${l.map((v) => v.toString(16).padStart(2, "0")).join("")}`;
 }
 
-function colorsFor(clubs: Club[] | undefined) {
+function darken(hex: string, amt: number) {
+  const m = hex.replace("#", "");
+  const c = [0, 2, 4].map((i) => Math.round(parseInt(m.slice(i, i + 2), 16) * (1 - amt)));
+  return `#${c.map((v) => v.toString(16).padStart(2, "0")).join("")}`;
+}
+
+// Besucht: Ränge + Fassade in Vereinsfarbe, weißes Dach, grüner Rasen – wie ein bemaltes Modell
+function colorsFor(clubs: Club[] | undefined): Palette {
   const c = clubs?.[0];
   const primary = c?.color_primary || "#c6f432";
-  // Tribünen in Vereinsfarbe, Dach als helle Abstufung davon – so "leuchtet" das ganze Stadion im Vereinston
+  const secondary = c?.color_secondary || "#ffffff";
   const dark = primary.toLowerCase() === "#1a1a1a";
-  return { stand: dark ? "#3a3f45" : primary, roof: lighten(dark ? "#8a9098" : primary, 0.5), pitch: PITCH_GREEN };
+  const accent = dark && secondary.toLowerCase() !== "#ffffff" ? secondary : primary;
+  return {
+    stand: dark ? "#3a3f45" : darken(primary, 0.15),
+    roof: "#f3f4f6",
+    facade: accent,
+    pitch: "#3f9a3c",
+    pitch2: "#4aa847",
+    tower: "#e8e9eb",
+    pylon: lighten(accent, 0.1),
+    cube: "#20252b",
+    bank: "#5d8a3e",
+  };
 }
 
 function modelData(stadiums: Stadium[], clubsByStadium: Map<string, Club[]>, visited: Map<string, number>): FeatureCollection {

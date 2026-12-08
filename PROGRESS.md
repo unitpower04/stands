@@ -8,10 +8,18 @@
   Spiel eintragen (OpenLigaDB ab 2002 + manuell), Meine Spiele + Statistik, Freunde (Code/Link, Anfragen, Freundeskarte, Rangliste), Profil + Lieblingsvereine. PWA-Manifest + Icons.
 - Getestet: Build/Typecheck, Playwright-Durchlauf (Desktop + iPhone), RLS-Tests (Freund/Fremder/anon), Supabase-Advisor.
 
+## Phase 2 – Feedback-Runde 1 (08.12.2026) ✅
+- 3D-Modelle neu: stilisiert nach dem Lego-Prinzip (wenige Bausteine: gestreifter Rasen, Ränge, Fassadenband, Dach) + Erkennungsmerkmale je Stadion
+  (`data/stadium-designs.json`: Veltins-Kuppeldach, Allianz-Hülle, gelbe SIP-Pylonen, RES-Ecktürme, Frankfurter Videowürfel, Leipziger Wall, Alte Försterei mit 4 Tribünen …).
+  Unbesucht grau, besucht: Vereinsfarbe + weißes Dach.
+- Spiel eintragen fürs Nachtragen optimiert: Verein → alle Wettbewerbe (BL, 2. BL, 3. Liga, DFB-Pokal) einer Saison, „+“ speichert sofort ohne Weiterleitung,
+  ✓ entfernt wieder, Toast mit „Rückgängig“/„Zur Karte“, Saison per Pfeil wechseln (Verein bleibt).
+- 2. Bundesliga 2026/27: 18 Vereine + Stadien.
+
 ## Offen / nächste Schritte
 - Feedback zur Optik einholen, dann 2. Bundesliga, 3. Liga, Regionalligen (4.), Oberligen (5.), 6. Liga; danach international.
   - Ab 4. Liga liefert OpenLigaDB kaum Daten → Spiele manuell oder andere Quelle; Stadionliste aus Wikidata/OSM.
-- Modelle WWK-Arena und RheinEnergieStadion verbessern (OSM-Daten ergänzen oder eigenes Override-Modell).
+- Weitere Stadien-Designs verfeinern; optional echte Low-Poly-Modelle (glTF) über three.js-Layer.
 - Mehrere Stadien je Verein über die Zeit (z. B. Bayern bis 2005 im Olympiastadion) – Spiel → Stadion nach Datum.
 - Beschriftungen der Karte sind englisch (Esri); ggf. eigene deutsche Labels.
 - Passwort vergessen (braucht Mailversand / SMTP), Profilbild, Statistiken (Länderpunkte, Groundhopper-Ranking).

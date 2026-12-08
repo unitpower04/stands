@@ -12,15 +12,15 @@ Daten-Skripte in der Sandbox mit `NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/root
 - `src/components/StadiumMap.tsx` – Karte: Esri-Satellit, Punkte (niedriger Zoom), `fill-extrusion`-Modelle ab Zoom 12, Flug + „Aufbau“-Animation.
 - `src/components/StadiumSheet.tsx` – Stadion-Infos (Commons-Bilder, Wikipedia, Fakten, Besuche).
 - `src/lib/openligadb.ts` – Spiele je Liga/Saison (ab 2002), Cache; `src/lib/wiki.ts` – Wikipedia/Commons.
-- Seiten: `MapPage`, `AddVisitPage` (OpenLigaDB + manuell), `VisitsPage`, `FriendsPage`, `FriendPage`, `ProfilePage`, `AuthPage`.
+- Seiten: `MapPage`, `AddVisitPage` (Verein → alle Wettbewerbe der Saison: bl1, bl2, bl3, DFB-Pokal; „+“ speichert sofort, Toast mit Rückgängig/Zur Karte; manuell), `VisitsPage`, `FriendsPage`, `FriendPage`, `ProfilePage`, `AuthPage`.
 
 ## Daten-Pipeline (neue Liga/Stadien)
-1. `data/<liga>.json` anlegen (Format wie `data/bundesliga.json`: Liga + Vereine mit `openligadb_id`, Farben, Stadion-`id` + deutschem Wikipedia-Titel `dewiki`).
+1. `data/<liga>.json` anlegen (vorhanden: `bundesliga.json`, `2bundesliga.json`) (Format wie `data/bundesliga.json`: Liga + Vereine mit `openligadb_id`, Farben, Stadion-`id` + deutschem Wikipedia-Titel `dewiki`).
 2. `npm run data:wikidata -- data/<liga>.json` (WDQS drosselt zeitweise auf 1 Anfrage/min – Skript wartet).
-3. `npm run data:build -- data/<liga>.json` → baut Modelle aus OSM (Overpass, Cache `data/raw/osm/`). Fehlendes per `data/stadium-overrides.json` (lat/lng, name, opened …).
+3. `npm run data:build -- data/<liga>.json` → stilisierte Modelle ("Lego-Prinzip", `scripts/lib/designer.mjs`): OSM (Overpass, Cache `data/raw/osm/`) liefert nur Lage, Ausrichtung, Umriss, Höhe; Erkennungsmerkmale je Stadion in `data/stadium-designs.json` (Form `n`, Kuppeldach, Pylonen, Ecktürme, Videowürfel, Wall, offene Ecken …). Fehlende Fakten per `data/stadium-overrides.json` (lat/lng, name, capacity, opened …).
 4. Modelle prüfen (Screenshots: Karte mit `?stadion=<id>` öffnen). `model_source: generated` = Ersatzmodell.
 5. `npm run data:import -- data/<liga>.json`.
-Modell-Features: `{k: stand|roof|pitch, h, b}` (Höhe/Basis in m). Stadion-IDs und Vereins-IDs sind stabile Slugs – nie ändern (Besuche verweisen darauf).
+Modell-Features: `{k: pitch|pitch2|stand|roof|facade|tower|pylon|cube|bank, h, b}` – Farben (grau / Vereinsfarben) in `StadiumMap.tsx` (Höhe/Basis in m). Stadion-IDs und Vereins-IDs sind stabile Slugs – nie ändern (Besuche verweisen darauf).
 
 ## Datenbank (`supabase/migrations`, per Supabase-MCP eingespielt)
 - Stammdaten: `leagues`, `stadiums` (inkl. `model` jsonb), `clubs` – öffentlich lesbar, Schreiben nur über `import_catalog(secret, payload)` (Schlüssel in `private.settings`, lokal `.env.local` → `IMPORT_SECRET`).

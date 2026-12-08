@@ -7,15 +7,15 @@
 //  - OpenStreetMap über Overpass (Cache in data/raw/osm/<id>.json)
 // Ergebnis: data/stadiums/<liga>.json
 //
-// Modell-Logik:
-//  1. Hauptspielfeld (leisure=pitch) im Stadion finden
-//  2. Stadion-Hülle (leisure=stadium / building=stadium) um das Spielfeld
-//  3. Gebäude + building:part darin übernehmen (Höhe, min_height aus OSM)
-//  4. Bauteile, die das Spielfeld überdecken, bekommen ein Loch (Schüssel-Form)
-//  5. Ohne brauchbare OSM-Daten: generisches Modell aus 4 Tribünen (Größe nach Kapazität)
+// Modell-Logik ("Lego-Prinzip"):
+//  1. Hauptspielfeld (leisure=pitch) im Stadion finden → Mitte + Ausrichtung
+//  2. Stadion-Hülle (leisure=stadium / building=stadium) → Außenform als Superellipse, Höhe aus OSM-Tags
+//  3. Modell aus wenigen Bausteinen bauen (scripts/lib/designer.mjs): Rasen, Ränge, Fassadenband, Dach
+//  4. Markante Merkmale je Stadion aus data/stadium-designs.json (Kuppeldach, Pylonen, Ecktürme, Videowürfel …)
 import fs from "node:fs";
 import path from "node:path";
 import * as turf from "@turf/turf";
+import { designStadium, fitOutline, makeFrame } from "./lib/designer.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const OVERPASS = process.env.OVERPASS_URL || "https://maps.mail.ru/osm/tools/overpass/api/interpreter";
@@ -27,6 +27,8 @@ const wdRows = JSON.parse(fs.readFileSync(path.join(ROOT, "data/raw/wikidata-ven
 const overrides = fs.existsSync(path.join(ROOT, "data/stadium-overrides.json"))
   ? JSON.parse(fs.readFileSync(path.join(ROOT, "data/stadium-overrides.json"), "utf8"))
   : {};
+
+const designs = JSON.parse(fs.readFileSync(path.join(ROOT, "data/stadium-designs.json"), "utf8"));
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -173,45 +175,8 @@ function round(geom) {
   return { ...geom, coordinates: r(geom.coordinates) };
 }
 
-function capScale(cap) {
-  return Math.min(Math.max((cap || 20000) / 80000, 0.15), 1);
-}
 
-// Tribüne in Ränge zerlegen: zum Spielfeld hin niedriger, darüber ein schwebendes Dach
-function tiered(f, H, pitch, withRoof) {
-  const res = [];
-  const cache = new Map();
-  const B = (d) => {
-    if (!cache.has(d)) cache.set(d, turf.buffer(pitch, d, { units: "meters" }));
-    return cache.get(d);
-  };
-  const safe = (fn) => {
-    try {
-      return fn();
-    } catch {
-      return null;
-    }
-  };
-  for (const [d0, d1, fac] of [
-    [0, 11, 0.32],
-    [11, 19, 0.64],
-  ]) {
-    const band = safe(() => turf.difference(turf.featureCollection([B(d1), B(d0)])));
-    const piece = band && safe(() => turf.intersect(turf.featureCollection([f, band])));
-    if (piece && turf.area(piece) > 20) res.push({ geom: piece, h: H * fac, b: 0, k: "stand" });
-  }
-  const outer = safe(() => turf.difference(turf.featureCollection([f, B(19)])));
-  if (outer && turf.area(outer) > 20) res.push({ geom: outer, h: H, b: 0, k: "stand" });
-  if (!res.length) res.push({ geom: f, h: H, b: 0, k: "stand" });
-  if (withRoof && H >= 12) {
-    const roof = safe(() => turf.difference(turf.featureCollection([f, B(6)])));
-    if (roof && turf.area(roof) > 50) res.push({ geom: roof, h: H + 2.6, b: H + 1, k: "roof" });
-  }
-  return res;
-}
-
-// ---------- Modell ----------
-function buildModel(osm, center, capacity) {
+function buildModel(osm, center, capacity, design = {}) {
   const feats = osm.elements.map(elementToFeature).filter(Boolean);
   const centerPt = turf.point(center);
   const area = (f) => turf.area(f);
@@ -269,100 +234,25 @@ function buildModel(osm, center, capacity) {
     console.log("  allSoccerPitches:", feats.filter((f) => f.properties.leisure === "pitch").map((f) => `${f.properties._id}:${Math.round(area(f))}:${Math.round(dist(f))}m`).join(" "));
     console.log("  pitch:", pitch?.properties._id, "envelope:", envelope?.properties._id);
   }
-  const out = [];
-  const push = ({ geom, h, b, k }) =>
-    out.push(turf.feature(round((geom.geometry || geom)), { k, h: Math.round(h * 10) / 10, b: Math.round(b * 10) / 10 }));
-  const pitchShape = pitch || rectAround(center, rect.bearing, 105, 68);
-  out.push(turf.feature(round(pitchShape.geometry), { k: "pitch", h: 0.4, b: 0 }));
 
-  let source = "generated";
+  // Stilisiertes Modell ("Lego-Prinzip"): OSM liefert nur Lage, Ausrichtung, Umriss und Höhe,
+  // die Form selbst kommt aus wenigen Bausteinen (scripts/lib/designer.mjs) + Design je Stadion.
+  const frame = makeFrame(pitchCenter, rect.bearing);
+  let outline = null;
+  let osmHeight = null;
   if (envelope) {
-    const env = turf.buffer(envelope, 12, { units: "meters" });
-    const cands = feats.filter((f) => {
-      const t = f.properties;
-      const isB = t.building || t["building:part"];
-      if (!isB || t.leisure === "pitch") return false;
-      if (["parking", "house", "residential", "garage", "garages", "industrial", "train_station"].includes(t.building)) return false;
-      const c = turf.centroid(f);
-      if (!turf.booleanPointInPolygon(c, env)) return false;
-      if (turf.distance(c, pitchPt, { units: "meters" }) > 210) return false;
-      return area(f) > 40;
-    });
-    const parts = cands.filter((f) => f.properties["building:part"]);
-    let used = cands;
-    if (parts.length) {
-      used = cands.filter((f) => {
-        if (f.properties["building:part"]) return true;
-        return !parts.some((p) => turf.booleanPointInPolygon(turf.centroid(p), f));
-      });
-    }
-    // Abdeckung prüfen: genug Tribünenfläche rund ums Feld? Sonst lieber generisches Modell.
-    const L0 = rect.length || 105;
-    const W0 = rect.width || 68;
-    const expected = (L0 + 70) * (W0 + 70) - (L0 + 14) * (W0 + 14);
-    const covered = used
-      .filter((f) => !(f.properties.building === "roof" || f.properties["building:part"] === "roof"))
-      .reduce((sum, f) => sum + (turf.booleanPointInPolygon(pitchPt, f) ? area(f) - area(pitchShape) : area(f)), 0);
-    const big = covered > expected * 0.3 ? used : [];
-    if (process.env.DEBUG) console.log(`  covered ${Math.round(covered)} / expected ${Math.round(expected)}`);
-    if (process.env.DEBUG) console.log("  cands:", cands.map((f) => `${f.properties._id}:${f.properties.building || ""}/${f.properties["building:part"] || ""}:${Math.round(area(f))}`).join(" "), "used:", used.length);
-    if (big.length) {
-      source = "osm";
-      const hole = turf.buffer(pitchShape, 3, { units: "meters" });
-      const hasRoof = used.some((f) => f.properties.building === "roof" || f.properties["building:part"] === "roof");
-      for (const f of used) {
-        const t = f.properties;
-        const type = t["building:part"] && t["building:part"] !== "yes" ? t["building:part"] : t.building;
-        let h = num(t.height);
-        const lv = num(t["building:levels"]);
-        let b = num(t.min_height) ?? (num(t["building:min_level"]) != null ? num(t["building:min_level"]) * 3.2 : 0);
-        if (h == null) {
-          if (lv != null) h = lv * 3.2 + b;
-          else if (type === "roof") h = b > 0 ? b + 2 : 20;
-          else if (type === "stadium") h = 12 + 26 * capScale(capacity);
-          else if (type === "grandstand") h = 8 + 18 * capScale(capacity);
-          else h = 9;
-        }
-        if (type === "roof" && b === 0 && t.min_height == null) b = Math.max(h - 3, 0);
-        if (b >= h) b = Math.max(h - 1, 0);
-        let geom = f;
-        // Bauteile über dem Spielfeld aushöhlen (Schüssel)
-        if (turf.booleanPointInPolygon(pitchPt, f)) {
-          const d = turf.difference(turf.featureCollection([f, hole]));
-          if (!d) continue;
-          geom = d;
-        }
-        const kind = type === "roof" ? "roof" : "stand";
-        const simple = turf.simplify(geom, { tolerance: 0.000004, highQuality: false });
-        // Nur einfache Umrisse (ohne OSM-3D-Bauteile) bekommen Ränge + Dach
-        const near = turf.booleanIntersects(simple, turf.buffer(pitchShape, 25, { units: "meters" }));
-        if (kind === "stand" && !parts.length && b === 0 && h >= 8 && near) {
-          for (const p of tiered(simple, h, pitchShape, !hasRoof)) push(p);
-        } else push({ geom: simple, h, b, k: kind });
-      }
-    }
+    const ring = (envelope.geometry.type === "Polygon" ? envelope.geometry.coordinates : envelope.geometry.coordinates.sort((x, y) => y[0].length - x[0].length)[0])[0];
+    outline = fitOutline(ring.map(frame.toLocal));
+    const env = turf.buffer(envelope, 5, { units: "meters" });
+    const hs = feats
+      .filter((f) => (f.properties.building || f.properties["building:part"]) && turf.booleanPointInPolygon(turf.centroid(f), env))
+      .map((f) => num(f.properties.height) ?? (num(f.properties["building:levels"]) != null ? num(f.properties["building:levels"]) * 3.2 : null))
+      .filter((h) => h != null && h < 80);
+    if (hs.length) osmHeight = Math.max(...hs);
   }
-
-  if (source === "generated") {
-    // Generisches Modell: Tribünen rund ums Spielfeld (große Stadien geschlossen, kleine ohne Ecken)
-    const sc = capScale(capacity);
-    const gap = 6;
-    const depth = 16 + 24 * sc;
-    const h = 9 + 22 * sc;
-    const L = rect.length || 105;
-    const W = rect.width || 68;
-    const inner = rectAround(pitchCenter, rect.bearing, L + gap * 2, W + gap * 2);
-    const outer = rectAround(pitchCenter, rect.bearing, L + (gap + depth) * 2, W + (gap + depth) * 2);
-    const ring = turf.difference(turf.featureCollection([outer, inner]));
-    const field = rectAround(pitchCenter, rect.bearing, L, W);
-    if (sc > 0.28) {
-      for (const p of tiered(ring, h, field, true)) push(p);
-    } else {
-      const cut = (a, b2) => turf.intersect(turf.featureCollection([ring, rectAround(pitchCenter, rect.bearing, a, b2)]));
-      const sides = [cut(L + gap * 2, W + (gap + depth) * 2 + 2), cut(L + (gap + depth) * 2 + 2, W + gap * 2)].filter(Boolean);
-      for (const sd of sides) for (const p of tiered(sd, h, field, true)) push(p);
-    }
-  }
+  const source = envelope ? "osm" : "generated";
+  const out = designStadium({ center: pitchCenter, bearing: rect.bearing, capacity, outline, osmHeight, pitchSize: [rect.length, rect.width] }, design);
+  if (process.env.DEBUG) console.log("  outline", outline, "osmHeight", osmHeight);
 
   return {
     source,
@@ -386,7 +276,7 @@ for (const club of cfg.clubs) {
   }
   process.stdout.write(`${st.id} … `);
   const osm = await fetchOsm(st.id, info.lat, info.lng);
-  const m = buildModel(osm, [info.lng, info.lat], info.capacity);
+  const m = buildModel(osm, [info.lng, info.lat], info.capacity, { ...(designs._default || {}), ...(designs[st.id] || {}) });
   console.log(`${m.source}, ${m.model.features.length} Bauteile`);
   result.push({
     id: st.id,
