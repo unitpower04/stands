@@ -1,0 +1,92 @@
+import { useMemo, useState } from "react";
+import { Link, useSearchParams } from "react-router";
+import { Splash } from "../App";
+import { Icon } from "../components/Icon";
+import StadiumMap from "../components/StadiumMap";
+import StadiumSheet from "../components/StadiumSheet";
+import { useStore, visitCounts } from "../lib/store";
+
+export default function MapPage() {
+  const { catalog, catalogError, visits, favorites, visitsLoaded } = useStore();
+  const [params, setParams] = useSearchParams();
+  const selectedId = params.get("stadion");
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [q, setQ] = useState("");
+  const visited = useMemo(() => visitCounts(visits), [visits]);
+
+  if (catalogError) return <p className="p-6 text-danger">Daten konnten nicht geladen werden: {catalogError}</p>;
+  if (!catalog) return <Splash />;
+
+  const select = (id: string | null) => {
+    setSearchOpen(false);
+    setParams(id ? { stadion: id } : {}, { replace: !!selectedId && !!id });
+  };
+  const seen = catalog.stadiums.filter((s) => visited.has(s.id)).length;
+  const selected = selectedId ? catalog.stadiumById.get(selectedId) : undefined;
+  const results = catalog.stadiums.filter((s) => {
+    if (!q.trim()) return true;
+    const clubs = catalog.clubsByStadium.get(s.id) || [];
+    const hay = [s.name, s.city, ...clubs.map((c) => c.name)].join(" ").toLowerCase();
+    return hay.includes(q.trim().toLowerCase());
+  });
+
+  return (
+    <>
+      <StadiumMap stadiums={catalog.stadiums} clubsByStadium={catalog.clubsByStadium} visited={visited} selectedId={selectedId} onSelect={select} />
+
+      {/* Kopfzeile */}
+      <div className="safe-top pointer-events-none absolute inset-x-0 top-0 z-10 p-3">
+        <div className="pointer-events-auto flex max-w-md items-center gap-2">
+          <button onClick={() => setSearchOpen((o) => !o)} className="flex flex-1 items-center gap-2 rounded-2xl border border-line bg-bg/85 px-3.5 py-3 text-left text-sm text-muted shadow-xl backdrop-blur">
+            <Icon name="search" className="h-4 w-4" />
+            Stadion oder Verein suchen
+          </button>
+          <div className="rounded-2xl border border-line bg-bg/85 px-3.5 py-2 text-center shadow-xl backdrop-blur">
+            <div className="text-lg leading-none font-extrabold text-accent">
+              {seen}
+              <span className="text-sm font-semibold text-muted">/{catalog.stadiums.length}</span>
+            </div>
+            <div className="text-[10px] tracking-wide text-muted uppercase">Stadien</div>
+          </div>
+        </div>
+
+        {searchOpen && (
+          <div className="pointer-events-auto mt-2 max-w-md overflow-hidden rounded-2xl border border-line bg-panel/95 shadow-2xl backdrop-blur">
+            <input autoFocus className="input rounded-none border-0 border-b" placeholder="z. B. Dortmund, Allianz, Bremen …" value={q} onChange={(e) => setQ(e.target.value)} />
+            <ul className="max-h-[50vh] overflow-y-auto">
+              {results.map((s) => {
+                const clubs = catalog.clubsByStadium.get(s.id) || [];
+                const n = visited.get(s.id) || 0;
+                return (
+                  <li key={s.id}>
+                    <button onClick={() => select(s.id)} className="flex w-full items-center gap-3 px-4 py-2.5 text-left hover:bg-panel-2">
+                      <span className="h-3 w-3 shrink-0 rounded-full border-2 border-white/80" style={{ background: n ? clubs[0]?.color_primary || "#c6f432" : "#8b929b" }} />
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-sm font-semibold">{s.name}</span>
+                        <span className="block truncate text-xs text-muted">
+                          {clubs.map((c) => c.name).join(", ")} · {s.city}
+                        </span>
+                      </span>
+                      {n > 0 && <span className="text-xs font-semibold text-accent">{n}×</span>}
+                    </button>
+                  </li>
+                );
+              })}
+              {!results.length && <li className="px-4 py-3 text-sm text-muted">Nichts gefunden.</li>}
+            </ul>
+          </div>
+        )}
+
+        {!selected && !searchOpen && visitsLoaded && favorites.length === 0 && (
+          <Link to="/profil" className="pointer-events-auto mt-2 flex max-w-md items-center gap-3 rounded-2xl border border-accent/40 bg-bg/85 px-4 py-3 text-sm shadow-xl backdrop-blur">
+            <Icon name="star" className="h-5 w-5 text-accent" />
+            <span className="flex-1">Wähle deine Lieblingsvereine – dann findest du deine Spiele schneller.</span>
+            <Icon name="chevron" className="h-4 w-4 text-muted" />
+          </Link>
+        )}
+      </div>
+
+      {selected && <StadiumSheet stadium={selected} onClose={() => select(null)} />}
+    </>
+  );
+}

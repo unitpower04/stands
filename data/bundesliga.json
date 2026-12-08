@@ -1,0 +1,282 @@
+{
+  "league": {
+    "id": "de-bl1",
+    "name": "Bundesliga",
+    "country": "DE",
+    "level": 1,
+    "openligadb": "bl1",
+    "season": 2026
+  },
+  "clubs": [
+    {
+      "id": "fc-bayern",
+      "openligadb_id": 40,
+      "name": "FC Bayern München",
+      "short": "Bayern",
+      "city": "München",
+      "colors": [
+        "#DC052D",
+        "#0066B2"
+      ],
+      "stadium": {
+        "id": "allianz-arena",
+        "dewiki": "Allianz Arena"
+      }
+    },
+    {
+      "id": "bvb",
+      "openligadb_id": 7,
+      "name": "Borussia Dortmund",
+      "short": "Dortmund",
+      "city": "Dortmund",
+      "colors": [
+        "#FDE100",
+        "#1A1A1A"
+      ],
+      "stadium": {
+        "id": "signal-iduna-park",
+        "dewiki": "Signal Iduna Park"
+      }
+    },
+    {
+      "id": "leverkusen",
+      "openligadb_id": 6,
+      "name": "Bayer 04 Leverkusen",
+      "short": "Leverkusen",
+      "city": "Leverkusen",
+      "colors": [
+        "#E32221",
+        "#1A1A1A"
+      ],
+      "stadium": {
+        "id": "bayarena",
+        "dewiki": "BayArena"
+      }
+    },
+    {
+      "id": "rb-leipzig",
+      "openligadb_id": 1635,
+      "name": "RB Leipzig",
+      "short": "Leipzig",
+      "city": "Leipzig",
+      "colors": [
+        "#DD0741",
+        "#0C2043"
+      ],
+      "stadium": {
+        "id": "red-bull-arena-leipzig",
+        "dewiki": "Red Bull Arena (Leipzig)"
+      }
+    },
+    {
+      "id": "eintracht-frankfurt",
+      "openligadb_id": 91,
+      "name": "Eintracht Frankfurt",
+      "short": "Frankfurt",
+      "city": "Frankfurt am Main",
+      "colors": [
+        "#E1000F",
+        "#1A1A1A"
+      ],
+      "stadium": {
+        "id": "deutsche-bank-park",
+        "dewiki": "Deutsche Bank Park"
+      }
+    },
+    {
+      "id": "vfb-stuttgart",
+      "openligadb_id": 16,
+      "name": "VfB Stuttgart",
+      "short": "Stuttgart",
+      "city": "Stuttgart",
+      "colors": [
+        "#E32219",
+        "#FFFFFF"
+      ],
+      "stadium": {
+        "id": "mhparena",
+        "dewiki": "MHPArena"
+      }
+    },
+    {
+      "id": "sc-freiburg",
+      "openligadb_id": 112,
+      "name": "SC Freiburg",
+      "short": "Freiburg",
+      "city": "Freiburg im Breisgau",
+      "colors": [
+        "#E2001A",
+        "#1A1A1A"
+      ],
+      "stadium": {
+        "id": "europa-park-stadion",
+        "dewiki": "Europa-Park-Stadion"
+      }
+    },
+    {
+      "id": "mainz-05",
+      "openligadb_id": 81,
+      "name": "1. FSV Mainz 05",
+      "short": "Mainz",
+      "city": "Mainz",
+      "colors": [
+        "#C3141E",
+        "#FFFFFF"
+      ],
+      "stadium": {
+        "id": "mewa-arena",
+        "dewiki": "Mewa Arena"
+      }
+    },
+    {
+      "id": "gladbach",
+      "openligadb_id": 87,
+      "name": "Borussia Mönchengladbach",
+      "short": "Gladbach",
+      "city": "Mönchengladbach",
+      "colors": [
+        "#00A14B",
+        "#1A1A1A"
+      ],
+      "stadium": {
+        "id": "borussia-park",
+        "dewiki": "Borussia-Park"
+      }
+    },
+    {
+      "id": "werder-bremen",
+      "openligadb_id": 134,
+      "name": "SV Werder Bremen",
+      "short": "Bremen",
+      "city": "Bremen",
+      "colors": [
+        "#1D9053",
+        "#FFFFFF"
+      ],
+      "stadium": {
+        "id": "weserstadion",
+        "dewiki": "Weserstadion"
+      }
+    },
+    {
+      "id": "fc-augsburg",
+      "openligadb_id": 95,
+      "name": "FC Augsburg",
+      "short": "Augsburg",
+      "city": "Augsburg",
+      "colors": [
+        "#BA3733",
+        "#46714D"
+      ],
+      "stadium": {
+        "id": "wwk-arena",
+        "dewiki": "WWK-Arena"
+      }
+    },
+    {
+      "id": "hoffenheim",
+      "openligadb_id": 175,
+      "name": "TSG Hoffenheim",
+      "short": "Hoffenheim",
+      "city": "Sinsheim",
+      "colors": [
+        "#1961B5",
+        "#FFFFFF"
+      ],
+      "stadium": {
+        "id": "snp-arena",
+        "dewiki": "SNP Arena"
+      }
+    },
+    {
+      "id": "union-berlin",
+      "openligadb_id": 80,
+      "name": "1. FC Union Berlin",
+      "short": "Union Berlin",
+      "city": "Berlin",
+      "colors": [
+        "#D4011D",
+        "#FFE500"
+      ],
+      "stadium": {
+        "id": "alte-foersterei",
+        "dewiki": "Stadion An der Alten Försterei"
+      }
+    },
+    {
+      "id": "fc-koeln",
+      "openligadb_id": 65,
+      "name": "1. FC Köln",
+      "short": "Köln",
+      "city": "Köln",
+      "colors": [
+        "#ED1C24",
+        "#FFFFFF"
+      ],
+      "stadium": {
+        "id": "rheinenergiestadion",
+        "dewiki": "Rheinenergiestadion"
+      }
+    },
+    {
+      "id": "hamburger-sv",
+      "openligadb_id": 100,
+      "name": "Hamburger SV",
+      "short": "HSV",
+      "city": "Hamburg",
+      "colors": [
+        "#0A3F86",
+        "#FFFFFF"
+      ],
+      "stadium": {
+        "id": "volksparkstadion",
+        "dewiki": "Volksparkstadion"
+      }
+    },
+    {
+      "id": "schalke-04",
+      "openligadb_id": 9,
+      "name": "FC Schalke 04",
+      "short": "Schalke",
+      "city": "Gelsenkirchen",
+      "colors": [
+        "#004D9D",
+        "#FFFFFF"
+      ],
+      "stadium": {
+        "id": "veltins-arena",
+        "dewiki": "Veltins-Arena"
+      }
+    },
+    {
+      "id": "sc-paderborn",
+      "openligadb_id": 31,
+      "name": "SC Paderborn 07",
+      "short": "Paderborn",
+      "city": "Paderborn",
+      "colors": [
+        "#005CA9",
+        "#1A1A1A"
+      ],
+      "stadium": {
+        "id": "home-deluxe-arena",
+        "dewiki": "Home-Deluxe-Arena"
+      }
+    },
+    {
+      "id": "sv-elversberg",
+      "openligadb_id": 198,
+      "name": "SV 07 Elversberg",
+      "short": "Elversberg",
+      "city": "Spiesen-Elversberg",
+      "colors": [
+        "#1A1A1A",
+        "#FFFFFF"
+      ],
+      "stadium": {
+        "id": "ursapharm-arena",
+        "dewiki": "Waldstadion Kaiserlinde"
+      }
+    }
+  ]
+}

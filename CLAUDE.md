@@ -1,0 +1,34 @@
+# Stands – Projektregeln
+
+Groundhopping-App: Spiele eintragen, Stadien auf einer Satellitenkarte sammeln (3D, grau → Vereinsfarben), Freunde. Sprache von UI und Doku: Deutsch.
+Vite + React 19 + TypeScript + Tailwind 4 + MapLibre GL 6, Supabase (Projekt `stands`, ref `iwjyrsidqyjvxppxznet`). Reine SPA, später Capacitor (iOS/Android) – **keine Server-Features** (kein SSR, keine API-Routen) einbauen.
+
+## Befehle
+siehe README (`dev`, `build`, `typecheck`, `lint`, `data:wikidata`, `data:build`, `data:import`).
+Daten-Skripte in der Sandbox mit `NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt` ausführen.
+
+## Architektur
+- `src/lib/store.tsx` – Session, Katalog (Ligen/Stadien/Vereine), Profil, Favoriten, eigene Besuche.
+- `src/components/StadiumMap.tsx` – Karte: Esri-Satellit, Punkte (niedriger Zoom), `fill-extrusion`-Modelle ab Zoom 12, Flug + „Aufbau“-Animation.
+- `src/components/StadiumSheet.tsx` – Stadion-Infos (Commons-Bilder, Wikipedia, Fakten, Besuche).
+- `src/lib/openligadb.ts` – Spiele je Liga/Saison (ab 2002), Cache; `src/lib/wiki.ts` – Wikipedia/Commons.
+- Seiten: `MapPage`, `AddVisitPage` (OpenLigaDB + manuell), `VisitsPage`, `FriendsPage`, `FriendPage`, `ProfilePage`, `AuthPage`.
+
+## Daten-Pipeline (neue Liga/Stadien)
+1. `data/<liga>.json` anlegen (Format wie `data/bundesliga.json`: Liga + Vereine mit `openligadb_id`, Farben, Stadion-`id` + deutschem Wikipedia-Titel `dewiki`).
+2. `npm run data:wikidata -- data/<liga>.json` (WDQS drosselt zeitweise auf 1 Anfrage/min – Skript wartet).
+3. `npm run data:build -- data/<liga>.json` → baut Modelle aus OSM (Overpass, Cache `data/raw/osm/`). Fehlendes per `data/stadium-overrides.json` (lat/lng, name, opened …).
+4. Modelle prüfen (Screenshots: Karte mit `?stadion=<id>` öffnen). `model_source: generated` = Ersatzmodell.
+5. `npm run data:import -- data/<liga>.json`.
+Modell-Features: `{k: stand|roof|pitch, h, b}` (Höhe/Basis in m). Stadion-IDs und Vereins-IDs sind stabile Slugs – nie ändern (Besuche verweisen darauf).
+
+## Datenbank (`supabase/migrations`, per Supabase-MCP eingespielt)
+- Stammdaten: `leagues`, `stadiums` (inkl. `model` jsonb), `clubs` – öffentlich lesbar, Schreiben nur über `import_catalog(secret, payload)` (Schlüssel in `private.settings`, lokal `.env.local` → `IMPORT_SECRET`).
+- Nutzer: `profiles` (friend_code), `favorite_clubs`, `visits`, `friendships`; RLS: eigene Daten + angenommene Freunde lesen (`are_friends`).
+- RPCs: `send_friend_request(code)`, `respond_friend_request(other, accept)`, `remove_friend(other)`, `friends_overview()`.
+- Registrierung offen; Trigger bestätigt E-Mail automatisch (kein Mailversand) und legt Profil an.
+
+## Konventionen
+- Keine Secrets committen (`.env*` ignoriert). Publishable Key in `src/config.ts` ist öffentlich (RLS schützt).
+- Mobile first, dunkles Design, Utilities `card btn-primary btn-ghost input label` in `src/index.css`.
+- Nach Phasen `PROGRESS.md` aktualisieren, committen, pushen.

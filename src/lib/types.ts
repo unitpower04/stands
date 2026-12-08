@@ -1,0 +1,85 @@
+import type { FeatureCollection, Geometry } from "geojson";
+
+export type ModelProps = { k: "stand" | "roof" | "pitch"; h: number; b: number };
+
+export interface Stadium {
+  id: string;
+  name: string;
+  city: string | null;
+  country: string;
+  lat: number;
+  lng: number;
+  bearing: number;
+  capacity: number | null;
+  opened: number | null;
+  architect: string | null;
+  owner: string | null;
+  cost_eur: number | null;
+  address: string | null;
+  website: string | null;
+  wikidata: string | null;
+  wikipedia_de: string | null;
+  commons_category: string | null;
+  image: string | null;
+  model: FeatureCollection<Geometry, ModelProps> | null;
+  model_source: string | null;
+}
+
+export interface Club {
+  id: string;
+  name: string;
+  short_name: string | null;
+  city: string | null;
+  country: string;
+  league_id: string | null;
+  stadium_id: string | null;
+  color_primary: string | null;
+  color_secondary: string | null;
+  logo_url: string | null;
+  openligadb_id: number | null;
+}
+
+export interface League {
+  id: string;
+  name: string;
+  country: string;
+  level: number;
+  openligadb: string | null;
+}
+
+export interface Visit {
+  id: string;
+  user_id: string;
+  stadium_id: string | null;
+  match_date: string;
+  kickoff: string | null;
+  home_name: string;
+  away_name: string;
+  home_club_id: string | null;
+  away_club_id: string | null;
+  home_goals: number | null;
+  away_goals: number | null;
+  competition: string | null;
+  season: number | null;
+  round: string | null;
+  source: string;
+  external_id: string | null;
+  note: string | null;
+  created_at: string;
+}
+
+export interface Profile {
+  id: string;
+  display_name: string;
+  friend_code: string;
+}
+
+export interface FriendRow {
+  id: string;
+  display_name: string;
+  status: "pending" | "accepted";
+  direction: "in" | "out";
+  stadiums: number | null;
+  games: number | null;
+  last_visit: string | null;
+}
