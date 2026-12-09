@@ -1,0 +1,331 @@
+{
+  "league": {
+    "id": "de-rlno",
+    "name": "Regionalliga Nordost",
+    "country": "DE",
+    "level": 4,
+    "openligadb": "rlno",
+    "season": 2026
+  },
+  "clubs": [
+    {
+      "id": "1-fc-lok-leipzig",
+      "openligadb_id": 1584,
+      "name": "1. FC Lok Leipzig",
+      "short": "Lok Leipzig",
+      "city": "Leipzig",
+      "colors": [
+        "#0054A0",
+        "#FFD200"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "bruno-plache-stadion",
+        "dewiki": "Bruno-Plache-Stadion",
+        "capacity": 12321,
+        "city": "Leipzig"
+      }
+    },
+    {
+      "id": "1-fc-magdeburg-ii",
+      "openligadb_id": 7332,
+      "name": "1. FC Magdeburg II",
+      "short": "1. FC Magdeburg II",
+      "city": "Magdeburg",
+      "colors": [
+        "#0057A8",
+        "#FFFFFF"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "avnet-arena",
+        "dewiki": "Avnet Arena",
+        "capacity": 30098,
+        "city": "Magdeburg"
+      }
+    },
+    {
+      "id": "bfc-dynamo",
+      "openligadb_id": 2964,
+      "name": "BFC Dynamo",
+      "short": "BFC Dynamo",
+      "city": "Berlin",
+      "colors": [
+        "#9B1B30",
+        "#FFFFFF"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "sportforum-hohenschoenhausen",
+        "dewiki": "Sportforum Hohenschönhausen",
+        "capacity": 4500,
+        "city": "Berlin"
+      }
+    },
+    {
+      "id": "bfc-preussen",
+      "openligadb_id": 4344,
+      "name": "BFC Preussen",
+      "short": "BFC Preussen",
+      "city": "Berlin",
+      "colors": [
+        "#1A1A1A",
+        "#FFFFFF"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "preussenstadion-berlin",
+        "dewiki": "Preussenstadion",
+        "capacity": 3000,
+        "city": "Berlin"
+      }
+    },
+    {
+      "id": "bsg-chemie-leipzig",
+      "openligadb_id": 4599,
+      "name": "BSG Chemie Leipzig",
+      "short": "Chemie Leipzig",
+      "city": "Leipzig",
+      "colors": [
+        "#00843D",
+        "#FFFFFF"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "alfred-kunze-sportpark",
+        "dewiki": "Alfred-Kunze-Sportpark",
+        "capacity": 4999,
+        "city": "Leipzig"
+      }
+    },
+    {
+      "id": "chemnitzer-fc",
+      "openligadb_id": 202,
+      "name": "Chemnitzer FC",
+      "short": "Chemnitz",
+      "city": "Chemnitz",
+      "colors": [
+        "#0074BC",
+        "#FFFFFF"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "stadion-an-der-gellertstrasse",
+        "dewiki": "Stadion an der Gellertstraße",
+        "capacity": 15200,
+        "city": "Chemnitz"
+      }
+    },
+    {
+      "id": "erzgebirge-aue",
+      "openligadb_id": 66,
+      "name": "Erzgebirge Aue",
+      "short": "Aue",
+      "city": "Aue",
+      "colors": [
+        "#7B1E3D",
+        "#FFFFFF"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "erzgebirgsstadion",
+        "dewiki": "Erzgebirgsstadion",
+        "capacity": 15500,
+        "city": "Aue"
+      }
+    },
+    {
+      "id": "fc-carl-zeiss-jena",
+      "openligadb_id": 69,
+      "name": "FC Carl Zeiss Jena",
+      "short": "Jena",
+      "city": "Jena",
+      "colors": [
+        "#004B93",
+        "#FFD200"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "ernst-abbe-sportfeld",
+        "dewiki": "Ernst-Abbe-Sportfeld",
+        "capacity": 15100,
+        "city": "Jena"
+      }
+    },
+    {
+      "id": "fsv-63-luckenwalde",
+      "openligadb_id": 5798,
+      "name": "FSV 63 Luckenwalde",
+      "short": "Luckenwalde",
+      "city": "Luckenwalde",
+      "colors": [
+        "#E30613",
+        "#FFFFFF"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "werner-seelenbinder-stadion-luckenwalde",
+        "dewiki": "Werner-Seelenbinder-Stadion (Luckenwalde)",
+        "capacity": 3000,
+        "city": "Luckenwalde"
+      }
+    },
+    {
+      "id": "fsv-zwickau",
+      "openligadb_id": 1979,
+      "name": "FSV Zwickau",
+      "short": "Zwickau",
+      "city": "Zwickau",
+      "colors": [
+        "#E30613",
+        "#FFFFFF"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "ggz-arena",
+        "dewiki": "GGZ-Arena",
+        "capacity": 10134,
+        "city": "Zwickau"
+      }
+    },
+    {
+      "id": "greifswalder-fc",
+      "openligadb_id": 5389,
+      "name": "Greifswalder FC",
+      "short": "Greifswald",
+      "city": "Greifswald",
+      "colors": [
+        "#0057A8",
+        "#FFFFFF"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "volksstadion-greifswald",
+        "dewiki": "Volksstadion Greifswald",
+        "capacity": 4990,
+        "city": "Greifswald"
+      }
+    },
+    {
+      "id": "hallescher-fc",
+      "openligadb_id": 208,
+      "name": "Hallescher FC",
+      "short": "Halle",
+      "city": "Halle",
+      "colors": [
+        "#D50F25",
+        "#FFFFFF"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "leuna-chemie-stadion",
+        "dewiki": "Leuna-Chemie-Stadion",
+        "capacity": 15057,
+        "city": "Halle"
+      }
+    },
+    {
+      "id": "hertha-bsc-ii",
+      "openligadb_id": 1763,
+      "name": "Hertha BSC II",
+      "short": "Hertha II",
+      "city": "Berlin",
+      "colors": [
+        "#005CA9",
+        "#FFFFFF"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "olympiapark-amateurstadion",
+        "dewiki": "Olympiapark-Amateurstadion",
+        "capacity": 5400,
+        "city": "Berlin"
+      }
+    },
+    {
+      "id": "rot-weiss-erfurt",
+      "openligadb_id": 2111,
+      "name": "Rot-Weiß Erfurt",
+      "short": "Erfurt",
+      "city": "Erfurt",
+      "colors": [
+        "#E30613",
+        "#FFFFFF"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "steigerwaldstadion",
+        "dewiki": "Steigerwaldstadion",
+        "capacity": 18600,
+        "city": "Erfurt"
+      }
+    },
+    {
+      "id": "rsv-eintracht-1949",
+      "openligadb_id": 6904,
+      "name": "RSV Eintracht 1949",
+      "short": "Eintracht",
+      "city": null,
+      "colors": [
+        "#E30613",
+        "#FFFFFF"
+      ],
+      "club_dewiki": null,
+      "stadium": null
+    },
+    {
+      "id": "sv-babelsberg-03",
+      "openligadb_id": 117,
+      "name": "SV Babelsberg 03",
+      "short": "Babelsberg",
+      "city": "Potsdam",
+      "colors": [
+        "#0057A8",
+        "#FFFFFF"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "karl-liebknecht-stadion",
+        "dewiki": "Karl-Liebknecht-Stadion",
+        "capacity": 10786,
+        "city": "Potsdam"
+      }
+    },
+    {
+      "id": "tasmania-berlin",
+      "openligadb_id": 8788,
+      "name": "Tasmania Berlin",
+      "short": "Tasmania",
+      "city": "Berlin",
+      "colors": [
+        "#005CA9",
+        "#FFFFFF"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "werner-seelenbinder-sportpark",
+        "dewiki": "Werner-Seelenbinder-Sportpark",
+        "capacity": 3500,
+        "city": "Berlin"
+      }
+    },
+    {
+      "id": "vsg-altglienicke-berlin",
+      "openligadb_id": 4600,
+      "name": "VSG Altglienicke Berlin",
+      "short": "Altglienicke",
+      "city": "Fürstenwalde",
+      "colors": [
+        "#E30613",
+        "#FFFFFF"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "spree-arena",
+        "dewiki": "Spree-Arena",
+        "capacity": 8000,
+        "city": "Fürstenwalde"
+      }
+    }
+  ]
+}

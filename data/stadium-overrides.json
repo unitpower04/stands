@@ -17,5 +17,84 @@
     "lng": 8.5166,
     "capacity": 26515,
     "opened": 1926
+  },
+  "sportpark-hinschenfelde": {
+    "name": "Sportpark Hinschenfelde",
+    "lat": 53.5811796,
+    "lng": 10.0988441
+  },
+  "kehdinger-stadion": {
+    "name": "Kehdinger Stadion",
+    "lat": 53.7038101,
+    "lng": 9.3804659
+  },
+  "haskamp-arena": {
+    "name": "HASKAMP-Arena",
+    "lat": 53.0913877,
+    "lng": 8.0580029
+  },
+  "joda-sportpark": {
+    "name": "Joda Sportpark",
+    "lat": 53.8981956,
+    "lng": 10.185532
+  },
+  "werner-seelenbinder-stadion-luckenwalde": {
+    "name": "Werner-Seelenbinder-Stadion",
+    "lat": 52.1032984,
+    "lng": 13.1482959
+  },
+  "olympiapark-amateurstadion": {
+    "name": "Olympiapark-Amateurstadion",
+    "lat": 52.5172164,
+    "lng": 13.2366045
+  },
+  "westfalia-sportpark": {
+    "name": "Westfalia-Sportpark",
+    "lat": 51.6368424,
+    "lng": 7.8687233
+  },
+  "stadion-im-dietmar-hopp-sportpark": {
+    "name": "Stadion im Dietmar-Hopp-Sportpark",
+    "lat": 49.3151713,
+    "lng": 8.6423121
+  },
+  "manfred-zollner-stadion": {
+    "name": "Manfred-Zollner-Stadion",
+    "lat": 49.175929,
+    "lng": 12.6691265
+  },
+  "max-morlock-platz": {
+    "name": "Max-Morlock-Platz",
+    "lat": 49.4359287,
+    "lng": 11.1310073
+  },
+  "hirsch-sportpark": {
+    "name": "Hirsch-Sportpark",
+    "lat": 48.8878626,
+    "lng": 11.1922369
+  },
+  "spree-arena": {
+    "lat": 52.3663274,
+    "lng": 14.0352782
+  },
+  "stadion-am-flugplatz": {
+    "lat": 53.8578704,
+    "lng": 10.6818498
+  },
+  "hsc-stadion-constantinstrasse": {
+    "lat": 52.4030691,
+    "lng": 9.768556
+  },
+  "maxworx-sportpark": {
+    "lat": 50.0062916,
+    "lng": 8.6819166
+  },
+  "ngn-arena": {
+    "lat": 50.329634,
+    "lng": 10.4324094
+  },
+  "sportzentrum-landsberg": {
+    "lat": 48.0641571,
+    "lng": 10.8708822
   }
 }

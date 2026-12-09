@@ -1,0 +1,318 @@
+{
+  "league": {
+    "id": "de-rlby",
+    "name": "Regionalliga Bayern",
+    "country": "DE",
+    "level": 4,
+    "openligadb": null,
+    "season": 2026
+  },
+  "clubs": [
+    {
+      "id": "tsv-schwaben-augsburg",
+      "openligadb_id": null,
+      "name": "TSV Schwaben Augsburg",
+      "short": "Schwaben Augsburg",
+      "city": "Augsburg",
+      "colors": [
+        "#7A1F2B",
+        "#FFFFFF"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "rosenaustadion",
+        "dewiki": "Rosenaustadion",
+        "capacity": 28000,
+        "city": "Augsburg"
+      }
+    },
+    {
+      "id": "spvgg-bayreuth",
+      "openligadb_id": null,
+      "name": "SpVgg Bayreuth",
+      "short": "Bayreuth",
+      "city": "Bayreuth",
+      "colors": [
+        "#FFD200",
+        "#1A1A1A"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "hans-walter-wild-stadion",
+        "dewiki": "Hans-Walter-Wild-Stadion",
+        "capacity": 21500,
+        "city": "Bayreuth"
+      }
+    },
+    {
+      "id": "spvgg-greuther-fuerth-ii",
+      "openligadb_id": null,
+      "name": "SpVgg Greuther Fürth II",
+      "short": "Greuther Fürth II",
+      "city": "Fürth",
+      "colors": [
+        "#009B4E",
+        "#FFFFFF"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "sportpark-ronhof",
+        "dewiki": "Sportpark Ronhof",
+        "capacity": 16626,
+        "city": "Fürth"
+      }
+    },
+    {
+      "id": "spvgg-unterhaching",
+      "openligadb_id": null,
+      "name": "SpVgg Unterhaching",
+      "short": "Unterhaching",
+      "city": "Unterhaching",
+      "colors": [
+        "#E30613",
+        "#0057A8"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "sportpark-unterhaching",
+        "dewiki": "Sportpark Unterhaching",
+        "capacity": 15053,
+        "city": "Unterhaching"
+      }
+    },
+    {
+      "id": "tsv-1860-muenchen",
+      "openligadb_id": null,
+      "name": "TSV 1860 München",
+      "short": "1860 München",
+      "city": "München",
+      "colors": [
+        "#76B9E8",
+        "#FFFFFF"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "staedtisches-stadion-an-der-gruenwalder-strasse",
+        "dewiki": "Städtisches Stadion an der Grünwalder Straße",
+        "capacity": 15000,
+        "city": "München"
+      }
+    },
+    {
+      "id": "1-fc-schweinfurt-05",
+      "openligadb_id": null,
+      "name": "1. FC Schweinfurt 05",
+      "short": "Schweinfurt 05",
+      "city": "Schweinfurt",
+      "colors": [
+        "#00843D",
+        "#FFFFFF"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "sachs-stadion",
+        "dewiki": "Sachs-Stadion",
+        "capacity": 12000,
+        "city": "Schweinfurt"
+      }
+    },
+    {
+      "id": "wacker-burghausen",
+      "openligadb_id": null,
+      "name": "Wacker Burghausen",
+      "short": "Wacker Burghausen",
+      "city": "Burghausen",
+      "colors": [
+        "#1A1A1A",
+        "#FFFFFF"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "wacker-arena",
+        "dewiki": "Wacker-Arena",
+        "capacity": 10000,
+        "city": "Burghausen"
+      }
+    },
+    {
+      "id": "fc-memmingen",
+      "openligadb_id": null,
+      "name": "FC Memmingen",
+      "short": "Memmingen",
+      "city": "Memmingen",
+      "colors": [
+        "#E30613",
+        "#FFFFFF"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "memminger-arena",
+        "dewiki": "Memminger Arena",
+        "capacity": 5100,
+        "city": "Memmingen"
+      }
+    },
+    {
+      "id": "spvgg-ansbach-09",
+      "openligadb_id": null,
+      "name": "SpVgg Ansbach 09",
+      "short": "Ansbach 09",
+      "city": "Ansbach",
+      "colors": [
+        "#E30613",
+        "#FFFFFF"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "xaver-bertsch-sportpark",
+        "dewiki": "Xaver-Bertsch-Sportpark",
+        "capacity": 5000,
+        "city": "Ansbach"
+      }
+    },
+    {
+      "id": "tsv-landsberg",
+      "openligadb_id": null,
+      "name": "TSV Landsberg",
+      "short": "Landsberg",
+      "city": "Landsberg",
+      "colors": [
+        "#E30613",
+        "#FFFFFF"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "sportzentrum-landsberg",
+        "dewiki": "Sportzentrum Landsberg",
+        "capacity": 4000,
+        "city": "Landsberg"
+      }
+    },
+    {
+      "id": "djk-vilzing",
+      "openligadb_id": null,
+      "name": "DJK Vilzing",
+      "short": "DJK Vilzing",
+      "city": "Cham",
+      "colors": [
+        "#E30613",
+        "#FFFFFF"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "manfred-zollner-stadion",
+        "dewiki": "Manfred-Zollner-Stadion",
+        "capacity": 3480,
+        "city": "Cham"
+      }
+    },
+    {
+      "id": "tsv-aubstadt",
+      "openligadb_id": null,
+      "name": "TSV Aubstadt",
+      "short": "Aubstadt",
+      "city": "Aubstadt",
+      "colors": [
+        "#E30613",
+        "#FFFFFF"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "ngn-arena",
+        "dewiki": "NGN-Arena",
+        "capacity": 3000,
+        "city": "Aubstadt"
+      }
+    },
+    {
+      "id": "fv-illertissen",
+      "openligadb_id": null,
+      "name": "FV Illertissen",
+      "short": "FV Illertissen",
+      "city": "Illertissen",
+      "colors": [
+        "#E30613",
+        "#FFFFFF"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "voehlinstadion",
+        "dewiki": "Vöhlinstadion",
+        "capacity": null,
+        "city": "Illertissen"
+      }
+    },
+    {
+      "id": "1-fc-nuernberg-ii",
+      "openligadb_id": null,
+      "name": "1. FC Nürnberg II",
+      "short": "Nürnberg II",
+      "city": "Nürnberg",
+      "colors": [
+        "#9B1B30",
+        "#1A1A1A"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "max-morlock-platz",
+        "dewiki": "Max-Morlock-Platz",
+        "capacity": null,
+        "city": "Nürnberg"
+      }
+    },
+    {
+      "id": "sc-eltersdorf",
+      "openligadb_id": null,
+      "name": "SC Eltersdorf",
+      "short": "Eltersdorf",
+      "city": "Erlangen",
+      "colors": [
+        "#0057A8",
+        "#FFFFFF"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "sportanlage-langenau",
+        "dewiki": "Sportanlage Langenau",
+        "capacity": 2500,
+        "city": "Erlangen"
+      }
+    },
+    {
+      "id": "tsv-buchbach",
+      "openligadb_id": null,
+      "name": "TSV Buchbach",
+      "short": "Buchbach",
+      "city": "Buchbach",
+      "colors": [
+        "#E30613",
+        "#FFFFFF"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "smr-arena",
+        "dewiki": "SMR-Arena",
+        "capacity": null,
+        "city": "Buchbach"
+      }
+    },
+    {
+      "id": "vfb-eichstaett",
+      "openligadb_id": null,
+      "name": "VfB Eichstätt",
+      "short": "Eichstätt",
+      "city": "Eichstätt",
+      "colors": [
+        "#E30613",
+        "#FFFFFF"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "hirsch-sportpark",
+        "dewiki": "Hirsch-Sportpark",
+        "capacity": 2090,
+        "city": "Eichstätt"
+      }
+    }
+  ]
+}

@@ -1,0 +1,551 @@
+{
+ "_doc": "Vereinsnamen der Historie-Quellen → Verein (OpenLigaDB-ID, eigene IDs ab 900001 für Vereine ohne OpenLigaDB). Neue Namen hier ergänzen.",
+ "aliases": {
+  "1. FC Kaiserslautern": {
+   "id": 76,
+   "name": "1. FC Kaiserslautern",
+   "short": "Kaiserslautern",
+   "icon": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Logo_1_FC_Kaiserslautern.svg"
+  },
+  "1. FC Köln": {
+   "id": 65,
+   "name": "1. FC Köln",
+   "short": "Köln",
+   "icon": "https://upload.wikimedia.org/wikipedia/commons/0/01/1._FC_Koeln_Logo_2014%E2%80%93.svg"
+  },
+  "1. FC Nürnberg": {
+   "id": 79,
+   "name": "1. FC Nürnberg",
+   "short": "Nürnberg",
+   "icon": "https://upload.wikimedia.org/wikipedia/commons/f/fa/1._FC_Nürnberg_logo.svg"
+  },
+  "1. FC Saarbrücken": {
+   "id": 417,
+   "name": "1. FC Saarbrücken",
+   "short": "Saarbrücken",
+   "icon": "https://upload.wikimedia.org/wikipedia/de/thumb/f/ff/1._FC_Saarbr%C3%BCcken.svg/960px-1._FC_Saarbr%C3%BCcken.svg.png"
+  },
+  "Arminia Bielefeld": {
+   "id": 83,
+   "name": "DSC Arminia Bielefeld",
+   "short": "Bielefeld",
+   "icon": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Arminia_Bielefeld_Logo_2021%E2%80%93.svg"
+  },
+  "Bayer 04 Leverkusen": {
+   "id": 6,
+   "name": "Bayer 04 Leverkusen",
+   "short": "Leverkusen",
+   "icon": "https://upload.wikimedia.org/wikipedia/de/f/f7/Bayer_Leverkusen_Logo.svg"
+  },
+  "Bayern München": {
+   "id": 40,
+   "name": "FC Bayern München",
+   "short": "Bayern",
+   "icon": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Logo_FC_Bayern_M%C3%BCnchen_%282002%E2%80%932017%29.svg"
+  },
+  "Bor. Mönchengladbach": {
+   "id": 87,
+   "name": "Borussia Mönchengladbach",
+   "short": "Gladbach",
+   "icon": "https://i.imgur.com/KSIk0Eu.png"
+  },
+  "Borussia Dortmund": {
+   "id": 7,
+   "name": "Borussia Dortmund",
+   "short": "Dortmund",
+   "icon": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Borussia_Dortmund_logo.svg/960px-Borussia_Dortmund_logo.svg.png"
+  },
+  "Dynamo Dresden": {
+   "id": 177,
+   "name": "Dynamo Dresden",
+   "short": "Dresden",
+   "icon": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Logo_SG_Dynamo_Dresden_neu.svg/960px-Logo_SG_Dynamo_Dresden_neu.svg.png"
+  },
+  "Eintracht Frankfurt": {
+   "id": 91,
+   "name": "Eintracht Frankfurt",
+   "short": "Frankfurt",
+   "icon": "https://i.imgur.com/X8NFkOb.png"
+  },
+  "Energie Cottbus": {
+   "id": 93,
+   "name": "Energie Cottbus",
+   "short": "Cottbus",
+   "icon": "https://upload.wikimedia.org/wikipedia/commons/5/55/Logo_Energie_Cottbus.svg"
+  },
+  "FC Schalke 04": {
+   "id": 9,
+   "name": "FC Schalke 04",
+   "short": "S04",
+   "icon": "https://upload.wikimedia.org/wikipedia/commons/9/97/FC_Schalke_04_Logo.png"
+  },
+  "FC St. Pauli": {
+   "id": 98,
+   "name": "FC St. Pauli",
+   "short": "St. Pauli",
+   "icon": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Fc_st_pauli_logo.svg"
+  },
+  "Fortuna Düsseldorf": {
+   "id": 185,
+   "name": "Fortuna Düsseldorf",
+   "short": "Düsseldorf",
+   "icon": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Fortuna_D%C3%BCsseldorf.svg/960px-Fortuna_D%C3%BCsseldorf.svg.png"
+  },
+  "Hamburger SV": {
+   "id": 100,
+   "name": "Hamburger SV",
+   "short": "HSV",
+   "icon": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Hamburger_SV_logo.svg"
+  },
+  "Hansa Rostock": {
+   "id": 102,
+   "name": "Hansa Rostock",
+   "short": "Rostock",
+   "icon": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/F.C._Hansa_Rostock_Logo.svg/960px-F.C._Hansa_Rostock_Logo.svg.png?utm_source=de.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+  },
+  "Hertha BSC": {
+   "id": 54,
+   "name": "Hertha BSC",
+   "short": "Hertha",
+   "icon": "https://i.imgur.com/apFwbYZ.png"
+  },
+  "KFC Uerdingen": {
+   "id": 563,
+   "name": "KFC Uerdingen 05",
+   "short": "Uerdingen",
+   "icon": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Logo_Uerdingen_Od_1996.gif"
+  },
+  "Karlsruher SC": {
+   "id": 105,
+   "name": "Karlsruher SC",
+   "short": "Karlsruhe",
+   "icon": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Karlsruher_SC_Logo_2.svg"
+  },
+  "MSV Duisburg": {
+   "id": 107,
+   "name": "MSV Duisburg",
+   "short": "Duisburg",
+   "icon": "https://upload.wikimedia.org/wikipedia/en/c/c8/Msv_duisburg%28new%29.svg"
+  },
+  "SC Freiburg": {
+   "id": 112,
+   "name": "SC Freiburg",
+   "short": "Freiburg",
+   "icon": "https://i.imgur.com/r3mvi0h.png"
+  },
+  "SG Wattenscheid 09": {
+   "id": 900001,
+   "name": "SG Wattenscheid 09",
+   "short": "Wattenscheid",
+   "icon": null
+  },
+  "SSV Ulm 1846": {
+   "id": 564,
+   "name": "SSV Ulm 1846",
+   "short": "Ulm",
+   "icon": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/SSV_Ulm_1846_Fussball.svg/960px-SSV_Ulm_1846_Fussball.svg.png"
+  },
+  "SpVgg Unterhaching": {
+   "id": 116,
+   "name": "SpVgg Unterhaching",
+   "short": "Unterhaching",
+   "icon": "https://upload.wikimedia.org/wikipedia/de/thumb/1/1f/SpVgg_Unterhaching_Logo_2012.svg/229px-SpVgg_Unterhaching_Logo_2012.svg.png"
+  },
+  "Stuttgarter Kickers": {
+   "id": 178,
+   "name": "Stuttgarter Kickers",
+   "short": "Stuttg. Kickers",
+   "icon": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Stuttgarter_Kickers_Logo.svg/240px-Stuttgarter_Kickers_Logo.svg.png"
+  },
+  "TSV 1860 München": {
+   "id": 125,
+   "name": "TSV 1860 München",
+   "short": "1860 München",
+   "icon": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/TSV_1860_M%C3%BCnchen.svg/960px-TSV_1860_M%C3%BCnchen.svg.png"
+  },
+  "VfB Leipzig (-2004)": {
+   "id": 900002,
+   "name": "VfB Leipzig",
+   "short": "VfB Leipzig",
+   "icon": null
+  },
+  "VfB Stuttgart": {
+   "id": 16,
+   "name": "VfB Stuttgart",
+   "short": "Stuttgart",
+   "icon": "https://i.imgur.com/v0tkpNx.png"
+  },
+  "VfL Bochum": {
+   "id": 129,
+   "name": "VfL Bochum",
+   "short": "Bochum",
+   "icon": "https://i.imgur.com/5jy3Gfr.png"
+  },
+  "VfL Wolfsburg": {
+   "id": 131,
+   "name": "VfL Wolfsburg",
+   "short": "Wolfsburg",
+   "icon": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/VfL_Wolfsburg_logo_2026.svg/960px-VfL_Wolfsburg_logo_2026.svg.png"
+  },
+  "Werder Bremen": {
+   "id": 134,
+   "name": "Werder Bremen",
+   "short": "Bremen",
+   "icon": "https://upload.wikimedia.org/wikipedia/commons/b/be/SV-Werder-Bremen-Logo.svg"
+  },
+  "Aachen": {
+   "id": 23,
+   "name": "Alemannia Aachen",
+   "short": "Aachen",
+   "icon": "https://upload.wikimedia.org/wikipedia/commons/9/94/Alemannia_Aachen_2010.svg"
+  },
+  "Ahlen": {
+   "id": 110,
+   "name": "Rot-Weiss Ahlen",
+   "short": "Ahlen",
+   "icon": "https://www.openligadb.de/images/teamicons/Rot_Weiss_Ahlen.gif"
+  },
+  "Babelsberg": {
+   "id": 117,
+   "name": "SV Babelsberg 03",
+   "short": "Babelsberg",
+   "icon": "https://upload.wikimedia.org/wikipedia/de/thumb/e/ee/SV_Babelsberg_03.svg/250px-SV_Babelsberg_03.svg.png?utm_source=de.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+  },
+  "Bielefeld": {
+   "id": 83,
+   "name": "DSC Arminia Bielefeld",
+   "short": "Bielefeld",
+   "icon": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Arminia_Bielefeld_Logo_2021%E2%80%93.svg"
+  },
+  "Bochum": {
+   "id": 129,
+   "name": "VfL Bochum",
+   "short": "Bochum",
+   "icon": "https://i.imgur.com/5jy3Gfr.png"
+  },
+  "Braunschweig": {
+   "id": 74,
+   "name": "Eintracht Braunschweig",
+   "short": "Braunschweig",
+   "icon": "https://upload.wikimedia.org/wikipedia/de/4/45/Logo_Eintracht_Braunschweig.svg"
+  },
+  "Burghausen": {
+   "id": 73,
+   "name": "Wacker Burghausen",
+   "short": "Burghausen",
+   "icon": "https://www.openligadb.de/images/teamicons/Wacker_Burghausen.gif"
+  },
+  "CZ Jena": {
+   "id": 69,
+   "name": "FC Carl Zeiss Jena",
+   "short": "Jena",
+   "icon": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Logo_FC_Carl_Zeiss_Jena.svg"
+  },
+  "Chemnitz": {
+   "id": 202,
+   "name": "Chemnitzer FC",
+   "short": "Chemnitz",
+   "icon": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Chemnitzer_FC_Logo.svg/120px-Chemnitzer_FC_Logo.svg.png?utm_source=de.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+  },
+  "Cottbus": {
+   "id": 93,
+   "name": "Energie Cottbus",
+   "short": "Cottbus",
+   "icon": "https://upload.wikimedia.org/wikipedia/commons/5/55/Logo_Energie_Cottbus.svg"
+  },
+  "Dresden": {
+   "id": 177,
+   "name": "Dynamo Dresden",
+   "short": "Dresden",
+   "icon": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Logo_SG_Dynamo_Dresden_neu.svg/960px-Logo_SG_Dynamo_Dresden_neu.svg.png"
+  },
+  "Duisburg": {
+   "id": 107,
+   "name": "MSV Duisburg",
+   "short": "Duisburg",
+   "icon": "https://upload.wikimedia.org/wikipedia/en/c/c8/Msv_duisburg%28new%29.svg"
+  },
+  "Dusseldorf": {
+   "id": 185,
+   "name": "Fortuna Düsseldorf",
+   "short": "Düsseldorf",
+   "icon": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Fortuna_D%C3%BCsseldorf.svg/960px-Fortuna_D%C3%BCsseldorf.svg.png"
+  },
+  "Ein Frankfurt": {
+   "id": 91,
+   "name": "Eintracht Frankfurt",
+   "short": "Frankfurt",
+   "icon": "https://i.imgur.com/X8NFkOb.png"
+  },
+  "Ein Trier": {
+   "id": 900003,
+   "name": "SV Eintracht Trier",
+   "short": "Trier",
+   "icon": null
+  },
+  "Erfurt": {
+   "id": 2111,
+   "name": "Rot-Weiß Erfurt",
+   "short": "Erfurt",
+   "icon": "https://derivates.kicker.de/image/fetch/f_webp/w_120%2Ch_120%2Cc_fit%2Cq_auto:best/https://mediadb.kicker.de/2018/fussball/vereine/xxl/61_20170721536.png"
+  },
+  "Erzgebirge Aue": {
+   "id": 66,
+   "name": "Erzgebirge Aue",
+   "short": "Aue",
+   "icon": "https://upload.wikimedia.org/wikipedia/de/thumb/1/13/Fc_erzgebirge_aue.svg/960px-Fc_erzgebirge_aue.svg.png"
+  },
+  "Essen": {
+   "id": 109,
+   "name": "Rot-Weiss Essen",
+   "short": "RW Essen",
+   "icon": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Rot-Weiss_Essen.png"
+  },
+  "F Koln": {
+   "id": 1718,
+   "name": "Fortuna Köln",
+   "short": "Fortuna Köln",
+   "icon": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/SC_Fortuna_Koeln_Logo_2013–2019%2C_2026–.svg/250px-SC_Fortuna_Koeln_Logo_2013–2019%2C_2026–.svg.png"
+  },
+  "FC Koln": {
+   "id": 65,
+   "name": "1. FC Köln",
+   "short": "Köln",
+   "icon": "https://upload.wikimedia.org/wikipedia/commons/0/01/1._FC_Koeln_Logo_2014%E2%80%93.svg"
+  },
+  "FSV Frankfurt": {
+   "id": 172,
+   "name": "FSV Frankfurt",
+   "short": "FSV Frankfurt",
+   "icon": "https://upload.wikimedia.org/wikipedia/commons/c/ce/FSV_Frankfurt_1899.svg"
+  },
+  "Freiburg": {
+   "id": 112,
+   "name": "SC Freiburg",
+   "short": "Freiburg",
+   "icon": "https://i.imgur.com/r3mvi0h.png"
+  },
+  "Greuther Furth": {
+   "id": 115,
+   "name": "SpVgg Greuther Fürth",
+   "short": "Fürth",
+   "icon": "https://i.imgur.com/pwuVbKr.png"
+  },
+  "Gutersloh": {
+   "id": 900004,
+   "name": "FC Gütersloh",
+   "short": "Gütersloh",
+   "icon": null
+  },
+  "Hannover": {
+   "id": 55,
+   "name": "Hannover 96",
+   "short": "Hannover",
+   "icon": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Hannover_96_Logo.svg"
+  },
+  "Hertha": {
+   "id": 54,
+   "name": "Hertha BSC",
+   "short": "Hertha",
+   "icon": "https://i.imgur.com/apFwbYZ.png"
+  },
+  "Homburg": {
+   "id": 900005,
+   "name": "FC 08 Homburg",
+   "short": "Homburg",
+   "icon": null
+  },
+  "Kaiserslautern": {
+   "id": 76,
+   "name": "1. FC Kaiserslautern",
+   "short": "Kaiserslautern",
+   "icon": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Logo_1_FC_Kaiserslautern.svg"
+  },
+  "Karlsruhe": {
+   "id": 105,
+   "name": "Karlsruher SC",
+   "short": "Karlsruhe",
+   "icon": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Karlsruher_SC_Logo_2.svg"
+  },
+  "Leipzig": {
+   "id": 900002,
+   "name": "VfB Leipzig",
+   "short": "VfB Leipzig",
+   "icon": null
+  },
+  "Lubeck": {
+   "id": 532,
+   "name": "VfB Lübeck",
+   "short": "Lübeck",
+   "icon": "http://upload.wikimedia.org/wikipedia/de/8/86/VfB_L%C3%BCbeck.svg"
+  },
+  "M'gladbach": {
+   "id": 87,
+   "name": "Borussia Mönchengladbach",
+   "short": "Gladbach",
+   "icon": "https://i.imgur.com/KSIk0Eu.png"
+  },
+  "Mainz": {
+   "id": 81,
+   "name": "1. FSV Mainz 05",
+   "short": "Mainz",
+   "icon": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Logo_Mainz_05.svg"
+  },
+  "Mannheim": {
+   "id": 553,
+   "name": "SV Waldhof Mannheim",
+   "short": "Mannheim",
+   "icon": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Svwaldhof.svg/960px-Svwaldhof.svg.png"
+  },
+  "Meppen": {
+   "id": 599,
+   "name": "SV Meppen",
+   "short": "Meppen",
+   "icon": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/SV_Meppen_Logo_2022.svg/250px-SV_Meppen_Logo_2022.svg.png"
+  },
+  "Munich 1860": {
+   "id": 125,
+   "name": "TSV 1860 München",
+   "short": "1860 München",
+   "icon": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/TSV_1860_M%C3%BCnchen.svg/960px-TSV_1860_M%C3%BCnchen.svg.png"
+  },
+  "Nurnberg": {
+   "id": 79,
+   "name": "1. FC Nürnberg",
+   "short": "Nürnberg",
+   "icon": "https://upload.wikimedia.org/wikipedia/commons/f/fa/1._FC_Nürnberg_logo.svg"
+  },
+  "Oberhausen": {
+   "id": 173,
+   "name": "Rot-Weiss Oberhausen",
+   "short": "Oberhausen",
+   "icon": "https://upload.wikimedia.org/wikipedia/de/thumb/0/0f/Rot_Weiss_Oberhausen_Logo.svg/1024px-Rot_Weiss_Oberhausen_Logo.svg.png"
+  },
+  "Offenbach": {
+   "id": 29,
+   "name": "Kickers Offenbach",
+   "short": "Offenbach",
+   "icon": "https://upload.wikimedia.org/wikipedia/de/thumb/f/f9/Logo_Kickers_Offenbach.svg/200px-Logo_Kickers_Offenbach.svg.png"
+  },
+  "Oldenburg": {
+   "id": 600,
+   "name": "VfB Oldenburg",
+   "short": "Oldenburg",
+   "icon": "https://upload.wikimedia.org/wikipedia/commons/b/bc/VfB_Oldenburg.svg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original"
+  },
+  "Osnabruck": {
+   "id": 36,
+   "name": "VfL Osnabrück",
+   "short": "Osnabrück",
+   "icon": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/VfL_Osnabrueck_Logo_2021%E2%80%93.svg/960px-VfL_Osnabrueck_Logo_2021%E2%80%93.svg.png"
+  },
+  "Paderborn": {
+   "id": 31,
+   "name": "SC Paderborn 07",
+   "short": "Paderborn",
+   "icon": "https://upload.wikimedia.org/wikipedia/commons/e/e3/SC_Paderborn_07_Logo.svg"
+  },
+  "RW Essen": {
+   "id": 109,
+   "name": "Rot-Weiss Essen",
+   "short": "RW Essen",
+   "icon": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Rot-Weiss_Essen.png"
+  },
+  "Regensburg": {
+   "id": 181,
+   "name": "Jahn Regensburg",
+   "short": "Regensburg",
+   "icon": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Jahn_Regensburg_logo2014.svg/960px-Jahn_Regensburg_logo2014.svg.png"
+  },
+  "Reutlingen": {
+   "id": 900006,
+   "name": "SSV Reutlingen 05",
+   "short": "Reutlingen",
+   "icon": null
+  },
+  "Saarbrucken": {
+   "id": 417,
+   "name": "1. FC Saarbrücken",
+   "short": "Saarbrücken",
+   "icon": "https://upload.wikimedia.org/wikipedia/de/thumb/f/ff/1._FC_Saarbr%C3%BCcken.svg/960px-1._FC_Saarbr%C3%BCcken.svg.png"
+  },
+  "Schweinfurt": {
+   "id": 2952,
+   "name": "1. FC Schweinfurt 05",
+   "short": "Schweinfurt",
+   "icon": "https://upload.wikimedia.org/wikipedia/de/thumb/7/7c/1._FC_Schweinfurt_05.svg/960px-1._FC_Schweinfurt_05.svg.png"
+  },
+  "Siegen": {
+   "id": 900007,
+   "name": "Sportfreunde Siegen",
+   "short": "Siegen",
+   "icon": null
+  },
+  "St Pauli": {
+   "id": 98,
+   "name": "FC St. Pauli",
+   "short": "St. Pauli",
+   "icon": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Fc_st_pauli_logo.svg"
+  },
+  "Stuttgarter K": {
+   "id": 178,
+   "name": "Stuttgarter Kickers",
+   "short": "Stuttg. Kickers",
+   "icon": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Stuttgarter_Kickers_Logo.svg/240px-Stuttgarter_Kickers_Logo.svg.png"
+  },
+  "TB Berlin": {
+   "id": 900008,
+   "name": "Tennis Borussia Berlin",
+   "short": "TeBe",
+   "icon": null
+  },
+  "Uerdingen": {
+   "id": 563,
+   "name": "KFC Uerdingen 05",
+   "short": "Uerdingen",
+   "icon": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Logo_Uerdingen_Od_1996.gif"
+  },
+  "Ulm": {
+   "id": 564,
+   "name": "SSV Ulm 1846",
+   "short": "Ulm",
+   "icon": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/SSV_Ulm_1846_Fussball.svg/960px-SSV_Ulm_1846_Fussball.svg.png"
+  },
+  "Union Berlin": {
+   "id": 80,
+   "name": "1. FC Union Berlin",
+   "short": "Union Berlin",
+   "icon": "https://assets.dfb.de/uploads/000/018/232/small_union-Berlin.jpg"
+  },
+  "Unterhaching": {
+   "id": 116,
+   "name": "SpVgg Unterhaching",
+   "short": "Unterhaching",
+   "icon": "https://upload.wikimedia.org/wikipedia/de/thumb/1/1f/SpVgg_Unterhaching_Logo_2012.svg/229px-SpVgg_Unterhaching_Logo_2012.svg.png"
+  },
+  "Wattenscheid": {
+   "id": 900001,
+   "name": "SG Wattenscheid 09",
+   "short": "Wattenscheid",
+   "icon": null
+  },
+  "Wolfsburg": {
+   "id": 131,
+   "name": "VfL Wolfsburg",
+   "short": "Wolfsburg",
+   "icon": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/VfL_Wolfsburg_logo_2026.svg/960px-VfL_Wolfsburg_logo_2026.svg.png"
+  },
+  "Wuppertaler": {
+   "id": 137,
+   "name": "Wuppertaler SV",
+   "short": "Wuppertal",
+   "icon": "https://upload.wikimedia.org/wikipedia/de/9/9b/WuppertalerSVLogo.svg"
+  },
+  "Zwickau": {
+   "id": 1979,
+   "name": "FSV Zwickau",
+   "short": "Zwickau",
+   "icon": "https://upload.wikimedia.org/wikipedia/de/thumb/0/01/FSV_Zwickau_Logo.svg/120px-FSV_Zwickau_Logo.svg.png"
+  }
+ }
+}

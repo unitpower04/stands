@@ -304,21 +304,31 @@ function buildModel(osm, center, capacity, design = {}) {
   };
 }
 
+// Grundstruktur ohne eigenes Design: nach Kapazität (große Stadien geschlossen, kleine mit Haupttribüne + Stehrängen + Flutlicht)
+function autoDesign(cap) {
+  const c = cap || 5000;
+  if (c >= 25000) return { shape: "box", corners: "closed", stands: { main: [28, 26], opp: [26, 24], endA: [24, 22], endB: [24, 22] } };
+  if (c >= 12000) return { shape: "box", corners: "open", stands: { main: [22, 20], opp: [18, 16], endA: [16, 12], endB: [16, 12] }, lights: { h: 40 } };
+  if (c >= 5000) return { shape: "box", corners: "open", stands: { main: [16, 13], opp: [12, 8], endA: [10, 6, 0], endB: [10, 6, 0] }, lights: { h: 32 } };
+  return { shape: "box", corners: "open", gap: [8, 6], stands: { main: [12, 9], opp: [7, 4, 0], endA: [6, 3, 0], endB: [0, 0] }, lights: { h: 26 } };
+}
+
 // ---------- Hauptprogramm ----------
 const result = [];
 for (const club of cfg.clubs) {
   const st = club.stadium;
-  if (result.some((r) => r.id === st.id)) continue;
+  if (!st || result.some((r) => r.id === st.id)) continue;
   const wd = wikidataFor(st.dewiki) || {};
   const ov = overrides[st.id] || {};
   const info = { ...wd, ...ov };
+  if (st.capacity) info.capacity = st.capacity; // aktuelle Kapazität aus der Liga-Datei (Wikipedia-Saisonartikel)
   if (info.lat == null) {
     console.warn(`! ${st.id}: keine Koordinaten – übersprungen`);
     continue;
   }
   process.stdout.write(`${st.id} … `);
   const osm = await fetchOsm(st.id, info.lat, info.lng);
-  const m = buildModel(osm, [info.lng, info.lat], info.capacity, designs[st.id] || designs._default || {});
+  const m = buildModel(osm, [info.lng, info.lat], info.capacity, designs[st.id] || autoDesign(info.capacity));
   console.log(`${m.source}, ${m.model.features.length} Bauteile`);
   result.push({
     id: st.id,

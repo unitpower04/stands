@@ -3,7 +3,7 @@ import { Link, useNavigate, useSearchParams } from "react-router";
 import { ClubLogo } from "../components/ClubLogo";
 import { Icon } from "../components/Icon";
 import { fmtDate, score } from "../lib/format";
-import { currentSeason, FIRST_SEASON, seasonLabel, seasonMatches, teamsOf, type OLMatch, type OLTeam } from "../lib/openligadb";
+import { currentSeason, FIRST_SEASON, matchExtId, seasonLabel, seasonMatches, teamsOf, type OLMatch, type OLTeam } from "../lib/openligadb";
 import { useStore } from "../lib/store";
 import { supabase } from "../lib/supabase";
 import type { Club, Stadium } from "../lib/types";
@@ -27,7 +27,7 @@ async function loadSeason(season: number): Promise<Match[]> {
 }
 
 const isFuture = (m: OLMatch, now: number) => new Date(m.utc || m.date).getTime() > now;
-const extId = (m: OLMatch) => `openligadb:${m.id}`;
+const extId = matchExtId;
 
 type Toast = { text: string; stadiumId: string | null; undo?: () => void };
 
@@ -297,7 +297,7 @@ function visitRow(m: Match, catalog: { clubByOld: Map<number, Club>; stadiumById
       competition: COMPS.find((c) => c.code === m.comp)?.label ?? m.league,
       season: m.season,
       round: m.round,
-      source: "openligadb",
+      source: m.ext ? "history" : "openligadb",
       external_id: extId(m),
       note: note?.trim() || null,
     },

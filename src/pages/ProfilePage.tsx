@@ -1,9 +1,8 @@
 import { useEffect, useState } from "react";
-import { ClubLogo } from "../components/ClubLogo";
+import { ClubPicker } from "../components/ClubPicker";
 import { Icon } from "../components/Icon";
 import { useStore } from "../lib/store";
 import { supabase } from "../lib/supabase";
-import type { Club } from "../lib/types";
 
 export default function ProfilePage() {
   const { profile, catalog, favorites, toggleFavorite, refreshProfile, session } = useStore();
@@ -17,12 +16,6 @@ export default function ProfilePage() {
     await refreshProfile();
     setSaved(true);
     setTimeout(() => setSaved(false), 1500);
-  }
-
-  const byLeague = new Map<string, Club[]>();
-  for (const c of catalog?.clubs || []) {
-    const k = c.league_id || "andere";
-    byLeague.set(k, [...(byLeague.get(k) || []), c]);
   }
 
   return (
@@ -48,34 +41,14 @@ export default function ProfilePage() {
         <h2 className="label flex items-center gap-1.5">
           <Icon name="star" className="h-3.5 w-3.5 text-accent" filled /> Lieblingsvereine
         </h2>
-        <p className="mb-3 text-sm text-muted">Stehen beim Eintragen ganz oben – du musst nicht lange suchen.</p>
-        {[...byLeague.entries()].map(([lid, clubs]) => (
-          <div key={lid} className="mb-4">
-            <div className="mb-2 text-xs font-semibold text-muted">{catalog?.leagues.find((l) => l.id === lid)?.name ?? "Weitere"}</div>
-            <div className="grid grid-cols-2 gap-2">
-              {clubs.map((c) => {
-                const on = favorites.includes(c.id);
-                return (
-                  <button
-                    key={c.id}
-                    onClick={() => toggleFavorite(c.id)}
-                    className={`card flex items-center gap-2.5 px-3 py-2.5 text-left text-sm font-semibold transition ${on ? "border-accent bg-accent/10" : "hover:border-muted"}`}
-                  >
-                    <ClubLogo name={c.name} url={c.logo_url} color={c.color_primary} size={26} />
-                    <span className="min-w-0 flex-1 truncate">{c.short_name || c.name}</span>
-                    <Icon name="star" className={`h-4 w-4 shrink-0 ${on ? "text-accent" : "text-line"}`} filled={on} />
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        ))}
+        <p className="mb-3 text-sm text-muted">Stehen beim Eintragen ganz oben. Suche nach Name oder Stadt – oder klappe Land → Liga auf.</p>
+        {catalog && <ClubPicker clubs={catalog.clubs} leagues={catalog.leagues} selected={favorites} onToggle={toggleFavorite} />}
       </section>
 
       <section className="card p-4 text-xs leading-relaxed text-muted">
         <p className="mb-1 font-semibold text-text">Datenquellen</p>
-        Satellitenbilder: Esri World Imagery (Esri, Maxar, Earthstar Geographics). 3D-Stadien aus OpenStreetMap-Gebäudedaten (© OpenStreetMap-Mitwirkende, ODbL).
-        Fakten: Wikidata (CC0). Texte: Wikipedia (CC BY-SA). Bilder: Wikimedia Commons (Lizenz und Urheber am Bild). Spieldaten: OpenLigaDB.
+        Satellitenbilder: Esri World Imagery (Esri, Maxar, Earthstar Geographics). 3D-Stadien: Lage und Umriss aus OpenStreetMap (© OpenStreetMap-Mitwirkende, ODbL).
+        Fakten: Wikidata (CC0). Texte: Wikipedia (CC BY-SA). Bilder: Wikimedia Commons (Lizenz und Urheber am Bild). Spieldaten: OpenLigaDB; Bundesliga 1990–2002 footballcsv/openfootball (CC0); 2. Bundesliga 1993–2006 football-data.co.uk.
       </section>
 
       <button className="btn-danger w-full" onClick={() => supabase.auth.signOut()}>

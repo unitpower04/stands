@@ -1,17 +1,5 @@
 {
-  "_doc": "Grundstruktur je Stadion (Schlüssel = Stadion-id). shape \"box\": vier Tribünen stands.main/opp (Längsseiten) und endA/endB (Hintertor) als [Tiefe m, Höhe m, Dach 1/0, Längenanteil]; die größere Tribüne wird automatisch auf die Seite gelegt, wo OSM die tiefere Tribüne zeigt. corners \"closed\"|\"open\"|[4 Werte]; lights {h} = 4 Flutlichtmasten; towers/pylons. Ohne shape: runde/ovale Schüssel (n, A, B, height, roof ring|dome, facade, cube, bank). Siehe scripts/lib/designer.mjs.",
-  "_default": {
-    "shape": "box",
-    "stands": {
-      "default": [
-        18,
-        14,
-        1,
-        1
-      ]
-    },
-    "corners": "open"
-  },
+  "_doc": "Grundstruktur je Stadion (Schlüssel = Stadion-id). shape \"box\": vier Tribünen stands.main/opp (Längsseiten) und endA/endB (Hintertor) als [Tiefe m, Höhe m, Dach 1/0, Längenanteil]; die größere Tribüne wird automatisch auf die Seite gelegt, wo OSM die tiefere Tribüne zeigt. corners \"closed\"|\"open\"|[4 Werte]; lights {h} = 4 Flutlichtmasten; towers/pylons. Ohne shape: runde/ovale Schüssel (n, A, B, height, roof ring|dome, facade, cube, bank). Stadien ohne Eintrag bekommen eine Grundstruktur nach Kapazität (autoDesign in scripts/build-stadiums.mjs). Siehe scripts/lib/designer.mjs.",
   "allianz-arena": {
     "n": 2.2,
     "height": 44,

@@ -1,0 +1,336 @@
+{
+  "league": {
+    "id": "de-rlw",
+    "name": "Regionalliga West",
+    "country": "DE",
+    "level": 4,
+    "openligadb": null,
+    "season": 2026
+  },
+  "clubs": [
+    {
+      "id": "vfl-bochum-ii",
+      "openligadb_id": null,
+      "name": "VfL Bochum II",
+      "short": "Bochum II",
+      "city": "Bochum",
+      "colors": [
+        "#005CA9",
+        "#FFFFFF"
+      ],
+      "club_dewiki": "VfL Bochum",
+      "stadium": {
+        "id": "mondpalast-arena",
+        "dewiki": "Mondpalast-Arena",
+        "capacity": 4999,
+        "city": "Herne"
+      }
+    },
+    {
+      "id": "sportfreunde-siegen",
+      "openligadb_id": null,
+      "name": "Sportfreunde Siegen",
+      "short": "Sportfreunde Siegen",
+      "city": "Siegen",
+      "colors": [
+        "#E30613",
+        "#FFFFFF"
+      ],
+      "club_dewiki": "Sportfreunde Siegen",
+      "stadium": {
+        "id": "leimbachstadion",
+        "dewiki": "Leimbachstadion",
+        "capacity": 18500,
+        "city": "Siegen"
+      }
+    },
+    {
+      "id": "sg-wattenscheid-09",
+      "openligadb_id": null,
+      "name": "SG Wattenscheid 09",
+      "short": "Wattenscheid 09",
+      "city": "Wattenscheid",
+      "colors": [
+        "#1A1A1A",
+        "#E30613"
+      ],
+      "club_dewiki": "SG Wattenscheid 09",
+      "stadium": {
+        "id": "lohrheidestadion",
+        "dewiki": "Lohrheidestadion",
+        "capacity": 16387,
+        "city": "Wattenscheid"
+      }
+    },
+    {
+      "id": "sc-paderborn-07-ii",
+      "openligadb_id": null,
+      "name": "SC Paderborn 07 II",
+      "short": "Paderborn 07 II",
+      "city": "Paderborn",
+      "colors": [
+        "#005CA9",
+        "#1A1A1A"
+      ],
+      "club_dewiki": "SC Paderborn 07",
+      "stadium": {
+        "id": "home-deluxe-arena",
+        "dewiki": "Home-Deluxe-Arena",
+        "capacity": 15000,
+        "city": "Paderborn"
+      }
+    },
+    {
+      "id": "rot-weiss-oberhausen",
+      "openligadb_id": null,
+      "name": "Rot-Weiß Oberhausen",
+      "short": "Rot-Weiß Oberhausen",
+      "city": "Oberhausen",
+      "colors": [
+        "#E30613",
+        "#FFFFFF"
+      ],
+      "club_dewiki": "Rot-Weiß Oberhausen",
+      "stadium": {
+        "id": "stadion-niederrhein",
+        "dewiki": "Stadion Niederrhein",
+        "capacity": 14000,
+        "city": "Oberhausen"
+      }
+    },
+    {
+      "id": "sv-bergisch-gladbach-09",
+      "openligadb_id": null,
+      "name": "SV Bergisch Gladbach 09",
+      "short": "Bergisch Gladbach 09",
+      "city": "Bergisch Gladbach",
+      "colors": [
+        "#E30613",
+        "#FFFFFF"
+      ],
+      "club_dewiki": "SV Bergisch Gladbach 09",
+      "stadium": {
+        "id": "belkaw-arena",
+        "dewiki": "BELKAW-Arena",
+        "capacity": 10500,
+        "city": "Bergisch Gladbach"
+      }
+    },
+    {
+      "id": "bonner-sc",
+      "openligadb_id": null,
+      "name": "Bonner SC",
+      "short": "Bonner SC",
+      "city": "Bonn",
+      "colors": [
+        "#E30613",
+        "#1A1A1A"
+      ],
+      "club_dewiki": "Bonner SC",
+      "stadium": {
+        "id": "sportpark-nord",
+        "dewiki": "Sportpark Nord (Bonn)",
+        "capacity": 10164,
+        "city": "Bonn"
+      }
+    },
+    {
+      "id": "sportfreunde-lotte",
+      "openligadb_id": null,
+      "name": "Sportfreunde Lotte",
+      "short": "Sportfreunde Lotte",
+      "city": "Lotte",
+      "colors": [
+        "#0057A8",
+        "#FFFFFF"
+      ],
+      "club_dewiki": "Sportfreunde Lotte",
+      "stadium": {
+        "id": "stadion-am-lotter-kreuz",
+        "dewiki": "Stadion am Lotter Kreuz",
+        "capacity": 10059,
+        "city": "Lotte"
+      }
+    },
+    {
+      "id": "borussia-moenchengladbach-ii",
+      "openligadb_id": null,
+      "name": "Borussia Mönchengladbach II",
+      "short": "Borussia Mönchengladbach II",
+      "city": "Mönchengladbach",
+      "colors": [
+        "#00A14B",
+        "#1A1A1A"
+      ],
+      "club_dewiki": "Borussia Mönchengladbach",
+      "stadium": {
+        "id": "grenzlandstadion",
+        "dewiki": "Grenzlandstadion",
+        "capacity": 10000,
+        "city": "Mönchengladbach"
+      }
+    },
+    {
+      "id": "borussia-dortmund-ii",
+      "openligadb_id": null,
+      "name": "Borussia Dortmund II",
+      "short": "Borussia Dortmund II",
+      "city": "Dortmund",
+      "colors": [
+        "#FDE100",
+        "#1A1A1A"
+      ],
+      "club_dewiki": "Borussia Dortmund II",
+      "stadium": {
+        "id": "stadion-rote-erde",
+        "dewiki": "Stadion Rote Erde",
+        "capacity": 9999,
+        "city": "Dortmund"
+      }
+    },
+    {
+      "id": "fc-guetersloh",
+      "openligadb_id": null,
+      "name": "FC Gütersloh",
+      "short": "Gütersloh",
+      "city": "Gütersloh",
+      "colors": [
+        "#0057A8",
+        "#FFFFFF"
+      ],
+      "club_dewiki": "FC Gütersloh (2000)",
+      "stadium": {
+        "id": "heidewaldstadion",
+        "dewiki": "Heidewaldstadion",
+        "capacity": 8400,
+        "city": "Gütersloh"
+      }
+    },
+    {
+      "id": "1-fc-koeln-ii",
+      "openligadb_id": null,
+      "name": "1. FC Köln II",
+      "short": "Köln II",
+      "city": "Köln",
+      "colors": [
+        "#ED1C24",
+        "#FFFFFF"
+      ],
+      "club_dewiki": "1. FC Köln II",
+      "stadium": {
+        "id": "rheinenergiesportpark",
+        "dewiki": "RheinEnergieSportpark",
+        "capacity": 5457,
+        "city": "Köln"
+      }
+    },
+    {
+      "id": "vfb-03-hilden",
+      "openligadb_id": null,
+      "name": "VfB 03 Hilden",
+      "short": "03 Hilden",
+      "city": "Hilden",
+      "colors": [
+        "#0057A8",
+        "#FFFFFF"
+      ],
+      "club_dewiki": "VfB 03 Hilden",
+      "stadium": {
+        "id": "sportanlage-bandsbusch",
+        "dewiki": "Sportanlage Bandsbusch",
+        "capacity": 4500,
+        "city": "Hilden"
+      }
+    },
+    {
+      "id": "sv-westfalia-rhynern",
+      "openligadb_id": null,
+      "name": "SV Westfalia Rhynern",
+      "short": "Westfalia Rhynern",
+      "city": "Hamm",
+      "colors": [
+        "#E30613",
+        "#FFFFFF"
+      ],
+      "club_dewiki": "SV Westfalia Rhynern",
+      "stadium": {
+        "id": "westfalia-sportpark",
+        "dewiki": "Westfalia-Sportpark",
+        "capacity": 3500,
+        "city": "Hamm"
+      }
+    },
+    {
+      "id": "1-fc-bocholt",
+      "openligadb_id": null,
+      "name": "1. FC Bocholt",
+      "short": "Bocholt",
+      "city": "Bocholt",
+      "colors": [
+        "#E30613",
+        "#FFFFFF"
+      ],
+      "club_dewiki": "1. FC Bocholt",
+      "stadium": {
+        "id": "stadion-am-huenting",
+        "dewiki": "Stadion am Hünting",
+        "capacity": 3310,
+        "city": "Bocholt"
+      }
+    },
+    {
+      "id": "sv-roedinghausen",
+      "openligadb_id": null,
+      "name": "SV Rödinghausen",
+      "short": "Rödinghausen",
+      "city": "Rödinghausen",
+      "colors": [
+        "#0057A8",
+        "#FFFFFF"
+      ],
+      "club_dewiki": "SV Rödinghausen",
+      "stadium": {
+        "id": "haecker-wiehenstadion",
+        "dewiki": "Häcker-Wiehenstadion",
+        "capacity": 3140,
+        "city": "Rödinghausen"
+      }
+    },
+    {
+      "id": "fc-schalke-04-ii",
+      "openligadb_id": null,
+      "name": "FC Schalke 04 II",
+      "short": "Schalke 04 II",
+      "city": "Gelsenkirchen",
+      "colors": [
+        "#004D9D",
+        "#FFFFFF"
+      ],
+      "club_dewiki": "FC Schalke 04",
+      "stadium": {
+        "id": "parkstadion",
+        "dewiki": "Parkstadion",
+        "capacity": 2999,
+        "city": "Gelsenkirchen"
+      }
+    },
+    {
+      "id": "sc-wiedenbrueck",
+      "openligadb_id": null,
+      "name": "SC Wiedenbrück",
+      "short": "Wiedenbrück",
+      "city": "Rheda-Wiedenbrück",
+      "colors": [
+        "#00843D",
+        "#FFFFFF"
+      ],
+      "club_dewiki": "SC Wiedenbrück",
+      "stadium": {
+        "id": "jahnstadion",
+        "dewiki": "Jahnstadion (Rheda-Wiedenbrück)",
+        "capacity": 2500,
+        "city": "Rheda-Wiedenbrück"
+      }
+    }
+  ]
+}

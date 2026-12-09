@@ -1,0 +1,331 @@
+{
+  "league": {
+    "id": "de-rln",
+    "name": "Regionalliga Nord",
+    "country": "DE",
+    "level": 4,
+    "openligadb": "rln",
+    "season": 2026
+  },
+  "clubs": [
+    {
+      "id": "1-fc-phoenix-luebeck",
+      "openligadb_id": 6326,
+      "name": "1. FC Phönix Lübeck",
+      "short": "Phönix Lübeck",
+      "city": "Lübeck",
+      "colors": [
+        "#F5A300",
+        "#1A1A1A"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "stadion-am-flugplatz",
+        "dewiki": "Stadion am Flugplatz",
+        "capacity": null,
+        "city": "Lübeck"
+      }
+    },
+    {
+      "id": "atlas-delmenhorst",
+      "openligadb_id": 5024,
+      "name": "Atlas Delmenhorst",
+      "short": "SV Atlas Delmenhorst",
+      "city": "Delmenhorst",
+      "colors": [
+        "#004B93",
+        "#FFD400"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "staedtisches-stadion-an-der-duesternortstrasse",
+        "dewiki": "Städtisches Stadion an der Düsternortstraße",
+        "capacity": 0,
+        "city": "Delmenhorst"
+      }
+    },
+    {
+      "id": "bremer-sv",
+      "openligadb_id": 2727,
+      "name": "Bremer SV",
+      "short": "Bremer SV",
+      "city": "Bremen",
+      "colors": [
+        "#E30613",
+        "#FFFFFF"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "stadion-am-panzenberg",
+        "dewiki": "Stadion am Panzenberg",
+        "capacity": 5000,
+        "city": "Bremen"
+      }
+    },
+    {
+      "id": "eimsbuetteler-tv",
+      "openligadb_id": 8803,
+      "name": "Eimsbütteler TV",
+      "short": "Eimsbütteler TV",
+      "city": "Hamburg",
+      "colors": [
+        "#C8102E",
+        "#FFFFFF"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "sportpark-hinschenfelde",
+        "dewiki": "Sportpark Hinschenfelde",
+        "capacity": 4500,
+        "city": "Hamburg"
+      }
+    },
+    {
+      "id": "eintracht-norderstedt",
+      "openligadb_id": 4342,
+      "name": "Eintracht Norderstedt",
+      "short": "Eintracht Norderstedt",
+      "city": "Norderstedt",
+      "colors": [
+        "#0054A6",
+        "#E30613"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "edmund-plambeck-stadion",
+        "dewiki": "Edmund-Plambeck-Stadion",
+        "capacity": 5068,
+        "city": "Norderstedt"
+      }
+    },
+    {
+      "id": "fc-st-pauli-ii",
+      "openligadb_id": 1765,
+      "name": "FC St. Pauli II",
+      "short": "FC St. Pauli II",
+      "city": null,
+      "colors": [
+        "#6B4226",
+        "#FFFFFF"
+      ],
+      "club_dewiki": null,
+      "stadium": null
+    },
+    {
+      "id": "fsv-schoeningen",
+      "openligadb_id": 8802,
+      "name": "FSV Schöningen",
+      "short": "FSV Schöningen",
+      "city": "Schöningen",
+      "colors": [
+        "#E30613",
+        "#FFFFFF"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "elm-stadion",
+        "dewiki": "Elm-Stadion",
+        "capacity": null,
+        "city": "Schöningen"
+      }
+    },
+    {
+      "id": "hamburger-sv-ii",
+      "openligadb_id": 1761,
+      "name": "Hamburger SV II",
+      "short": "Hamburger SV II",
+      "city": "Hamburg",
+      "colors": [
+        "#0A3F86",
+        "#FFFFFF"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "stadion-hoheluft",
+        "dewiki": "Stadion Hoheluft",
+        "capacity": 0,
+        "city": "Hamburg"
+      }
+    },
+    {
+      "id": "hannover-96-ii",
+      "openligadb_id": 1766,
+      "name": "Hannover 96 II",
+      "short": "Hannover 96 II",
+      "city": "Hannover",
+      "colors": [
+        "#00843D",
+        "#1A1A1A"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "eilenriedestadion",
+        "dewiki": "Eilenriedestadion",
+        "capacity": null,
+        "city": "Hannover"
+      }
+    },
+    {
+      "id": "hsc-hannover",
+      "openligadb_id": 8804,
+      "name": "HSC Hannover",
+      "short": "HSC Hannover",
+      "city": "Hannover",
+      "colors": [
+        "#0057A0",
+        "#FFFFFF"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "hsc-stadion-constantinstrasse",
+        "dewiki": "HSC-Stadion Constantinstraße",
+        "capacity": null,
+        "city": "Hannover"
+      }
+    },
+    {
+      "id": "kickers-emden",
+      "openligadb_id": 180,
+      "name": "Kickers Emden",
+      "short": "Kickers Emden",
+      "city": "Emden",
+      "colors": [
+        "#E30613",
+        "#1A1A1A"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "ostfriesland-stadion",
+        "dewiki": "Ostfriesland-Stadion",
+        "capacity": 7200,
+        "city": "Emden"
+      }
+    },
+    {
+      "id": "sc-weiche-flensburg-08",
+      "openligadb_id": 2393,
+      "name": "SC Weiche Flensburg 08",
+      "short": "Weiche Flensburg 08",
+      "city": "Flensburg",
+      "colors": [
+        "#0072BC",
+        "#FFD200"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "manfred-werner-stadion",
+        "dewiki": "Manfred-Werner-Stadion",
+        "capacity": null,
+        "city": "Flensburg"
+      }
+    },
+    {
+      "id": "spvgg-drochtersen-assel",
+      "openligadb_id": 4341,
+      "name": "SpVgg Drochtersen/Assel",
+      "short": "SV Drochtersen/Assel",
+      "city": "Drochtersen",
+      "colors": [
+        "#FFD200",
+        "#0057A8"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "kehdinger-stadion",
+        "dewiki": "Kehdinger Stadion",
+        "capacity": 3000,
+        "city": "Drochtersen"
+      }
+    },
+    {
+      "id": "ssv-jeddeloh-ii",
+      "openligadb_id": 4762,
+      "name": "SSV Jeddeloh II",
+      "short": "SSV Jeddeloh",
+      "city": "Edewecht",
+      "colors": [
+        "#E30613",
+        "#FFFFFF"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "haskamp-arena",
+        "dewiki": "HASKAMP-Arena",
+        "capacity": null,
+        "city": "Edewecht"
+      }
+    },
+    {
+      "id": "sv-todesfelde",
+      "openligadb_id": 5213,
+      "name": "SV Todesfelde",
+      "short": "SVT",
+      "city": "Todesfelde",
+      "colors": [
+        "#1A1A1A",
+        "#FFFFFF"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "joda-sportpark",
+        "dewiki": "Joda Sportpark",
+        "capacity": 2000,
+        "city": "Todesfelde"
+      }
+    },
+    {
+      "id": "vfb-luebeck",
+      "openligadb_id": 532,
+      "name": "VfB Lübeck",
+      "short": "VfB Lübeck",
+      "city": "Lübeck",
+      "colors": [
+        "#00843D",
+        "#FFFFFF"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "stadion-an-der-lohmuehle",
+        "dewiki": "Stadion an der Lohmühle",
+        "capacity": 10434,
+        "city": "Lübeck"
+      }
+    },
+    {
+      "id": "vfb-oldenburg",
+      "openligadb_id": 600,
+      "name": "VfB Oldenburg",
+      "short": "VfB Oldenburg",
+      "city": "Oldenburg",
+      "colors": [
+        "#004B93",
+        "#FFFFFF"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "marschweg-stadion",
+        "dewiki": "Marschweg-Stadion",
+        "capacity": 15200,
+        "city": "Oldenburg"
+      }
+    },
+    {
+      "id": "werder-bremen-ii",
+      "openligadb_id": 135,
+      "name": "Werder Bremen II",
+      "short": "Bremen II",
+      "city": "Bremen",
+      "colors": [
+        "#1D9053",
+        "#FFFFFF"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "weserstadion-platz-11",
+        "dewiki": "Weserstadion Platz 11",
+        "capacity": 5500,
+        "city": "Bremen"
+      }
+    }
+  ]
+}

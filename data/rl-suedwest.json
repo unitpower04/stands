@@ -1,0 +1,336 @@
+{
+  "league": {
+    "id": "de-rlsw",
+    "name": "Regionalliga Südwest",
+    "country": "DE",
+    "level": 4,
+    "openligadb": null,
+    "season": 2026
+  },
+  "clubs": [
+    {
+      "id": "1-fc-kaiserslautern-ii",
+      "openligadb_id": null,
+      "name": "1. FC Kaiserslautern II",
+      "short": "Kaiserslautern II",
+      "city": "Kaiserslautern",
+      "colors": [
+        "#C8102E",
+        "#FFFFFF"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "fritz-walter-stadion",
+        "dewiki": "Fritz-Walter-Stadion",
+        "capacity": 49327,
+        "city": "Kaiserslautern"
+      }
+    },
+    {
+      "id": "sc-freiburg-ii",
+      "openligadb_id": null,
+      "name": "SC Freiburg II",
+      "short": "Freiburg II",
+      "city": "Freiburg",
+      "colors": [
+        "#E2001A",
+        "#1A1A1A"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "dreisamstadion",
+        "dewiki": "Dreisamstadion",
+        "capacity": 24000,
+        "city": "Freiburg"
+      }
+    },
+    {
+      "id": "kickers-offenbach",
+      "openligadb_id": null,
+      "name": "Kickers Offenbach",
+      "short": "Kickers Offenbach",
+      "city": "Offenbach",
+      "colors": [
+        "#E30613",
+        "#FFFFFF"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "stadion-am-bieberer-berg",
+        "dewiki": "Stadion am Bieberer Berg",
+        "capacity": 20500,
+        "city": "Offenbach"
+      }
+    },
+    {
+      "id": "ksv-hessen-kassel",
+      "openligadb_id": null,
+      "name": "KSV Hessen Kassel",
+      "short": "KSV Hessen Kassel",
+      "city": "Kassel",
+      "colors": [
+        "#E30613",
+        "#FFFFFF"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "auestadion",
+        "dewiki": "Auestadion",
+        "capacity": 18737,
+        "city": "Kassel"
+      }
+    },
+    {
+      "id": "ssv-ulm-1846",
+      "openligadb_id": null,
+      "name": "SSV Ulm 1846",
+      "short": "Ulm 1846",
+      "city": "Ulm",
+      "colors": [
+        "#1A1A1A",
+        "#FFFFFF"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "donaustadion",
+        "dewiki": "Donaustadion",
+        "capacity": 17400,
+        "city": "Ulm"
+      }
+    },
+    {
+      "id": "sgv-heilbronn-freiberg",
+      "openligadb_id": null,
+      "name": "SGV Heilbronn-Freiberg",
+      "short": "SGV Heilbronn-Freiberg",
+      "city": "Heilbronn",
+      "colors": [
+        "#E30613",
+        "#FFFFFF"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "frankenstadion-heilbronn",
+        "dewiki": "Frankenstadion Heilbronn",
+        "capacity": 17284,
+        "city": "Heilbronn"
+      }
+    },
+    {
+      "id": "fc-08-homburg",
+      "openligadb_id": null,
+      "name": "FC 08 Homburg",
+      "short": "08 Homburg",
+      "city": "Homburg",
+      "colors": [
+        "#00843D",
+        "#FFFFFF"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "waldstadion-homburg",
+        "dewiki": "Waldstadion Homburg",
+        "capacity": 16488,
+        "city": "Homburg"
+      }
+    },
+    {
+      "id": "sv-sandhausen",
+      "openligadb_id": null,
+      "name": "SV Sandhausen",
+      "short": "Sandhausen",
+      "city": "Sandhausen",
+      "colors": [
+        "#1A1A1A",
+        "#FFFFFF"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "hardtwaldstadion",
+        "dewiki": "Hardtwaldstadion",
+        "capacity": 15414,
+        "city": "Sandhausen"
+      }
+    },
+    {
+      "id": "fsv-frankfurt",
+      "openligadb_id": null,
+      "name": "FSV Frankfurt",
+      "short": "Frankfurt",
+      "city": "Frankfurt",
+      "colors": [
+        "#0057A8",
+        "#1A1A1A"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "bbbank-arena",
+        "dewiki": "BBBank Arena",
+        "capacity": 12542,
+        "city": "Frankfurt"
+      }
+    },
+    {
+      "id": "stuttgarter-kickers",
+      "openligadb_id": null,
+      "name": "Stuttgarter Kickers",
+      "short": "Stuttgarter Kickers",
+      "city": "Stuttgart",
+      "colors": [
+        "#0057A8",
+        "#FFFFFF"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "gazi-stadion-auf-der-waldau",
+        "dewiki": "Gazi-Stadion auf der Waldau",
+        "capacity": 11468,
+        "city": "Stuttgart"
+      }
+    },
+    {
+      "id": "vfr-aalen",
+      "openligadb_id": null,
+      "name": "VfR Aalen",
+      "short": "VfR Aalen",
+      "city": "Aalen",
+      "colors": [
+        "#1A1A1A",
+        "#FFFFFF"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "bediani-arena",
+        "dewiki": "Bediani-Arena",
+        "capacity": 11088,
+        "city": "Aalen"
+      }
+    },
+    {
+      "id": "sv-eintracht-trier",
+      "openligadb_id": null,
+      "name": "SV Eintracht Trier",
+      "short": "Eintracht Trier",
+      "city": "Trier",
+      "colors": [
+        "#0057A8",
+        "#FFFFFF"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "moselstadion",
+        "dewiki": "Moselstadion",
+        "capacity": 10494,
+        "city": "Trier"
+      }
+    },
+    {
+      "id": "vfr-mannheim",
+      "openligadb_id": null,
+      "name": "VfR Mannheim",
+      "short": "VfR Mannheim",
+      "city": "Mannheim",
+      "colors": [
+        "#0057A8",
+        "#E30613"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "rhein-neckar-stadion",
+        "dewiki": "Rhein-Neckar-Stadion",
+        "capacity": 8000,
+        "city": "Mannheim"
+      }
+    },
+    {
+      "id": "sg-barockstadt-fulda-lehnerz",
+      "openligadb_id": null,
+      "name": "SG Barockstadt Fulda-Lehnerz",
+      "short": "Barockstadt Fulda-Lehnerz",
+      "city": "Fulda",
+      "colors": [
+        "#1A1A1A",
+        "#FFD200"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "sportpark-johannisau",
+        "dewiki": "Sportpark Johannisau",
+        "capacity": 7500,
+        "city": "Fulda"
+      }
+    },
+    {
+      "id": "1-fsv-mainz-05-ii",
+      "openligadb_id": null,
+      "name": "1. FSV Mainz 05 II",
+      "short": "Mainz 05 II",
+      "city": "Mainz",
+      "colors": [
+        "#C3141E",
+        "#FFFFFF"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "bruchwegstadion",
+        "dewiki": "Bruchwegstadion",
+        "capacity": 7378,
+        "city": "Mainz"
+      }
+    },
+    {
+      "id": "fc-astoria-walldorf",
+      "openligadb_id": null,
+      "name": "FC-Astoria Walldorf",
+      "short": "FC-Astoria Walldorf",
+      "city": "Walldorf",
+      "colors": [
+        "#0057A8",
+        "#FFFFFF"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "stadion-im-dietmar-hopp-sportpark",
+        "dewiki": "Stadion im Dietmar-Hopp-Sportpark",
+        "capacity": 5000,
+        "city": "Walldorf"
+      }
+    },
+    {
+      "id": "tsv-steinbach-haiger",
+      "openligadb_id": null,
+      "name": "TSV Steinbach Haiger",
+      "short": "Steinbach Haiger",
+      "city": "Haiger",
+      "colors": [
+        "#1A1A1A",
+        "#FFFFFF"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "sportzentrum-haarwasen-haiger",
+        "dewiki": "Sportzentrum Haarwasen Haiger",
+        "capacity": 4990,
+        "city": "Haiger"
+      }
+    },
+    {
+      "id": "eintracht-frankfurt-ii",
+      "openligadb_id": null,
+      "name": "Eintracht Frankfurt II",
+      "short": "Eintracht Frankfurt II",
+      "city": "Dreieich",
+      "colors": [
+        "#E1000F",
+        "#1A1A1A"
+      ],
+      "club_dewiki": null,
+      "stadium": {
+        "id": "maxworx-sportpark",
+        "dewiki": "maxworx Sportpark",
+        "capacity": 2530,
+        "city": "Dreieich"
+      }
+    }
+  ]
+}

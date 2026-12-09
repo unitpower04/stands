@@ -24,7 +24,7 @@ const payload = {
     city: c.city,
     country: L.country,
     league_id: L.id,
-    stadium_id: stadiums.some((s) => s.id === c.stadium.id) ? c.stadium.id : null,
+    stadium_id: c.stadium && stadiums.some((s) => s.id === c.stadium.id) ? c.stadium.id : null,
     color_primary: c.colors[0],
     color_secondary: c.colors[1],
     logo_url: c.logo || teams.find((t) => t.teamId === c.openligadb_id)?.teamIconUrl || null,

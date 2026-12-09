@@ -30,3 +30,4 @@ dist-ssr
 
 # OSM-Rohdaten-Cache (wird bei Bedarf neu geladen)
 data/raw/osm/
+data/raw/history/

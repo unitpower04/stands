@@ -1,0 +1,372 @@
+{
+  "league": {
+    "id": "de-bl3",
+    "name": "3. Liga",
+    "country": "DE",
+    "level": 3,
+    "openligadb": "bl3",
+    "season": 2026
+  },
+  "clubs": [
+    {
+      "id": "1-fc-saarbruecken",
+      "openligadb_id": 417,
+      "name": "1. FC Saarbrücken",
+      "short": "Saarbrücken",
+      "city": null,
+      "colors": [
+        "#004B93",
+        "#1A1A1A"
+      ],
+      "club_dewiki": "1. FC Saarbrücken",
+      "stadium": {
+        "id": "ludwigsparkstadion",
+        "dewiki": "Ludwigsparkstadion",
+        "capacity": 16003,
+        "city": null
+      }
+    },
+    {
+      "id": "alemannia-aachen",
+      "openligadb_id": 23,
+      "name": "Alemannia Aachen",
+      "short": "Aachen",
+      "city": null,
+      "colors": [
+        "#FFD400",
+        "#1A1A1A"
+      ],
+      "club_dewiki": "Alemannia Aachen",
+      "stadium": {
+        "id": "tivoli",
+        "dewiki": "Tivoli (Aachen)",
+        "capacity": 32960,
+        "city": null
+      }
+    },
+    {
+      "id": "fc-ingolstadt-04",
+      "openligadb_id": 171,
+      "name": "FC Ingolstadt 04",
+      "short": "Ingolstadt",
+      "city": null,
+      "colors": [
+        "#C8102E",
+        "#1A1A1A"
+      ],
+      "club_dewiki": "FC Ingolstadt 04",
+      "stadium": {
+        "id": "audi-sportpark",
+        "dewiki": "Audi-Sportpark",
+        "capacity": 15200,
+        "city": null
+      }
+    },
+    {
+      "id": "fortuna-duesseldorf",
+      "openligadb_id": 185,
+      "name": "Fortuna Düsseldorf",
+      "short": "Düsseldorf",
+      "city": null,
+      "colors": [
+        "#E30613",
+        "#FFFFFF"
+      ],
+      "club_dewiki": "Fortuna Düsseldorf",
+      "stadium": {
+        "id": "merkur-spiel-arena",
+        "dewiki": "Merkur Spiel-Arena",
+        "capacity": 54600,
+        "city": null
+      }
+    },
+    {
+      "id": "fortuna-koeln",
+      "openligadb_id": 1718,
+      "name": "Fortuna Köln",
+      "short": "Fortuna Köln",
+      "city": null,
+      "colors": [
+        "#D7101E",
+        "#FFFFFF"
+      ],
+      "club_dewiki": "SC Fortuna Köln",
+      "stadium": {
+        "id": "suedstadion",
+        "dewiki": "Südstadion",
+        "capacity": 9544,
+        "city": null
+      }
+    },
+    {
+      "id": "hansa-rostock",
+      "openligadb_id": 102,
+      "name": "Hansa Rostock",
+      "short": "Rostock",
+      "city": null,
+      "colors": [
+        "#004B9E",
+        "#FFFFFF"
+      ],
+      "club_dewiki": "Hansa Rostock",
+      "stadium": {
+        "id": "ostseestadion",
+        "dewiki": "Ostseestadion",
+        "capacity": 29000,
+        "city": null
+      }
+    },
+    {
+      "id": "jahn-regensburg",
+      "openligadb_id": 181,
+      "name": "Jahn Regensburg",
+      "short": "Regensburg",
+      "city": null,
+      "colors": [
+        "#D50F25",
+        "#FFFFFF"
+      ],
+      "club_dewiki": "SSV Jahn Regensburg",
+      "stadium": {
+        "id": "jahnstadion-regensburg",
+        "dewiki": "Jahnstadion Regensburg (2015)",
+        "capacity": 15210,
+        "city": null
+      }
+    },
+    {
+      "id": "msv-duisburg",
+      "openligadb_id": 107,
+      "name": "MSV Duisburg",
+      "short": "Duisburg",
+      "city": null,
+      "colors": [
+        "#0055A5",
+        "#FFFFFF"
+      ],
+      "club_dewiki": "MSV Duisburg",
+      "stadium": {
+        "id": "schauinsland-reisen-arena",
+        "dewiki": "Schauinsland-Reisen-Arena",
+        "capacity": 31418,
+        "city": null
+      }
+    },
+    {
+      "id": "preussen-muenster",
+      "openligadb_id": 188,
+      "name": "Preußen Münster",
+      "short": "Münster",
+      "city": null,
+      "colors": [
+        "#006B3F",
+        "#1A1A1A"
+      ],
+      "club_dewiki": "Preußen Münster",
+      "stadium": {
+        "id": "preussenstadion",
+        "dewiki": "Preußenstadion",
+        "capacity": 13945,
+        "city": null
+      }
+    },
+    {
+      "id": "rot-weiss-essen",
+      "openligadb_id": 109,
+      "name": "Rot-Weiss Essen",
+      "short": "Rot-Weiss Essen",
+      "city": null,
+      "colors": [
+        "#D6001C",
+        "#FFFFFF"
+      ],
+      "club_dewiki": "Rot-Weiss Essen",
+      "stadium": {
+        "id": "stadion-an-der-hafenstrasse",
+        "dewiki": "Stadion an der Hafenstraße",
+        "capacity": 19962,
+        "city": null
+      }
+    },
+    {
+      "id": "sc-verl",
+      "openligadb_id": 114,
+      "name": "SC Verl",
+      "short": "Verl",
+      "city": null,
+      "colors": [
+        "#1A1A1A",
+        "#FFFFFF"
+      ],
+      "club_dewiki": "SC Verl",
+      "stadium": {
+        "id": "sportclub-arena",
+        "dewiki": "Sportclub Arena",
+        "capacity": 5207,
+        "city": null
+      }
+    },
+    {
+      "id": "sg-sonnenhof-grossaspach",
+      "openligadb_id": 529,
+      "name": "SG Sonnenhof Großaspach",
+      "short": "Sonnenhof Großaspach",
+      "city": null,
+      "colors": [
+        "#E2001A",
+        "#1A1A1A"
+      ],
+      "club_dewiki": "SG Sonnenhof Großaspach",
+      "stadium": {
+        "id": "wirmachendruck-arena",
+        "dewiki": "WIRmachenDRUCK Arena",
+        "capacity": 10001,
+        "city": null
+      }
+    },
+    {
+      "id": "sv-meppen",
+      "openligadb_id": 599,
+      "name": "SV Meppen",
+      "short": "Meppen",
+      "city": null,
+      "colors": [
+        "#0057A6",
+        "#FFFFFF"
+      ],
+      "club_dewiki": "SV Meppen",
+      "stadium": {
+        "id": "haensch-arena",
+        "dewiki": "Hänsch-Arena",
+        "capacity": 13241,
+        "city": null
+      }
+    },
+    {
+      "id": "sv-waldhof-mannheim",
+      "openligadb_id": 553,
+      "name": "SV Waldhof Mannheim",
+      "short": "Mannheim",
+      "city": null,
+      "colors": [
+        "#003D7C",
+        "#1A1A1A"
+      ],
+      "club_dewiki": "SV Waldhof Mannheim",
+      "stadium": {
+        "id": "carl-benz-stadion",
+        "dewiki": "Carl-Benz-Stadion",
+        "capacity": 24302,
+        "city": null
+      }
+    },
+    {
+      "id": "sv-wehen-wiesbaden",
+      "openligadb_id": 174,
+      "name": "SV Wehen Wiesbaden",
+      "short": "Wiesbaden",
+      "city": null,
+      "colors": [
+        "#E30613",
+        "#1A1A1A"
+      ],
+      "club_dewiki": "SV Wehen Wiesbaden",
+      "stadium": {
+        "id": "brita-arena",
+        "dewiki": "Brita-Arena",
+        "capacity": 12500,
+        "city": null
+      }
+    },
+    {
+      "id": "tsg-1899-hoffenheim-ii",
+      "openligadb_id": 2396,
+      "name": "TSG 1899 Hoffenheim II",
+      "short": "TSG 1899 Hoffenheim II",
+      "city": null,
+      "colors": [
+        "#1961B5",
+        "#FFFFFF"
+      ],
+      "club_dewiki": "TSG 1899 Hoffenheim II",
+      "stadium": {
+        "id": "dietmar-hopp-stadion",
+        "dewiki": "Dietmar-Hopp-Stadion",
+        "capacity": 6350,
+        "city": null
+      }
+    },
+    {
+      "id": "tsv-havelse",
+      "openligadb_id": 126,
+      "name": "TSV Havelse",
+      "short": "Havelse",
+      "city": null,
+      "colors": [
+        "#0058A3",
+        "#FFFFFF"
+      ],
+      "club_dewiki": "TSV Havelse",
+      "stadium": {
+        "id": "eilenriedestadion",
+        "dewiki": "Eilenriedestadion",
+        "capacity": 5001,
+        "city": null
+      }
+    },
+    {
+      "id": "vfb-stuttgart-ii",
+      "openligadb_id": 184,
+      "name": "VfB Stuttgart II",
+      "short": "Stuttgart II",
+      "city": null,
+      "colors": [
+        "#E32219",
+        "#FFFFFF"
+      ],
+      "club_dewiki": "VfB Stuttgart II",
+      "stadium": {
+        "id": "wirmachendruck-arena",
+        "dewiki": "WIRmachenDRUCK Arena",
+        "capacity": 10001,
+        "city": "Aspach"
+      }
+    },
+    {
+      "id": "viktoria-koeln",
+      "openligadb_id": 2199,
+      "name": "Viktoria Köln",
+      "short": "Viktoria Köln",
+      "city": null,
+      "colors": [
+        "#E30613",
+        "#FFFFFF"
+      ],
+      "club_dewiki": "Viktoria Köln",
+      "stadium": {
+        "id": "sportpark-hoehenberg",
+        "dewiki": "Sportpark Höhenberg",
+        "capacity": 8343,
+        "city": null
+      }
+    },
+    {
+      "id": "wuerzburger-kickers",
+      "openligadb_id": 398,
+      "name": "Würzburger Kickers",
+      "short": "Würzburg",
+      "city": null,
+      "colors": [
+        "#E30613",
+        "#FFFFFF"
+      ],
+      "club_dewiki": "Würzburger Kickers",
+      "stadium": {
+        "id": "akon-arena",
+        "dewiki": "Akon Arena",
+        "capacity": 13090,
+        "city": null
+      }
+    }
+  ]
+}
