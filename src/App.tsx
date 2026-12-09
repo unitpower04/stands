@@ -7,6 +7,7 @@ import FriendPage from "./pages/FriendPage";
 import FriendsPage from "./pages/FriendsPage";
 import MapPage from "./pages/MapPage";
 import ProfilePage from "./pages/ProfilePage";
+import StatsPage from "./pages/StatsPage";
 import VisitsPage from "./pages/VisitsPage";
 
 function Gate() {
@@ -22,6 +23,7 @@ function Gate() {
         <Route path="freunde" element={<FriendsPage />} />
         <Route path="freunde/:id" element={<FriendPage />} />
         <Route path="profil" element={<ProfilePage />} />
+        <Route path="statistik" element={<StatsPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>

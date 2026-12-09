@@ -28,7 +28,7 @@
     },
     {
       "id": "sportfreunde-siegen",
-      "openligadb_id": null,
+      "openligadb_id": 900007,
       "name": "Sportfreunde Siegen",
       "short": "Sportfreunde Siegen",
       "city": "Siegen",
@@ -46,7 +46,7 @@
     },
     {
       "id": "sg-wattenscheid-09",
-      "openligadb_id": null,
+      "openligadb_id": 900001,
       "name": "SG Wattenscheid 09",
       "short": "Wattenscheid 09",
       "city": "Wattenscheid",
@@ -190,7 +190,7 @@
     },
     {
       "id": "fc-guetersloh",
-      "openligadb_id": null,
+      "openligadb_id": 900004,
       "name": "FC Gütersloh",
       "short": "Gütersloh",
       "city": "Gütersloh",

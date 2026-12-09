@@ -23,6 +23,7 @@ export interface Stadium {
   image: string | null;
   model: FeatureCollection<Geometry, ModelProps> | null;
   model_source: string | null;
+  historic?: boolean;
 }
 
 export interface Club {
@@ -37,6 +38,8 @@ export interface Club {
   color_secondary: string | null;
   logo_url: string | null;
   openligadb_id: number | null;
+  /** frühere Heimstätten: bis einschließlich `until` gilt `stadium_id` */
+  stadium_history?: { stadium_id: string; until: string }[];
 }
 
 export interface League {

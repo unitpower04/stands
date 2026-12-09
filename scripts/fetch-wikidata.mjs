@@ -12,7 +12,7 @@ const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, process.argv[2] || "data/
 const outFile = path.join(ROOT, "data/raw/wikidata-venues.json");
 const existing = fs.existsSync(outFile) ? JSON.parse(fs.readFileSync(outFile, "utf8")) : [];
 
-const titles = [...new Set(cfg.clubs.map((c) => c.stadium.dewiki))];
+const titles = [...new Set([...cfg.clubs.map((c) => c.stadium?.dewiki), ...(cfg.extra_stadiums || []).map((s) => s.dewiki)].filter(Boolean))];
 const values = titles.map((t) => `"${t.replace(/"/g, '\\"')}"@de`).join(" ");
 const query = `SELECT ?title ?venue ?venueLabel ?cap ?coord ?opened ?architectLabel ?image ?commons ?ownerLabel ?cost ?costUnitLabel ?cityLabel ?address ?website WHERE {
  VALUES ?title { ${values} }

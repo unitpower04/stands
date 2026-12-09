@@ -15,6 +15,7 @@ const paths = {
   copy: "M8 8h11v13H8zM5 16H4V3h11v1",
   pin: "M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Zm0-9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z",
   external: "M14 4h6v6m0-6L10 14M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5",
+  chart: "M4 20V10m6 10V4m6 16v-7m4 7H2",
   stadium: "M3 9c0-2 4-4 9-4s9 2 9 4v6c0 2-4 4-9 4s-9-2-9-4V9Zm0 0c0 2 4 4 9 4s9-2 9-4",
 };
 export type IconName = keyof typeof paths;

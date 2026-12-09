@@ -81,7 +81,8 @@ async function fetchOsm(id, lat, lng) {
       await sleep(8000 * (i + 1));
     }
   }
-  throw new Error(`Overpass fehlgeschlagen: ${id}`);
+  console.warn(`  Overpass ${id} nicht erreichbar – Modell ohne OSM-Ausrichtung`);
+  return { elements: [] };
 }
 
 // ---------- Geometrie ----------
@@ -315,8 +316,9 @@ function autoDesign(cap) {
 
 // ---------- Hauptprogramm ----------
 const result = [];
-for (const club of cfg.clubs) {
-  const st = club.stadium;
+// Vereinsstadien + Zusatzstadien (z. B. frühere Heimstätten wie das Olympiastadion München)
+const entries = [...cfg.clubs.map((club) => ({ club, st: club.stadium })), ...(cfg.extra_stadiums || []).map((st) => ({ club: { city: st.city }, st }))];
+for (const { club, st } of entries) {
   if (!st || result.some((r) => r.id === st.id)) continue;
   const wd = wikidataFor(st.dewiki) || {};
   const ov = overrides[st.id] || {};
@@ -350,6 +352,7 @@ for (const club of cfg.clubs) {
     commons_category: info.commons ?? null,
     image: info.image ?? null,
     model_source: m.source,
+    historic: !!st.historic,
     model: m.model,
   });
 }

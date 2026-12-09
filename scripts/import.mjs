@@ -30,6 +30,7 @@ const payload = {
     logo_url: c.logo || teams.find((t) => t.teamId === c.openligadb_id)?.teamIconUrl || null,
     openligadb_id: c.openligadb_id,
     wikidata: c.wikidata || null,
+    stadium_history: c.stadium_history || [],
     active: true,
   })),
 };

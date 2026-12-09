@@ -4,7 +4,7 @@ import { ClubLogo } from "../components/ClubLogo";
 import { Icon } from "../components/Icon";
 import { fmtDate, score } from "../lib/format";
 import { currentSeason, FIRST_SEASON, matchExtId, seasonLabel, seasonMatches, teamsOf, type OLMatch, type OLTeam } from "../lib/openligadb";
-import { useStore } from "../lib/store";
+import { stadiumIdFor, useStore } from "../lib/store";
 import { supabase } from "../lib/supabase";
 import type { Club, Stadium } from "../lib/types";
 
@@ -13,6 +13,8 @@ const COMPS = [
   { code: "bl1", label: "Bundesliga", short: "BL" },
   { code: "bl2", label: "2. Bundesliga", short: "2. BL" },
   { code: "bl3", label: "3. Liga", short: "3. L" },
+  { code: "rln", label: "Regionalliga Nord", short: "RL Nord" },
+  { code: "rlno", label: "Regionalliga Nordost", short: "RL NO" },
   { code: "dfb", label: "DFB-Pokal", short: "Pokal" },
 ] as const;
 type CompCode = (typeof COMPS)[number]["code"];
@@ -218,6 +220,13 @@ export default function AddVisitPage() {
               ))}
             </div>
             {otherTeams.length === 0 && <p className="text-sm text-muted">Kein Verein gefunden.</p>}
+            <p className="mt-3 text-xs text-muted">
+              Spielpläne gibt es für Bundesliga (ab 1990), 2. Bundesliga (ab 1993), 3. Liga (ab 2008), DFB-Pokal (ab 2015) und Regionalliga Nord/Nordost (aktuell). Regionalliga West, Südwest und Bayern:{" "}
+              <button className="text-accent underline" onClick={() => setManual(true)}>
+                manuell eintragen
+              </button>
+              .
+            </p>
             {favTeams.length === 0 && (
               <p className="mt-3 text-xs text-muted">
                 Tipp: Unter <Link to="/profil" className="text-accent underline">Profil</Link> Lieblingsvereine wählen – die stehen dann hier ganz oben.
@@ -281,7 +290,8 @@ export default function AddVisitPage() {
 function visitRow(m: Match, catalog: { clubByOld: Map<number, Club>; stadiumById: Map<string, Stadium> }, note?: string) {
   const homeClub = catalog.clubByOld.get(m.home.id);
   const awayClub = catalog.clubByOld.get(m.away.id);
-  const stadium = homeClub?.stadium_id ? catalog.stadiumById.get(homeClub.stadium_id) : undefined;
+  const sid = stadiumIdFor(homeClub, m.date);
+  const stadium = sid ? catalog.stadiumById.get(sid) : undefined;
   return {
     stadium,
     row: {
@@ -379,7 +389,8 @@ function ConfirmSheet({ match, logged, onClose, onSave }: { match: Match; logged
   const { catalog } = useStore();
   const [note, setNote] = useState("");
   const homeClub = catalog?.clubByOld.get(match.home.id);
-  const stadium = homeClub?.stadium_id ? catalog?.stadiumById.get(homeClub.stadium_id) : undefined;
+  const sid = stadiumIdFor(homeClub, match.date);
+  const stadium = sid ? catalog?.stadiumById.get(sid) : undefined;
 
   return (
     <div className="fixed inset-0 z-40 flex items-end justify-center bg-black/60 md:items-center" onClick={onClose}>
@@ -445,6 +456,13 @@ function ManualForm({ onCancel }: { onCancel: () => void }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const set = (k: keyof typeof f) => (e: { target: { value: string } }) => setF((x) => ({ ...x, [k]: e.target.value }));
+  // Heimverein gewählt → Stadion automatisch (inkl. früherer Stadien je nach Datum)
+  const setHome = (e: { target: { value: string } }) =>
+    setF((x) => {
+      const club = catalog?.clubs.find((c) => c.name.toLowerCase() === e.target.value.trim().toLowerCase());
+      const sid = club ? stadiumIdFor(club, x.date || new Date().toISOString()) : null;
+      return { ...x, home: e.target.value, stadium: sid || x.stadium };
+    });
   if (!catalog) return null;
 
   async function submit(e: FormEvent) {
@@ -479,7 +497,7 @@ function ManualForm({ onCancel }: { onCancel: () => void }) {
         </button>
         <h1 className="text-2xl font-extrabold">Manuell eintragen</h1>
       </header>
-      <p className="text-sm text-muted">Für Pokal, Testspiele, Länderspiele, Amateure oder Spiele vor 2002.</p>
+      <p className="text-sm text-muted">Für Regionalliga West, Südwest und Bayern, Testspiele, Länderspiele, Amateure oder Spiele vor 1990. Tipp: Heimverein wählen – das Stadion wird automatisch gesetzt.</p>
       <div>
         <label className="label">Datum</label>
         <input type="date" className="input" required value={f.date} max={new Date().toISOString().slice(0, 10)} onChange={set("date")} />
@@ -503,7 +521,7 @@ function ManualForm({ onCancel }: { onCancel: () => void }) {
       <div className="grid grid-cols-[1fr_4rem] gap-2">
         <div>
           <label className="label">Heim</label>
-          <input className="input" list="clubs" required value={f.home} onChange={set("home")} />
+          <input className="input" list="clubs" required value={f.home} onChange={setHome} placeholder="Verein tippen …" />
         </div>
         <div>
           <label className="label">Tore</label>

@@ -96,7 +96,17 @@
         "dewiki": "Städtisches Stadion an der Grünwalder Straße",
         "capacity": 15000,
         "city": "München"
-      }
+      },
+      "stadium_history": [
+        {
+          "stadium_id": "olympiastadion-muenchen",
+          "until": "2005-05-31"
+        },
+        {
+          "stadium_id": "allianz-arena",
+          "until": "2017-06-30"
+        }
+      ]
     },
     {
       "id": "1-fc-schweinfurt-05",

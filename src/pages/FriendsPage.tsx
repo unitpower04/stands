@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { Link, useSearchParams } from "react-router";
 import { Icon } from "../components/Icon";
+import { ProfileButton } from "../components/ProfileButton";
 import { fmtDate } from "../lib/format";
 import { useStore } from "../lib/store";
 import { supabase } from "../lib/supabase";
@@ -65,7 +66,10 @@ export default function FriendsPage() {
 
   return (
     <div className="safe-top mx-auto max-w-xl space-y-6 px-4 pt-4 pb-10">
-      <h1 className="text-2xl font-extrabold">Freunde</h1>
+      <header className="flex items-center gap-3">
+        <h1 className="flex-1 text-2xl font-extrabold">Freunde</h1>
+        <ProfileButton />
+      </header>
 
       <section className="card p-4">
         <div className="label">Dein Freundes-Code</div>

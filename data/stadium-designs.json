@@ -12,10 +12,16 @@
     "roofRise": 3
   },
   "bayarena": {
-    "n": 3.5,
-    "height": 26,
-    "roofOut": 10,
-    "roofInset": 0.05
+    "n": 2.3,
+    "nInner": 7,
+    "height": 30,
+    "tiers": 2,
+    "roofInset": 0.02,
+    "roofOut": 9,
+    "facadeBand": [
+      0.1,
+      0.55
+    ]
   },
   "red-bull-arena-leipzig": {
     "n": 2.6,
@@ -181,29 +187,19 @@
     "corners": "closed"
   },
   "weserstadion": {
-    "shape": "box",
-    "stands": {
-      "main": [
-        30,
-        32
-      ],
-      "opp": [
-        28,
-        30
-      ],
-      "endA": [
-        26,
-        28
-      ],
-      "endB": [
-        26,
-        28
-      ]
-    },
-    "corners": "closed",
+    "n": 4.2,
+    "nInner": 12,
+    "height": 32,
+    "tiers": 2,
+    "roofInset": 0.03,
+    "roofOut": 1,
+    "facadeBand": [
+      0.15,
+      0.85
+    ],
     "lights": {
       "h": 62,
-      "dist": 2
+      "at": 0.05
     }
   },
   "wwk-arena": {
@@ -730,5 +726,22 @@
       ]
     },
     "corners": "closed"
+  },
+  "olympiastadion-muenchen": {
+    "n": 2.2,
+    "A": 135,
+    "B": 108,
+    "inner": [
+      78,
+      54
+    ],
+    "height": 20,
+    "tiers": 2,
+    "tierHeights": [
+      0.6,
+      1
+    ],
+    "facade": "none",
+    "roof": "none"
   }
 }

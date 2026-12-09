@@ -5,8 +5,8 @@ const tabs = [
   { to: "/", label: "Karte", icon: "map" as const, end: true },
   { to: "/spiele", label: "Spiele", icon: "ticket" as const, end: true },
   { to: "/spiele/neu", label: "Eintragen", icon: "plus" as const, end: true, primary: true },
+  { to: "/statistik", label: "Statistik", icon: "chart" as const, end: true },
   { to: "/freunde", label: "Freunde", icon: "users" as const, end: false },
-  { to: "/profil", label: "Profil", icon: "user" as const, end: true },
 ];
 
 export default function Layout() {

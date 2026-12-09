@@ -3,7 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import { supabase } from "./supabase";
 import type { Club, League, Profile, Stadium, Visit } from "./types";
 
-interface Catalog {
+export interface Catalog {
   stadiums: Stadium[];
   clubs: Club[];
   leagues: League[];
@@ -30,7 +30,7 @@ interface Store {
 const Ctx = createContext<Store | null>(null);
 
 const STADIUM_COLS =
-  "id,name,city,country,lat,lng,bearing,capacity,opened,architect,owner,cost_eur,address,website,wikidata,wikipedia_de,commons_category,image,model,model_source";
+  "id,name,city,country,lat,lng,bearing,capacity,opened,architect,owner,cost_eur,address,website,wikidata,wikipedia_de,commons_category,image,model,model_source,historic";
 
 function buildCatalog(stadiums: Stadium[], clubs: Club[], leagues: League[]): Catalog {
   const clubsByStadium = new Map<string, Club[]>();
@@ -38,6 +38,12 @@ function buildCatalog(stadiums: Stadium[], clubs: Club[], leagues: League[]): Ca
     if (!c.stadium_id) continue;
     clubsByStadium.set(c.stadium_id, [...(clubsByStadium.get(c.stadium_id) || []), c]);
   }
+  // frühere Heimvereine hinten anhängen (z. B. Olympiastadion München → Bayern, 1860)
+  for (const c of clubs)
+    for (const h of c.stadium_history || []) {
+      const list = clubsByStadium.get(h.stadium_id) || [];
+      if (!list.includes(c)) clubsByStadium.set(h.stadium_id, [...list, c]);
+    }
   return {
     stadiums,
     clubs,
@@ -144,6 +150,14 @@ export function useStore() {
 }
 
 /** Anzahl Besuche je Stadion */
+/** Heimstadion eines Vereins an einem Datum (berücksichtigt frühere Stadien, z. B. Parkstadion bis 2001) */
+export function stadiumIdFor(club: Club | undefined, date: string): string | null {
+  if (!club) return null;
+  const d = date.slice(0, 10);
+  const past = [...(club.stadium_history || [])].sort((a, b) => a.until.localeCompare(b.until)).find((h) => d <= h.until);
+  return past?.stadium_id ?? club.stadium_id;
+}
+
 export function visitCounts(visits: Visit[]) {
   const m = new Map<string, number>();
   for (const v of visits) if (v.stadium_id) m.set(v.stadium_id, (m.get(v.stadium_id) || 0) + 1);

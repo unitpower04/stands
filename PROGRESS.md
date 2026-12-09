@@ -20,11 +20,20 @@
 - Modelle zeigen jetzt die echte Grundstruktur statt Einheitsoval: eckig mit vier einzelnen Tribünen (eigene Tiefe/Höhe/Dach), Ecken offen oder geschlossen,
   Flutlichtmasten (z. B. Darmstadt, Millerntor, Bremen, Bremer Brücke, Alte Försterei). Runde Schüsseln nur, wo das Stadion rund ist (Olympiastadion, Allianz, Veltins …).
 
+## Phase 4 – Ligen, Historie, Statistik (09.12.2026) ✅
+- Neue Ligen: 3. Liga + alle fünf Regionalligen (Nord, Nordost, West, Südwest, Bayern) mit Vereinen, Farben, Stadien und Modellen (`autoDesign` nach Kapazität).
+  Spielpläne: 3. Liga ab 2008, RL Nord/Nordost aktuelle Saison (OpenLigaDB); RL West/Südwest/Bayern nur manuell (keine freie Quelle).
+- Historie ab 1990: Bundesliga 1990–2001 (footballcsv, CC0) und 2. Bundesliga 1993–2005 (football-data.co.uk) als statische Dateien; Stadion nach Datum (Parkstadion, Olympiastadion München, Bruchweg, Dreisam, Rosenau …).
+- Lieblingsvereine: Suche + Land › Liga › Verein.
+- Eigener Statistik-Tab: Ergebnisse, Zeit (Jahr/Wochentag/Monat), Rekorde & Serien, Wege/Extrempunkte, Ligen komplett, Bilanz der Lieblingsvereine, Tops.
+- Weserstadion und BayArena als runde Schüsseln mit richtiger Dachform; Weserstadion mit Flutlichtmasten.
+
 ## Offen / nächste Schritte
 - Feedback zur Optik einholen, dann 2. Bundesliga, 3. Liga, Regionalligen (4.), Oberligen (5.), 6. Liga; danach international.
   - Ab 4. Liga liefert OpenLigaDB kaum Daten → Spiele manuell oder andere Quelle; Stadionliste aus Wikidata/OSM.
 - Weitere Stadien-Designs verfeinern; optional echte Low-Poly-Modelle (glTF) über three.js-Layer.
-- Mehrere Stadien je Verein über die Zeit (z. B. Bayern bis 2005 im Olympiastadion) – Spiel → Stadion nach Datum.
+- 2. Bundesliga 1990–1992 und 3. Liga/DFB-Pokal vor 2008/2015 fehlen noch (Quelle suchen); Regionalliga-Spielpläne West/Südwest/Bayern.
+- Stadien ohne Koordinaten: elm-stadion, manfred-werner-stadion, sportanlage-bandsbusch, sportzentrum-haarwasen-haiger, xaver-bertsch-sportpark.
 - Beschriftungen der Karte sind englisch (Esri); ggf. eigene deutsche Labels.
 - Passwort vergessen (braucht Mailversand / SMTP), Profilbild, Statistiken (Länderpunkte, Groundhopper-Ranking).
 - Capacitor-Projekt für iOS/Android anlegen, sobald das Konzept steht.

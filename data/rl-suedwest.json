@@ -118,7 +118,7 @@
     },
     {
       "id": "fc-08-homburg",
-      "openligadb_id": null,
+      "openligadb_id": 900005,
       "name": "FC 08 Homburg",
       "short": "08 Homburg",
       "city": "Homburg",
@@ -208,7 +208,7 @@
     },
     {
       "id": "sv-eintracht-trier",
-      "openligadb_id": null,
+      "openligadb_id": 900003,
       "name": "SV Eintracht Trier",
       "short": "Eintracht Trier",
       "city": "Trier",

@@ -200,6 +200,23 @@ export function designStadium(p, d = {}) {
     }
   }
 
+  // --- Flutlichtmasten an den Ecken der Dachöffnung (z. B. Weserstadion) ---
+  if (d.lights) {
+    const h = d.lights.h ?? H + 20;
+    const t = d.lights.at ?? 0.15; // Position zwischen Feldrand (0) und Außenwand (1)
+    for (const [sx, sy] of [
+      [1, 1],
+      [1, -1],
+      [-1, 1],
+      [-1, -1],
+    ]) {
+      const x = sx * (inner[0] + (A - inner[0]) * t) * 0.97;
+      const y = sy * (inner[1] + (B - inner[1]) * t) * 0.97;
+      add("mast", [rect(x - 1.1, y - 1.1, x + 1.1, y + 1.1)], h);
+      add("lamp", [rect(x - 3.5, y - 3.5, x + 3.5, y + 3.5)], h + 1, h - 4);
+    }
+  }
+
   // --- Ecktürme (z. B. RheinEnergieStadion) ---
   if (d.towers) {
     const size = d.towers.size ?? 9;

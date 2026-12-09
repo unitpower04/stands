@@ -21,7 +21,13 @@
       "stadium": {
         "id": "allianz-arena",
         "dewiki": "Allianz Arena"
-      }
+      },
+      "stadium_history": [
+        {
+          "stadium_id": "olympiastadion-muenchen",
+          "until": "2005-05-31"
+        }
+      ]
     },
     {
       "id": "bvb",
@@ -111,7 +117,13 @@
       "stadium": {
         "id": "europa-park-stadion",
         "dewiki": "Europa-Park-Stadion"
-      }
+      },
+      "stadium_history": [
+        {
+          "stadium_id": "dreisamstadion",
+          "until": "2021-10-15"
+        }
+      ]
     },
     {
       "id": "mainz-05",
@@ -126,7 +138,13 @@
       "stadium": {
         "id": "mewa-arena",
         "dewiki": "Mewa Arena"
-      }
+      },
+      "stadium_history": [
+        {
+          "stadium_id": "bruchwegstadion",
+          "until": "2011-06-30"
+        }
+      ]
     },
     {
       "id": "gladbach",
@@ -171,7 +189,13 @@
       "stadium": {
         "id": "wwk-arena",
         "dewiki": "WWK-Arena"
-      }
+      },
+      "stadium_history": [
+        {
+          "stadium_id": "rosenaustadion",
+          "until": "2009-06-30"
+        }
+      ]
     },
     {
       "id": "hoffenheim",
@@ -186,7 +210,17 @@
       "stadium": {
         "id": "snp-arena",
         "dewiki": "SNP Arena"
-      }
+      },
+      "stadium_history": [
+        {
+          "stadium_id": "dietmar-hopp-stadion",
+          "until": "2008-06-30"
+        },
+        {
+          "stadium_id": "carl-benz-stadion",
+          "until": "2009-01-30"
+        }
+      ]
     },
     {
       "id": "union-berlin",
@@ -246,7 +280,13 @@
       "stadium": {
         "id": "veltins-arena",
         "dewiki": "Veltins-Arena"
-      }
+      },
+      "stadium_history": [
+        {
+          "stadium_id": "parkstadion",
+          "until": "2001-07-31"
+        }
+      ]
     },
     {
       "id": "sc-paderborn",
@@ -277,6 +317,13 @@
         "id": "ursapharm-arena",
         "dewiki": "Waldstadion Kaiserlinde"
       }
+    }
+  ],
+  "extra_stadiums": [
+    {
+      "id": "olympiastadion-muenchen",
+      "dewiki": "Olympiastadion München",
+      "city": "München"
     }
   ]
 }

@@ -164,7 +164,7 @@
    "icon": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/TSV_1860_M%C3%BCnchen.svg/960px-TSV_1860_M%C3%BCnchen.svg.png"
   },
   "VfB Leipzig (-2004)": {
-   "id": 900002,
+   "id": 1584,
    "name": "VfB Leipzig",
    "short": "VfB Leipzig",
    "icon": null
@@ -368,7 +368,7 @@
    "icon": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Karlsruher_SC_Logo_2.svg"
   },
   "Leipzig": {
-   "id": 900002,
+   "id": 1584,
    "name": "VfB Leipzig",
    "short": "VfB Leipzig",
    "icon": null
