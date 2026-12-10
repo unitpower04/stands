@@ -6,9 +6,11 @@ import type { Stadium, Visit } from "../lib/types";
 import { nearbyImages, stadiumImages, wikiSummary, type CommonsImage, type WikiSummary } from "../lib/wiki";
 import { ClubLogo } from "./ClubLogo";
 import { NextGames } from "./NextGames";
+import { CommunityMatches, GroundStatsBox } from "./GroundCommunity";
+import { useAttendance } from "../lib/community";
 import { Icon } from "./Icon";
 
-export default function StadiumSheet({ stadium, onClose, visitsOverride }: { stadium: Stadium; onClose: () => void; visitsOverride?: Visit[] }) {
+export default function StadiumSheet({ stadium, onClose, visitsOverride, matchExt }: { stadium: Stadium; onClose: () => void; visitsOverride?: Visit[]; matchExt?: string | null }) {
   const { catalog, visits: myVisits } = useStore();
   const visits = (visitsOverride ?? myVisits).filter((v) => v.stadium_id === stadium.id);
   const clubs = catalog?.clubsByStadium.get(stadium.id) || [];
@@ -55,6 +57,9 @@ export default function StadiumSheet({ stadium, onClose, visitsOverride }: { sta
     ["Adresse", stadium.address],
   ];
   const homeClub = clubs[0];
+  const amateur = (catalog?.stadiumTier.get(stadium.id) ?? 5) >= 6;
+  const att = useAttendance(visits.map((v) => v.external_id));
+  const addLink = amateur || !homeClub?.league_id ? `/spiele/neu?manuell=1&platz=${encodeURIComponent(stadium.id)}` : `/spiele/neu?team=${clubNum(homeClub)}`;
 
   return (
     <div
@@ -98,13 +103,16 @@ export default function StadiumSheet({ stadium, onClose, visitsOverride }: { sta
             <div className="rounded-2xl border border-dashed border-line px-4 py-3 text-sm text-muted">Noch nicht besucht – das Stadion ist auf der Karte grau.</div>
           )}
           {!visitsOverride && (
-            <Link to={`/spiele/neu${homeClub ? `?team=${clubNum(homeClub)}` : ""}`} className="btn-primary mt-3 w-full">
-              <Icon name="plus" className="h-4 w-4" /> Spiel in diesem Stadion eintragen
+            <Link to={addLink} className="btn-primary mt-3 w-full">
+              <Icon name="plus" className="h-4 w-4" /> Spiel {amateur ? "auf diesem Platz" : "in diesem Stadion"} eintragen
             </Link>
           )}
+          {stadium.active === false && <p className="mt-2 text-xs text-muted">Dieser Platz ist im aktuellen Verzeichnis nicht mehr enthalten – deine Besuche bleiben erhalten.</p>}
+          {!visitsOverride && <GroundStatsBox stadiumId={stadium.id} ext={matchExt} />}
         </div>
 
         {!visitsOverride && <NextGames stadiumId={stadium.id} />}
+        {!visitsOverride && <CommunityMatches stadiumId={stadium.id} />}
 
         {/* Bilder */}
         <div className="mt-5">
@@ -159,6 +167,11 @@ export default function StadiumSheet({ stadium, onClose, visitsOverride }: { sta
                   <span className="min-w-0 flex-1 truncate">
                     {v.home_name} – {v.away_name}
                   </span>
+                  {!visitsOverride && v.external_id && (att.get(v.external_id) || 0) > 1 && (
+                    <span className="text-[11px] text-muted" title="So viele Stands-Nutzer waren bei diesem Spiel">
+                      {att.get(v.external_id)} da
+                    </span>
+                  )}
                   <span className="font-bold tabular-nums">{score(v.home_goals, v.away_goals)}</span>
                 </li>
               ))}
@@ -167,7 +180,7 @@ export default function StadiumSheet({ stadium, onClose, visitsOverride }: { sta
         )}
 
         <div className="mt-5 px-5 text-[10px] text-muted">
-          Fakten: Wikidata
+          Fakten: Wikidata{stadium.source === "osm" ? " · Platz: © OpenStreetMap-Mitwirkende (ODbL)" : ""}{stadium.source === "user" ? " · Platz von Nutzern eingetragen" : ""}
           {stadium.website && (
             <>
               {" · "}

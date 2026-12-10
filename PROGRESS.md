@@ -44,6 +44,13 @@
 - Eintragen: Ligen nach Ebene und einzelner Staffel sortiert (Regionalliga Nord … Bayern, Oberligen Nord → Süd).
 - Wappen, Vereinsbeschreibung (Wikipedia) und Bilder für kleinere Vereine: täglicher Server-Abgleich `sync-wiki` (Wikipedia/Wikidata), Fotos rund um Sportplätze von Wikimedia Commons.
 
+## Phase 7 – Ganz Deutschland + Community (10.12.2026) ✅
+- Recherche: keine kostenlose legale Quelle für Oberliga-Spielpläne; fussball.de-Abgleich abgeschaltet, Bestand eingefroren. Empfehlung: API-Football (Pro ca. 19 $/Monat) oder Lizenz DFB-Medien.
+- Katalog aller deutschen Vereine (~2.500 aus Wikidata/OSM) und Sportplätze (~8.700 aktiv), monatlicher Abgleich in der Datenbank; Verschwundenes wird nur ausgeblendet, Besuche bleiben.
+- Wappen-Abgleich über Wikipedia (laufend, 10-min-Takt).
+- Spiele selbst eintragen, „Ich war auch da“, Vereine/Plätze ergänzen; Besucherzahl je Spiel, Top-Besucher und längste Serie je Stadion (öffentliches Profil).
+- Erfolge: ~140 Abzeichen in 8 Kategorien + Liga komplett, Glückwunsch-Animation mit Konfetti, Seite `/erfolge`.
+
 ## Offen / nächste Schritte
 - Lizenz von DFB-Medien/FuPa klären (Mails vorbereitet); App-Store-Richtlinie 5.2.2 (Inhalte Dritter) vor Store-Release beachten.
 - Feedback zur Optik einholen, dann 2. Bundesliga, 3. Liga, Regionalligen (4.), Oberligen (5.), 6. Liga; danach international.

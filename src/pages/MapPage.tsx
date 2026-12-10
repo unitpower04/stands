@@ -13,6 +13,8 @@ export default function MapPage() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [q, setQ] = useState("");
   const visited = useMemo(() => visitCounts(visits), [visits]);
+  // Plätze, die der Monatsabgleich nicht mehr findet, nur zeigen, wenn man dort war
+  const shown = useMemo(() => (catalog ? catalog.stadiums.filter((s) => s.active !== false || visited.has(s.id)) : []), [catalog, visited]);
   const planned = useMemo(() => {
     const today = new Date().toISOString().slice(0, 10);
     return new Set(plans.filter((p) => p.match_date >= today && p.stadium_id).map((p) => p.stadium_id!));
@@ -25,19 +27,25 @@ export default function MapPage() {
     setSearchOpen(false);
     setParams(id ? { stadion: id } : {}, { replace: !!selectedId && !!id });
   };
-  const seen = catalog.stadiums.filter((s) => visited.has(s.id)).length;
+  const seen = catalog.stadiums.filter((s) => visited.has(s.id) && (catalog.stadiumTier.get(s.id) ?? 6) <= 5).length;
   const selected = selectedId ? catalog.stadiumById.get(selectedId) : undefined;
-  const results = catalog.stadiums.filter((s) => {
-    if (!q.trim()) return true;
-    const clubs = catalog.clubsByStadium.get(s.id) || [];
-    const hay = [s.name, s.city, ...clubs.map((c) => c.name)].join(" ").toLowerCase();
-    return hay.includes(q.trim().toLowerCase());
-  });
+  const t = q.trim().toLowerCase();
+  // ohne Suchbegriff nur die Stadien bis Oberliga, sonst auch alle Amateurplätze (max. 80 Treffer)
+  const results = (t ? catalog.stadiums : catalog.stadiums.filter((s) => (catalog.stadiumTier.get(s.id) ?? 6) <= 5))
+    .filter((s) => {
+      if (s.active === false && !visited.has(s.id)) return false;
+      if (!t) return true;
+      const clubs = catalog.clubsByStadium.get(s.id) || [];
+      const hay = [s.name, s.city, ...clubs.map((c) => c.name)].join(" ").toLowerCase();
+      return hay.includes(t);
+    })
+    .sort((a, b) => (catalog.stadiumTier.get(a.id) ?? 6) - (catalog.stadiumTier.get(b.id) ?? 6))
+    .slice(0, 80);
 
   return (
     <>
       <StadiumMap
-        stadiums={catalog.stadiums}
+        stadiums={shown}
         clubsByStadium={catalog.clubsByStadium}
         tiers={catalog.stadiumTier}
         visited={visited}
@@ -51,12 +59,12 @@ export default function MapPage() {
         <div className="pointer-events-auto flex max-w-md items-center gap-2">
           <button onClick={() => setSearchOpen((o) => !o)} className="flex flex-1 items-center gap-2 rounded-2xl border border-line bg-bg/85 px-3.5 py-3 text-left text-sm text-muted shadow-xl backdrop-blur">
             <Icon name="search" className="h-4 w-4" />
-            Stadion oder Verein suchen
+            Stadion, Sportplatz oder Verein
           </button>
           <div className="rounded-2xl border border-line bg-bg/85 px-3.5 py-2 text-center shadow-xl backdrop-blur">
             <div className="text-lg leading-none font-extrabold text-accent">
               {seen}
-              <span className="text-sm font-semibold text-muted">/{catalog.stadiums.length}</span>
+              <span className="text-sm font-semibold text-muted">/{catalog.coreStadiums}</span>
             </div>
             <div className="text-[10px] tracking-wide text-muted uppercase">Stadien</div>
           </div>
@@ -108,7 +116,7 @@ export default function MapPage() {
         </Link>
       )}
 
-      {selected && <StadiumSheet stadium={selected} onClose={() => select(null)} />}
+      {selected && <StadiumSheet stadium={selected} matchExt={params.get("spiel")} onClose={() => select(null)} />}
     </>
   );
 }

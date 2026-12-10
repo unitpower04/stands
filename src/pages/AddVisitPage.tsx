@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router";
 import { ClubLogo } from "../components/ClubLogo";
 import { Icon } from "../components/Icon";
@@ -8,19 +8,20 @@ import { currentSeason, FIRST_SEASON, matchExtId, seasonLabel, teamsOf, type OLM
 import { FriendsGoing, PlanButton, useFriendsGoing } from "../components/PlanButton";
 import { clubNum, stadiumIdFor, useStore } from "../lib/store";
 import { supabase } from "../lib/supabase";
+import { ManualForm } from "../components/ManualForm";
 import type { Club, Stadium } from "../lib/types";
 
 const isFuture = (m: OLMatch, now: number) => new Date(m.utc || m.date).getTime() > now;
 const extId = matchExtId;
 
-type Toast = { text: string; stadiumId: string | null; undo?: () => void };
+type Toast = { text: string; stadiumId: string | null; ext?: string; undo?: () => void };
 
 export default function AddVisitPage() {
   const { catalog, favorites, visits, refreshVisits, plans, refreshPlans } = useStore();
   const [showAllUpcoming, setShowAllUpcoming] = useState(false);
   const [params, setParams] = useSearchParams();
   const navigate = useNavigate();
-  const [manual, setManual] = useState(false);
+  const [manual, setManual] = useState(params.get("manuell") === "1");
 
   const season = Number(params.get("saison")) || currentSeason();
   const teamId = params.get("team") ? Number(params.get("team")) : null;
@@ -145,6 +146,7 @@ export default function AddVisitPage() {
         showToast({
           text: stadium ? `Gespeichert · ${stadium.name}` : "Gespeichert",
           stadiumId: stadium?.id ?? null,
+          ext: extId(m),
           undo: id
             ? async () => {
                 await supabase.from("visits").delete().eq("id", id);
@@ -169,7 +171,7 @@ export default function AddVisitPage() {
     });
   }
 
-  if (manual) return <ManualForm onCancel={() => setManual(false)} />;
+  if (manual) return <ManualForm initialGround={params.get("platz")} onCancel={() => (params.get("manuell") ? navigate(-1) : setManual(false))} />;
 
   return (
     <div className="safe-top mx-auto max-w-xl px-4 pt-4 pb-28">
@@ -274,11 +276,11 @@ export default function AddVisitPage() {
             ))}
             {otherTeams.length === 0 && <p className="text-sm text-muted">Kein Verein gefunden.</p>}
             <p className="mt-3 text-xs text-muted">
-              Spielpläne gibt es für Bundesliga (ab 1990), 2. Bundesliga (ab 1993), 3. Liga (ab 2008), DFB-Pokal (ab 2015) sowie alle Regionalligen und Oberligen (aktuelle Saison). Anderes Spiel:{" "}
+              Spielpläne gibt es für Bundesliga (ab 1990), 2. Bundesliga (ab 1993), 3. Liga (ab 2008), DFB-Pokal (ab 2015) sowie alle Regionalligen und Oberligen (aktuelle Saison). Alle anderen Spiele (Landesliga, Kreisliga, Jugend, Testspiele …){" "}
               <button className="text-accent underline" onClick={() => setManual(true)}>
-                manuell eintragen
-              </button>
-              .
+                trägst du selbst ein
+              </button>{" "}
+              – andere Groundhopper können dann „Ich war auch da“ sagen.
             </p>
             {favTeams.length === 0 && (
               <p className="mt-3 text-xs text-muted">
@@ -309,7 +311,7 @@ export default function AddVisitPage() {
       )}
 
       <button onClick={() => setManual(true)} className="btn-ghost mt-6 w-full">
-        Spiel nicht dabei? Manuell eintragen
+        Spiel nicht dabei? Selbst eintragen
       </button>
 
       {detail && (
@@ -335,7 +337,7 @@ export default function AddVisitPage() {
               </button>
             )}
             {toast.stadiumId && (
-              <button className="font-semibold text-accent" onClick={() => navigate(`/?stadion=${toast.stadiumId}`)}>
+              <button className="font-semibold text-accent" onClick={() => navigate(`/?stadion=${toast.stadiumId}${toast.ext ? `&spiel=${encodeURIComponent(toast.ext)}` : ""}`)}>
                 Zur Karte
               </button>
             )}
@@ -521,105 +523,3 @@ function ConfirmSheet({ match, logged, onClose, onSave }: { match: Match; logged
   );
 }
 
-function ManualForm({ onCancel }: { onCancel: () => void }) {
-  const { catalog, refreshVisits } = useStore();
-  const navigate = useNavigate();
-  const [f, setF] = useState({ date: "", stadium: "", home: "", away: "", hg: "", ag: "", competition: "", note: "" });
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const set = (k: keyof typeof f) => (e: { target: { value: string } }) => setF((x) => ({ ...x, [k]: e.target.value }));
-  // Heimverein gewählt → Stadion automatisch (inkl. früherer Stadien je nach Datum)
-  const setHome = (e: { target: { value: string } }) =>
-    setF((x) => {
-      const club = catalog?.clubs.find((c) => c.name.toLowerCase() === e.target.value.trim().toLowerCase());
-      const sid = club ? stadiumIdFor(club, x.date || new Date().toISOString()) : null;
-      return { ...x, home: e.target.value, stadium: sid || x.stadium };
-    });
-  if (!catalog) return null;
-
-  async function submit(e: FormEvent) {
-    e.preventDefault();
-    setBusy(true);
-    setError(null);
-    const byName = (n: string) => catalog!.clubs.find((c) => c.name.toLowerCase() === n.trim().toLowerCase());
-    const { error } = await supabase.from("visits").insert({
-      stadium_id: f.stadium || null,
-      match_date: f.date,
-      home_name: f.home.trim(),
-      away_name: f.away.trim(),
-      home_club_id: byName(f.home)?.id ?? null,
-      away_club_id: byName(f.away)?.id ?? null,
-      home_goals: f.hg === "" ? null : Number(f.hg),
-      away_goals: f.ag === "" ? null : Number(f.ag),
-      competition: f.competition.trim() || null,
-      source: "manual",
-      note: f.note.trim() || null,
-    });
-    setBusy(false);
-    if (error) return setError(error.message);
-    await refreshVisits();
-    navigate(f.stadium ? `/?stadion=${f.stadium}` : "/spiele");
-  }
-
-  return (
-    <form onSubmit={submit} className="safe-top mx-auto max-w-xl space-y-4 px-4 pt-4 pb-10">
-      <header className="flex items-center gap-3">
-        <button type="button" onClick={onCancel} className="rounded-full bg-panel-2 p-2" aria-label="Zurück">
-          <Icon name="back" className="h-5 w-5" />
-        </button>
-        <h1 className="text-2xl font-extrabold">Manuell eintragen</h1>
-      </header>
-      <p className="text-sm text-muted">Für Regionalliga West, Südwest und Bayern, Testspiele, Länderspiele, Amateure oder Spiele vor 1990. Tipp: Heimverein wählen – das Stadion wird automatisch gesetzt.</p>
-      <div>
-        <label className="label">Datum</label>
-        <input type="date" className="input" required value={f.date} max={new Date().toISOString().slice(0, 10)} onChange={set("date")} />
-      </div>
-      <div>
-        <label className="label">Stadion</label>
-        <select className="input" value={f.stadium} onChange={set("stadium")}>
-          <option value="">– nicht auf der Karte –</option>
-          {catalog.stadiums.map((s) => (
-            <option key={s.id} value={s.id}>
-              {s.name} ({s.city})
-            </option>
-          ))}
-        </select>
-      </div>
-      <datalist id="clubs">
-        {catalog.clubs.map((c) => (
-          <option key={c.id} value={c.name} />
-        ))}
-      </datalist>
-      <div className="grid grid-cols-[1fr_4rem] gap-2">
-        <div>
-          <label className="label">Heim</label>
-          <input className="input" list="clubs" required value={f.home} onChange={setHome} placeholder="Verein tippen …" />
-        </div>
-        <div>
-          <label className="label">Tore</label>
-          <input className="input" type="number" min={0} max={99} value={f.hg} onChange={set("hg")} />
-        </div>
-        <div>
-          <label className="label">Gast</label>
-          <input className="input" list="clubs" required value={f.away} onChange={set("away")} />
-        </div>
-        <div>
-          <label className="label">Tore</label>
-          <input className="input" type="number" min={0} max={99} value={f.ag} onChange={set("ag")} />
-        </div>
-      </div>
-      <div>
-        <label className="label">Wettbewerb</label>
-        <input className="input" placeholder="z. B. DFB-Pokal, Testspiel, Länderspiel" value={f.competition} onChange={set("competition")} />
-      </div>
-      <div>
-        <label className="label">Notiz</label>
-        <textarea className="input min-h-20" maxLength={1000} value={f.note} onChange={set("note")} />
-      </div>
-      {error && <p className="text-sm text-danger">{error}</p>}
-      <button className="btn-primary w-full py-3" disabled={busy}>
-        {busy ? "Speichere …" : "Speichern"}
-      </button>
-    </form>
-  );
-}

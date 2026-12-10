@@ -1,5 +1,7 @@
 import { Link } from "react-router";
+import { Badge } from "../components/Badge";
 import { ClubLogo } from "../components/ClubLogo";
+import { computeAchievements } from "../lib/achievements";
 import { Icon } from "../components/Icon";
 import { ProfileButton } from "../components/ProfileButton";
 import { fmtDate, fmtInt, score } from "../lib/format";
@@ -16,6 +18,8 @@ export default function StatsPage() {
   const { visits, catalog, favorites, visitsLoaded } = useStore();
   if (!catalog) return null;
   const s = computeStats(visits, catalog, favorites);
+  const ach = computeAchievements(visits, catalog);
+  const got = ach.filter((a) => a.unlocked).sort((a, b) => b.tier - a.tier || b.order - a.order);
 
   return (
     <div className="safe-top mx-auto max-w-xl space-y-6 px-4 pt-4 pb-10">
@@ -23,6 +27,22 @@ export default function StatsPage() {
         <h1 className="flex-1 text-2xl font-extrabold">Statistik</h1>
         <ProfileButton />
       </header>
+
+      <Link to="/erfolge" className="card flex items-center gap-3 px-4 py-3 hover:border-accent">
+        <div className="flex -space-x-3">
+          {got.slice(0, 4).map((a) => (
+            <Badge key={a.key} icon={a.icon} tier={a.tier} size={40} label={a.title} />
+          ))}
+          {!got.length && <Badge icon="ball" tier={0} locked size={40} />}
+        </div>
+        <div className="min-w-0 flex-1">
+          <div className="font-bold">Erfolge</div>
+          <div className="text-xs text-muted">
+            {got.length} von {ach.length} erreicht
+          </div>
+        </div>
+        <Icon name="chevron" className="h-4 w-4 text-muted" />
+      </Link>
 
       {visitsLoaded && !s.games ? (
         <div className="card flex flex-col items-center px-6 py-10 text-center">

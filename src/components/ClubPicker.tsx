@@ -37,7 +37,7 @@ export function ClubPicker({ clubs, leagues, selected, onToggle }: { clubs: Club
     const t = norm(q.trim());
     if (t.length < 2) return [];
     return clubs
-      .filter((c) => norm(`${c.name} ${c.short_name || ""} ${c.city || ""}`).includes(t))
+      .filter((c) => c.active !== false && norm(`${c.name} ${c.short_name || ""} ${c.city || ""}`).includes(t))
       .sort((a, b) => (norm(a.name).startsWith(t) ? 0 : 1) - (norm(b.name).startsWith(t) ? 0 : 1) || a.name.localeCompare(b.name, "de"))
       .slice(0, 40);
   }, [q, clubs]);
@@ -53,7 +53,7 @@ export function ClubPicker({ clubs, leagues, selected, onToggle }: { clubs: Club
             <span className="block truncate font-semibold">{c.name}</span>
             {showLeague && (
               <span className="block truncate text-xs text-muted">
-                {COUNTRY_NAMES[c.country] || c.country} · {l?.name}
+                {COUNTRY_NAMES[c.country] || c.country} · {l?.name ?? "Amateurverein"}
                 {c.city ? ` · ${c.city}` : ""}
               </span>
             )}

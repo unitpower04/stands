@@ -10,6 +10,7 @@ import MapPage from "./pages/MapPage";
 import { Datenschutz, Impressum } from "./pages/LegalPages";
 import SettingsPage from "./pages/SettingsPage";
 import StatsPage from "./pages/StatsPage";
+import AchievementsPage from "./pages/AchievementsPage";
 import VisitsPage from "./pages/VisitsPage";
 
 function Gate() {
@@ -34,6 +35,7 @@ function Gate() {
         <Route path="datenschutz" element={<Navigate to="/einstellungen/datenschutz" replace />} />
         <Route path="impressum" element={<Navigate to="/einstellungen/impressum" replace />} />
         <Route path="statistik" element={<StatsPage />} />
+        <Route path="erfolge" element={<AchievementsPage />} />
         <Route path="finden" element={<FinderPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>

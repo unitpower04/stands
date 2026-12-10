@@ -1,6 +1,7 @@
 import { NavLink, Outlet, useLocation } from "react-router";
 import { Icon } from "./Icon";
 import { useStore } from "../lib/store";
+import { AchievementWatcher } from "./AchievementWatcher";
 
 const tabs = [
   { to: "/", label: "Karte", icon: "map" as const, end: true },
@@ -23,6 +24,7 @@ export default function Layout() {
       <main className={isMap ? "relative flex-1 overflow-hidden" : "flex-1 overflow-y-auto"}>
         <Outlet />
       </main>
+      <AchievementWatcher />
       <nav className="safe-bottom z-30 border-t border-line bg-bg/95 backdrop-blur">
         <div className="mx-auto flex max-w-xl items-stretch justify-around px-2">
           {tabs.map((t) => (

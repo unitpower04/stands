@@ -121,3 +121,81 @@ body {
   color: var(--color-accent);
   text-decoration: underline;
 }
+
+/* Erfolg freigeschaltet */
+@keyframes unlock-pop {
+  0% {
+    transform: scale(0.3) rotate(-25deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.12) rotate(6deg);
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes unlock-card {
+  from {
+    transform: translateY(30px) scale(0.96);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes unlock-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(-10vh) rotate(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0.6;
+  }
+}
+.unlock-card {
+  animation: unlock-card 0.35s ease-out;
+}
+.unlock-badge {
+  position: relative;
+  animation: unlock-pop 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.3) both 0.1s;
+}
+.unlock-badge > svg {
+  position: relative;
+  filter: drop-shadow(0 8px 18px rgb(0 0 0 / 0.45));
+}
+.unlock-rays {
+  position: absolute;
+  inset: -30%;
+  border-radius: 9999px;
+  background: repeating-conic-gradient(from 0deg, rgb(198 244 50 / 0.28) 0 10deg, transparent 10deg 30deg);
+  mask: radial-gradient(circle, #000 30%, transparent 70%);
+  animation: unlock-spin 9s linear infinite;
+}
+.confetti {
+  position: absolute;
+  top: 0;
+  border-radius: 2px;
+  animation-name: confetti-fall;
+  animation-timing-function: ease-in;
+  animation-fill-mode: both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .unlock-badge,
+  .unlock-card,
+  .unlock-rays,
+  .confetti {
+    animation: none;
+  }
+  .confetti {
+    display: none;
+  }
+}

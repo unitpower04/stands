@@ -49,7 +49,7 @@ export default function SettingsPage() {
   const hint: Record<string, string | undefined> = {
     profil: profile?.display_name,
     vereine: favorites.length ? String(favorites.length) : undefined,
-    privatsphaere: profile ? (profile.share_visits && profile.share_plans ? "Freunde" : "eingeschränkt") : undefined,
+    privatsphaere: profile ? (profile.public_profile ? "öffentlich" : profile.share_visits && profile.share_plans ? "Freunde" : "eingeschränkt") : undefined,
   };
 
   return (
@@ -167,7 +167,7 @@ function ClubsSection() {
 
 function PrivacySection() {
   const { profile, refreshProfile } = useStore();
-  async function set(patch: Partial<{ share_visits: boolean; share_plans: boolean }>) {
+  async function set(patch: Partial<{ share_visits: boolean; share_plans: boolean; public_profile: boolean }>) {
     if (!profile) return;
     await supabase.from("profiles").update(patch).eq("id", profile.id);
     await refreshProfile();
@@ -175,7 +175,7 @@ function PrivacySection() {
   if (!profile) return null;
   return (
     <LegalShell title="Privatsphäre">
-      <p className="text-muted">Nur bestätigte Freunde können etwas von dir sehen – niemand sonst. Hier legst du fest, was.</p>
+      <p className="text-muted">Deine Spiele sehen nur bestätigte Freunde – niemand sonst. Hier legst du fest, was.</p>
       <div className="card divide-y divide-line">
         <Toggle
           label="Meine Spiele & Karte"
@@ -189,8 +189,14 @@ function PrivacySection() {
           checked={profile.share_plans}
           onChange={(v) => set({ share_plans: v })}
         />
+        <Toggle
+          label="Öffentliches Profil"
+          desc="Dein Anzeigename darf bei Stadien und Plätzen als „Meiste Besuche“ oder „Längste Serie“ erscheinen. Ohne Freigabe zählst du dort nur anonym mit."
+          checked={profile.public_profile}
+          onChange={(v) => set({ public_profile: v })}
+        />
       </div>
-      <p className="text-xs text-muted">Dein Anzeigename und deine Lieblingsvereine sind für Freunde immer sichtbar.</p>
+      <p className="text-xs text-muted">Dein Anzeigename und deine Lieblingsvereine sind für Freunde immer sichtbar. Wie viele Nutzer bei einem Spiel waren, wird nur als Zahl angezeigt.</p>
     </LegalShell>
   );
 }

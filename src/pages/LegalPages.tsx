@@ -79,7 +79,10 @@ export function Datenschutz({ back }: { back?: string }) {
       <h2>3. Wer deine Daten sieht</h2>
       <p>
         Nur Freunde, die du bestätigt hast, sehen deinen Anzeigenamen, deine Spiele/Karte und deine geplanten Spiele. Beides kannst du unter Einstellungen →
-        Privatsphäre einzeln abschalten. Andere Nutzer sehen nichts von dir, nur wer deinen Code kennt, kann dir eine Anfrage schicken.
+        Privatsphäre einzeln abschalten. Andere Nutzer sehen nichts von dir, nur wer deinen Code kennt, kann dir eine Anfrage schicken. Ausnahmen: Bei
+        einem Spiel bzw. Stadion wird angezeigt, <i>wie viele</i> Nutzer dort waren (nur als Zahl). Selbst eingetragene Spiele (Datum, Paarung, Ergebnis, Platz)
+        sind für alle Nutzer sichtbar, ohne deinen Namen. Nur wenn du „Öffentliches Profil“ einschaltest, kann dein Anzeigename bei „Meiste Besuche“ oder
+        „Längste Serie“ eines Stadions erscheinen.
       </p>
 
       <h2>4. Standort</h2>
@@ -121,7 +124,8 @@ export function Quellen({ back }: { back?: string }) {
         <li>Satellitenbilder: Esri World Imagery (Esri, Maxar, Earthstar Geographics).</li>
         <li>Stadionlagen: OpenStreetMap (© OpenStreetMap-Mitwirkende, ODbL).</li>
         <li>Stadion-Fakten: Wikidata (CC0). Texte: Wikipedia (CC BY-SA). Bilder: Wikimedia Commons (Lizenz und Urheber am Bild). Vereinswappen kleinerer Vereine: Wikidata/Wikimedia Commons bzw. Wikipedia.</li>
-        <li>Spielpläne und Ergebnisse: OpenLigaDB (Community-Projekt); Regionalliga West/Südwest/Bayern und Oberligen: fussball.de (werden nachts auf unserem Server abgeglichen, die App ruft fussball.de nicht auf).</li>
+        <li>Spielpläne und Ergebnisse: OpenLigaDB (Community-Projekt). Alle übrigen Spiele tragen Nutzerinnen und Nutzer selbst ein.</li>
+        <li>Verzeichnis der Vereine und Sportplätze: Wikidata (CC0) und OpenStreetMap (© OpenStreetMap-Mitwirkende, Open Database License ODbL 1.0, openstreetmap.org/copyright). Die abgeleitete Datenbank steht ebenfalls unter der ODbL.</li>
         <li>Lage der Amateur-Sportplätze: © OpenStreetMap-Mitwirkende (Nominatim, ODbL).</li>
         <li>Bundesliga 1990–2001: footballcsv/openfootball (CC0). 2. Bundesliga 1993–2005: football-data.co.uk.</li>
         <li>Adresssuche: Photon (komoot) auf Basis von OpenStreetMap.</li>

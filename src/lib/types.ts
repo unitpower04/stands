@@ -18,6 +18,10 @@ export interface Stadium {
   commons_category: string | null;
   image: string | null;
   historic?: boolean;
+  /** Herkunft: null = gepflegt, fd = fussball.de-Abgleich, osm/wd = Katalog (OpenStreetMap/Wikidata), user = von Nutzern */
+  source?: string | null;
+  /** false: im letzten Monatsabgleich nicht mehr gefunden (Besuche bleiben erhalten) */
+  active?: boolean;
 }
 
 export interface Club {
@@ -37,6 +41,8 @@ export interface Club {
   wikipedia_de?: string | null;
   /** frühere Heimstätten: bis einschließlich `until` gilt `stadium_id` */
   stadium_history?: { stadium_id: string; until: string }[];
+  source?: string | null;
+  active?: boolean;
 }
 
 export interface League {
@@ -77,6 +83,25 @@ export interface Profile {
   friend_code: string;
   share_visits: boolean;
   share_plans: boolean;
+  /** Name darf in Stadion-Bestenlisten (Top-Besucher, längste Serie) erscheinen */
+  public_profile: boolean;
+}
+
+/** Von Nutzern eingetragenes Spiel (alles ohne Spielplan-Quelle) */
+export interface CommunityMatch {
+  id: string;
+  match_date: string;
+  kickoff: string | null;
+  home_club_id: string | null;
+  away_club_id: string | null;
+  home_name: string;
+  away_name: string;
+  home_goals: number | null;
+  away_goals: number | null;
+  stadium_id: string | null;
+  competition: string | null;
+  created_by: string | null;
+  created_at: string;
 }
 
 /** Geplantes Spiel ("Ich fahre hin") */
