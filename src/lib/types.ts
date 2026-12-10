@@ -33,6 +33,8 @@ export interface Club {
   logo_url: string | null;
   openligadb_id: number | null;
   fd_team?: string | null;
+  /** Wikipedia-Artikel des Vereins (bei Reserveteams der des Hauptvereins) */
+  wikipedia_de?: string | null;
   /** frühere Heimstätten: bis einschließlich `until` gilt `stadium_id` */
   stadium_history?: { stadium_id: string; until: string }[];
 }

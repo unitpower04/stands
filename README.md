@@ -30,7 +30,7 @@ Stand: Grundlage mit der **1. Bundesliga 2026/27** (18 Stadien). Aufgebaut für 
 | `npm run data:build -- data/bundesliga.json` | 3D-Modelle aus OSM bauen → `data/stadiums/<liga>.json` |
 | `npm run data:import -- data/bundesliga.json` | Liga, Stadien, Vereine nach Supabase (braucht `IMPORT_SECRET` in `.env.local`; `--sql` gibt SQL aus) |
 | `npm run sync:fd` | Amateur-Spielpläne von fussball.de abgleichen (läuft sonst automatisch nachts als Supabase Edge Function; `-- --dry` = nur testen) |
-| `npm run fn:copy` | Abgleich-Logik in die Edge Function `supabase/functions/sync-fixtures` kopieren (vor dem Deploy) |
+| `npm run fn:copy` | Abgleich-Logik in die Edge Functions `sync-fixtures` und `sync-wiki` (Wappen/Wikipedia) kopieren (vor dem Deploy) |
 | `node scripts/build-history.mjs` | Historische Spielpläne (BL 1990–2001, 2. BL 1993–2005) → `public/history/` |
 
 ## Deployment (Vercel)

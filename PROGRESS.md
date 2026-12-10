@@ -41,6 +41,9 @@
 - App: Eintragen (Chips „RL“/„Oberliga“), Vormerken, Spiele finden, nächste Spiele im Stadion, Karte (Oberliga-Punkte ab mittlerem Zoom) nutzen die neuen Daten.
 - Vorbereitet bis Bezirksliga (211 Staffeln): `FD_MAX_LEVEL` anheben, sobald gewünscht/lizenziert.
 
+- Eintragen: Ligen nach Ebene und einzelner Staffel sortiert (Regionalliga Nord … Bayern, Oberligen Nord → Süd).
+- Wappen, Vereinsbeschreibung (Wikipedia) und Bilder für kleinere Vereine: täglicher Server-Abgleich `sync-wiki` (Wikipedia/Wikidata), Fotos rund um Sportplätze von Wikimedia Commons.
+
 ## Offen / nächste Schritte
 - Lizenz von DFB-Medien/FuPa klären (Mails vorbereitet); App-Store-Richtlinie 5.2.2 (Inhalte Dritter) vor Store-Release beachten.
 - Feedback zur Optik einholen, dann 2. Bundesliga, 3. Liga, Regionalligen (4.), Oberligen (5.), 6. Liga; danach international.

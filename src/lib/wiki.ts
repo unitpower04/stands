@@ -87,3 +87,10 @@ export function stadiumImages(mainFile: string | null, category: string | null, 
     return [...main, ...cat].filter((i) => (seen.has(i.page) ? false : (seen.add(i.page), true))).slice(0, limit);
   });
 }
+
+/** Fotos in der Nähe eines Spielorts (für Sportplätze ohne eigene Commons-Kategorie) */
+export function nearbyImages(lat: number, lng: number, radius = 250, limit = 8): Promise<CommonsImage[]> {
+  return cached(`geo:${lat.toFixed(4)}:${lng.toFixed(4)}`, () =>
+    commonsQuery({ generator: "geosearch", ggscoord: `${lat}|${lng}`, ggsradius: String(radius), ggsnamespace: "6", ggslimit: String(limit) }),
+  );
+}

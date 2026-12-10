@@ -3,7 +3,7 @@ import { Link, useNavigate, useSearchParams } from "react-router";
 import { ClubLogo } from "../components/ClubLogo";
 import { Icon } from "../components/Icon";
 import { fmtDate, fmtTime, score } from "../lib/format";
-import { COMPS, compLabel, compShort, enrich, loadSeason, type CompCode, type Match } from "../lib/fixtures";
+import { compLabel, compShort, enrich, leagueGroup, LEVEL_NAMES, loadSeason, type LeagueGroup, type Match } from "../lib/fixtures";
 import { currentSeason, FIRST_SEASON, matchExtId, seasonLabel, teamsOf, type OLMatch, type OLTeam } from "../lib/openligadb";
 import { FriendsGoing, PlanButton, useFriendsGoing } from "../components/PlanButton";
 import { clubNum, stadiumIdFor, useStore } from "../lib/store";
@@ -24,7 +24,9 @@ export default function AddVisitPage() {
 
   const season = Number(params.get("saison")) || currentSeason();
   const teamId = params.get("team") ? Number(params.get("team")) : null;
-  const [comp, setComp] = useState<CompCode | "all">("all");
+  // Auswahl: Ebene (Regionalliga, Oberliga …) und darin eine einzelne Staffel
+  const [lvl, setLvl] = useState<number | "all">("all");
+  const [sub, setSub] = useState<string | null>(null);
 
   const [matches, setMatches] = useState<Match[] | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -49,16 +51,23 @@ export default function AddVisitPage() {
     };
   }, [season, catalog]);
 
-  // Teams der Ligen (Pokal-Amateure nicht in der Vereinsauswahl)
+  // Teams der Ligen mit ihrer Staffel (Pokal-Amateure nicht in der Vereinsauswahl)
   const leagueTeams = useMemo(() => {
-    if (!matches) return [] as (OLTeam & { comp: CompCode })[];
-    const out: (OLTeam & { comp: CompCode })[] = [];
-    for (const c of COMPS) {
-      if (c.code === "dfb") continue;
-      for (const t of teamsOf(matches.filter((m) => m.comp === c.code))) if (!out.some((o) => o.id === t.id)) out.push({ ...t, comp: c.code });
+    if (!matches) return [] as (OLTeam & { group: LeagueGroup })[];
+    const out = new Map<number, OLTeam & { group: LeagueGroup }>();
+    for (const m of matches) {
+      if (m.comp === "dfb") continue;
+      const g = leagueGroup(m);
+      for (const t of [m.home, m.away]) if (!out.has(t.id)) out.set(t.id, { ...t, group: g });
     }
-    return out;
+    return [...out.values()].sort((a, b) => a.name.localeCompare(b.name, "de"));
   }, [matches]);
+  const groups = useMemo(() => {
+    const m = new Map<string, LeagueGroup>();
+    for (const t of leagueTeams) m.set(t.group.key, t.group);
+    return [...m.values()].sort((a, b) => a.level - b.level || a.order - b.order || a.label.localeCompare(b.label, "de"));
+  }, [leagueTeams]);
+  const levels = [...new Set(groups.map((g) => g.level))];
   const favOld = useMemo(
     () => new Set(favorites.map((id) => catalog?.clubById.get(id)).filter((c): c is Club => !!c).map(clubNum)),
     [favorites, catalog],
@@ -78,7 +87,11 @@ export default function AddVisitPage() {
   const team = allTeams.find((t) => t.id === teamId) || (teamId ? { id: teamId, name: catalog.clubByOld.get(teamId)?.name || "Verein", short: catalog.clubByOld.get(teamId)?.short_name || "", icon: catalog.clubByOld.get(teamId)?.logo_url || null } : null);
   const favTeams = leagueTeams.filter((t) => favOld.has(t.id));
   const q = filter.trim().toLowerCase();
-  const otherTeams = leagueTeams.filter((t) => !favOld.has(t.id) && (comp === "all" || t.comp === comp) && t.name.toLowerCase().includes(q));
+  const otherTeams = leagueTeams.filter(
+    (t) => !favOld.has(t.id) && (lvl === "all" || t.group.level === lvl) && (!sub || t.group.key === sub) && t.name.toLowerCase().includes(q),
+  );
+  const subGroups = lvl === "all" ? [] : groups.filter((g) => g.level === lvl);
+  const shownGroups = groups.filter((g) => otherTeams.some((t) => t.group.key === g.key));
 
   const setParam = (k: string, v: string | null) => {
     const p = new URLSearchParams(params);
@@ -220,22 +233,48 @@ export default function AddVisitPage() {
             </section>
           )}
           <section>
-            <div className="mb-2 flex gap-1.5 overflow-x-auto">
-              {[{ code: "all" as const, short: "Alle" }, ...COMPS.filter((c) => c.code !== "dfb")].map((c) => (
-                <button key={c.code} onClick={() => setComp(c.code)} className={`chip shrink-0 ${comp === c.code ? "bg-accent text-black" : ""}`}>
-                  {c.code === "all" ? "Alle Ligen" : COMPS.find((x) => x.code === c.code)!.label}
+            <div className="no-scrollbar mb-2 flex gap-1.5 overflow-x-auto">
+              {(["all", ...levels] as const).map((l) => (
+                <button
+                  key={l}
+                  onClick={() => {
+                    setLvl(l);
+                    setSub(null);
+                  }}
+                  className={`chip shrink-0 ${lvl === l ? "bg-accent text-black" : ""}`}
+                >
+                  {l === "all" ? "Alle Ligen" : LEVEL_NAMES[l] ?? `Ebene ${l}`}
                 </button>
               ))}
             </div>
+            {subGroups.length > 1 && (
+              <div className="no-scrollbar mb-2 flex gap-1.5 overflow-x-auto">
+                <button onClick={() => setSub(null)} className={`chip shrink-0 text-xs ${!sub ? "border-accent text-accent" : ""}`}>
+                  Alle
+                </button>
+                {subGroups.map((g) => (
+                  <button key={g.key} onClick={() => setSub(g.key)} className={`chip shrink-0 text-xs ${sub === g.key ? "border-accent text-accent" : ""}`}>
+                    {g.short}
+                  </button>
+                ))}
+              </div>
+            )}
             <input className="input mb-2" placeholder="Verein suchen …" value={filter} onChange={(e) => setFilter(e.target.value)} />
-            <div className="grid grid-cols-2 gap-2">
-              {otherTeams.map((t) => (
-                <TeamButton key={t.id} t={t} onClick={() => setParam("team", String(t.id))} />
-              ))}
-            </div>
+            {shownGroups.map((g) => (
+              <div key={g.key} className="mb-4">
+                <h3 className="mb-1.5 text-xs font-semibold text-muted">{g.label}</h3>
+                <div className="grid grid-cols-2 gap-2">
+                  {otherTeams
+                    .filter((t) => t.group.key === g.key)
+                    .map((t) => (
+                      <TeamButton key={t.id} t={t} onClick={() => setParam("team", String(t.id))} />
+                    ))}
+                </div>
+              </div>
+            ))}
             {otherTeams.length === 0 && <p className="text-sm text-muted">Kein Verein gefunden.</p>}
             <p className="mt-3 text-xs text-muted">
-              Spielpläne gibt es für Bundesliga (ab 1990), 2. Bundesliga (ab 1993), 3. Liga (ab 2008), DFB-Pokal (ab 2015) und Regionalliga Nord/Nordost (aktuell). Regionalliga West, Südwest und Bayern:{" "}
+              Spielpläne gibt es für Bundesliga (ab 1990), 2. Bundesliga (ab 1993), 3. Liga (ab 2008), DFB-Pokal (ab 2015) sowie alle Regionalligen und Oberligen (aktuelle Saison). Anderes Spiel:{" "}
               <button className="text-accent underline" onClick={() => setManual(true)}>
                 manuell eintragen
               </button>

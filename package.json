@@ -13,7 +13,7 @@
     "data:build": "node scripts/build-stadiums.mjs",
     "data:import": "node --env-file-if-exists=.env.local scripts/import.mjs",
     "sync:fd": "node --env-file-if-exists=.env.local scripts/sync-fussballde.mjs",
-    "fn:copy": "cp scripts/lib/fd-sync.mjs scripts/lib/fd-discover.mjs scripts/lib/fussballde.mjs supabase/functions/sync-fixtures/"
+    "fn:copy": "cp scripts/lib/fd-sync.mjs scripts/lib/fd-discover.mjs scripts/lib/fussballde.mjs supabase/functions/sync-fixtures/ && cp scripts/lib/wiki-enrich.mjs supabase/functions/sync-wiki/"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",

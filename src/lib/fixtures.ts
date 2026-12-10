@@ -27,6 +27,32 @@ export type Match = OLMatch & {
 export const compOf = (code: string) => COMPS.find((c) => c.code === code);
 /** Anzeigename des Wettbewerbs (bei Amateurspielen die echte Liga, z. B. "Oberliga Westfalen") */
 export const compLabel = (m: Match) => (DB_COMPS.has(m.comp) ? m.league : (compOf(m.comp)?.label ?? m.league));
+
+/** Einzelne Staffel eines Spiels (für Auswahl und Gruppierung): Ebene, Anzeigename, Reihenfolge Nord → Süd */
+export interface LeagueGroup {
+  key: string;
+  label: string;
+  /** kurzer Name innerhalb der Ebene ("West", "Westfalen") */
+  short: string;
+  level: number;
+  order: number;
+}
+const NS_ORDER = [
+  "Nord", "Nordost", "West", "Südwest", "Bayern",
+  "Schleswig-Holstein", "Hamburg", "Bremen", "Niedersachsen", "NOFV-Oberliga Nord", "NOFV-Oberliga Süd", "Westfalen", "Niederrhein",
+  "Mittelrheinliga", "Hessenliga", "Rheinland-Pfalz/Saar", "Baden-Württemberg", "Bayernliga Nord", "Bayernliga Süd",
+];
+export const LEVEL_NAMES: Record<number, string> = { 1: "Bundesliga", 2: "2. Bundesliga", 3: "3. Liga", 4: "Regionalliga", 5: "Oberliga" };
+export function leagueGroup(m: Match): LeagueGroup {
+  if (!DB_COMPS.has(m.comp)) {
+    const c = compOf(m.comp)!;
+    return { key: c.code, label: c.label, short: c.label.replace(/^Regionalliga /, ""), level: c.level, order: NS_ORDER.indexOf(c.label.replace(/^Regionalliga /, "")) };
+  }
+  const level = m.level ?? 5;
+  const short = m.league.replace(/^(Regionalliga|Oberliga) /, "").replace(/-Liga$/, "");
+  const idx = NS_ORDER.findIndex((n) => n === short || n === m.league);
+  return { key: m.league, label: m.league, short: m.league.startsWith("NOFV") ? m.league.replace("NOFV-Oberliga ", "NOFV ") : short, level, order: idx < 0 ? 99 : idx };
+}
 export const compShort = (m: Match) => (DB_COMPS.has(m.comp) ? ((m.level ?? 5) <= 4 ? "RL" : "OL") : (compOf(m.comp)?.short ?? m.league));
 
 // ---------- Spiele aus der Datenbank (Tabelle fixtures) ----------

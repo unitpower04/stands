@@ -3,7 +3,7 @@ import { Link } from "react-router";
 import { fmtDate, fmtEuro, fmtInt, score } from "../lib/format";
 import { clubNum, useStore } from "../lib/store";
 import type { Stadium, Visit } from "../lib/types";
-import { stadiumImages, wikiSummary, type CommonsImage, type WikiSummary } from "../lib/wiki";
+import { nearbyImages, stadiumImages, wikiSummary, type CommonsImage, type WikiSummary } from "../lib/wiki";
 import { ClubLogo } from "./ClubLogo";
 import { NextGames } from "./NextGames";
 import { Icon } from "./Icon";
@@ -14,6 +14,9 @@ export default function StadiumSheet({ stadium, onClose, visitsOverride }: { sta
   const clubs = catalog?.clubsByStadium.get(stadium.id) || [];
   const [images, setImages] = useState<CommonsImage[] | null>(null);
   const [summary, setSummary] = useState<WikiSummary | null>(null);
+  // kleine Sportplätze haben selten einen eigenen Artikel → Artikel des Heimvereins und Fotos aus der Umgebung
+  const clubArticle = !stadium.wikipedia_de ? clubs.find((c) => c.wikipedia_de)?.wikipedia_de ?? null : null;
+  const [nearby, setNearby] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const [lightbox, setLightbox] = useState<CommonsImage | null>(null);
 
@@ -22,17 +25,25 @@ export default function StadiumSheet({ stadium, onClose, visitsOverride }: { sta
     setImages(null);
     setSummary(null);
     setExpanded(false);
+    setNearby(false);
     stadiumImages(stadium.image, stadium.commons_category)
+      .then(async (i) => {
+        if (i.length || stadium.wikipedia_de) return i;
+        const n = await nearbyImages(stadium.lat, stadium.lng);
+        if (alive) setNearby(n.length > 0);
+        return n;
+      })
       .then((i) => alive && setImages(i))
       .catch(() => alive && setImages([]));
-    if (stadium.wikipedia_de)
-      wikiSummary(stadium.wikipedia_de)
+    const article = stadium.wikipedia_de || clubArticle;
+    if (article)
+      wikiSummary(article)
         .then((s) => alive && setSummary(s))
         .catch(() => undefined);
     return () => {
       alive = false;
     };
-  }, [stadium.id, stadium.image, stadium.commons_category, stadium.wikipedia_de]);
+  }, [stadium.id, stadium.image, stadium.commons_category, stadium.wikipedia_de, stadium.lat, stadium.lng, clubArticle]);
 
   const facts: [string, string | null][] = [
     ["Kapazität", stadium.capacity ? `${fmtInt(stadium.capacity)} Plätze` : null],
@@ -110,7 +121,7 @@ export default function StadiumSheet({ stadium, onClose, visitsOverride }: { sta
             ))}
             {images?.length === 0 && <div className="text-sm text-muted">Keine freien Bilder gefunden.</div>}
           </div>
-          <p className="mt-1.5 px-5 text-[10px] text-muted">Bilder: Wikimedia Commons (freie Lizenzen, Urheber am Bild)</p>
+          <p className="mt-1.5 px-5 text-[10px] text-muted">{nearby ? "Fotos aus der Umgebung des Platzes · " : ""}Bilder: Wikimedia Commons (freie Lizenzen, Urheber am Bild)</p>
         </div>
 
         {/* Fakten */}
@@ -130,7 +141,7 @@ export default function StadiumSheet({ stadium, onClose, visitsOverride }: { sta
 
         {summary?.extract && (
           <div className="mt-5 px-5">
-            <h3 className="label">Über das Stadion</h3>
+            <h3 className="label">{clubArticle ? `Über ${clubs.find((c) => c.wikipedia_de)?.name ?? "den Verein"}` : "Über das Stadion"}</h3>
             <p className="text-sm leading-relaxed text-text/90">{summary.extract}</p>
             <a href={summary.url} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1 text-xs text-accent">
               Weiterlesen bei Wikipedia <Icon name="external" className="h-3.5 w-3.5" />
