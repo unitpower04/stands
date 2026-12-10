@@ -54,10 +54,39 @@ function loadSettings(): Settings {
 
 const Ctx = createContext<Store | null>(null);
 
+/**
+ * Zahlen-ID eines Vereins für die Spiellisten: OpenLigaDB-Team-ID, sonst eine stabile negative Zahl aus der Vereins-ID
+ * (Vereine aus dem fussball.de-Abgleich haben keine OpenLigaDB-ID).
+ */
+export function clubNum(c: Pick<Club, "id" | "openligadb_id">) {
+  return c.openligadb_id ?? -strHash(c.id);
+}
+export function strHash(s: string) {
+  let h = 0;
+  for (let i = 0; i < s.length; i++) h = (Math.imul(h, 31) + s.charCodeAt(i)) | 0;
+  return (Math.abs(h) % 2_000_000_000) + 1;
+}
+
+/** Alle Zeilen einer Tabelle (PostgREST liefert höchstens 1000 pro Abruf) */
+async function selectAll<T>(table: string, cols: string, build?: (q: any) => any): Promise<{ data: T[] | null; error: { message: string } | null }> {
+  const out: T[] = [];
+  for (let from = 0; ; from += 1000) {
+    let q = supabase.from(table).select(cols);
+    if (build) q = build(q);
+    const { data, error } = await q.range(from, from + 999);
+    if (error) return { data: null, error };
+    out.push(...(data as T[]));
+    if (data.length < 1000) return { data: out, error: null };
+  }
+}
+
 const STADIUM_COLS =
   "id,name,city,country,lat,lng,bearing,capacity,opened,architect,owner,cost_eur,address,website,wikidata,wikipedia_de,commons_category,image,historic";
 
 function buildCatalog(stadiums: Stadium[], clubs: Club[], leagues: League[]): Catalog {
+  const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompare(b.name, "de");
+  stadiums.sort(byName);
+  clubs.sort(byName);
   const clubsByStadium = new Map<string, Club[]>();
   for (const c of clubs) {
     if (!c.stadium_id) continue;
@@ -71,9 +100,11 @@ function buildCatalog(stadiums: Stadium[], clubs: Club[], leagues: League[]): Ca
     }
   const leagueLevel = new Map(leagues.map((l) => [l.id, l.level]));
   const stadiumTier = new Map<string, number>();
-  for (const st of stadiums) {
-    const lv = clubs.filter((c) => c.stadium_id === st.id).map((c) => leagueLevel.get(c.league_id || "") ?? 5);
-    stadiumTier.set(st.id, lv.length ? Math.min(...lv) : 5);
+  for (const st of stadiums) stadiumTier.set(st.id, 6); // nur frühere Heimstätte
+  for (const c of clubs) {
+    if (!c.stadium_id) continue;
+    const lv = leagueLevel.get(c.league_id || "") ?? 5;
+    stadiumTier.set(c.stadium_id, Math.min(stadiumTier.get(c.stadium_id) ?? 6, lv));
   }
   return {
     stadiums,
@@ -83,7 +114,7 @@ function buildCatalog(stadiums: Stadium[], clubs: Club[], leagues: League[]): Ca
     leagues,
     stadiumById: new Map(stadiums.map((s) => [s.id, s])),
     clubById: new Map(clubs.map((c) => [c.id, c])),
-    clubByOld: new Map(clubs.filter((c) => c.openligadb_id != null).map((c) => [c.openligadb_id!, c])),
+    clubByOld: new Map(clubs.map((c) => [clubNum(c), c])),
     clubsByStadium,
   };
 }
@@ -121,9 +152,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     (async () => {
       const [s, c, l] = await Promise.all([
-        supabase.from("stadiums").select(STADIUM_COLS).order("name"),
-        supabase.from("clubs").select("*").eq("active", true).order("name"),
-        supabase.from("leagues").select("*").eq("active", true).order("sort"),
+        selectAll<Stadium>("stadiums", STADIUM_COLS, (q) => q.order("id")),
+        selectAll<Club>("clubs", "*", (q) => q.eq("active", true).order("id")),
+        selectAll<League>("leagues", "*", (q) => q.eq("active", true).order("sort").order("id")),
       ]);
       const err = s.error || c.error || l.error;
       if (err) {

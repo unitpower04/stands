@@ -46,7 +46,7 @@ function pointData(p: DataProps): FeatureCollection<Point> {
     type: "FeatureCollection",
     features: p.stadiums.map((s) => {
       const n = p.visited.get(s.id) || 0;
-      const tier = Math.min(p.tiers.get(s.id) ?? 5, 4);
+      const tier = Math.min(p.tiers.get(s.id) ?? 5, 5);
       return {
         type: "Feature",
         geometry: { type: "Point", coordinates: [s.lng, s.lat] },
@@ -63,10 +63,10 @@ function pointData(p: DataProps): FeatureCollection<Point> {
   };
 }
 
-/** Wert je Liga-Ebene: Bundesliga, 2. Liga, 3. Liga, Regionalliga */
-const byTier = (t1: number, t2: number, t3: number, t4: number): ExpressionSpecification => ["match", ["get", "tier"], 1, t1, 2, t2, 3, t3, t4];
-/** Sichtbarkeit: Regionalliga erst ab Zoom ~6,5; ganz nah ausblenden, damit das Stadion im Satellitenbild frei ist */
-const fade = (v: number): ExpressionSpecification => ["interpolate", ["linear"], ["zoom"], 5.6, byTier(v, v, v, 0), 6.6, v, 14.5, v, 16, 0];
+/** Wert je Liga-Ebene: Bundesliga, 2. Liga, 3. Liga, Regionalliga, Oberliga (und frühere Stadien) */
+const byTier = (t1: number, t2: number, t3: number, t4: number, t5: number): ExpressionSpecification => ["match", ["get", "tier"], 1, t1, 2, t2, 3, t3, 4, t4, t5];
+/** Sichtbarkeit: Regionalliga ab Zoom ~6,5, Oberliga ab ~8; ganz nah ausblenden, damit das Stadion im Satellitenbild frei ist */
+const fade = (v: number): ExpressionSpecification => ["interpolate", ["linear"], ["zoom"], 5.6, byTier(v, v, v, 0, 0), 6.6, byTier(v, v, v, v, 0), 7.4, byTier(v, v, v, v, 0), 8.2, v, 14.5, v, 16, 0];
 
 const STYLE: StyleSpecification = {
   version: 8,
@@ -123,7 +123,7 @@ export default function StadiumMap(props: StadiumMapProps) {
         source: "points",
         filter: ["==", ["get", "visited"], 1],
         paint: {
-          "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, byTier(13, 9, 7, 0), 7.5, byTier(17, 13, 10, 8), 12, byTier(22, 18, 15, 13)],
+          "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, byTier(13, 9, 7, 0, 0), 7.5, byTier(17, 13, 10, 8, 5), 12, byTier(22, 18, 15, 13, 11)],
           "circle-color": ["get", "color"],
           "circle-opacity": fade(0.3),
           "circle-blur": 0.7,
@@ -133,9 +133,9 @@ export default function StadiumMap(props: StadiumMapProps) {
         id: "points",
         type: "circle",
         source: "points",
-        layout: { "circle-sort-key": ["-", 5, ["get", "tier"]] },
+        layout: { "circle-sort-key": ["-", 6, ["get", "tier"]] },
         paint: {
-          "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, byTier(7, 4.5, 3, 0), 6, byTier(9, 6, 4.2, 2.5), 7.5, byTier(10, 7.5, 5.5, 4), 11, byTier(12, 10, 8, 6.5), 15, byTier(14, 12, 10.5, 9)],
+          "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, byTier(7, 4.5, 3, 0, 0), 6, byTier(9, 6, 4.2, 2.5, 0), 7.5, byTier(10, 7.5, 5.5, 4, 2), 11, byTier(12, 10, 8, 6.5, 5), 15, byTier(14, 12, 10.5, 9, 8)],
           "circle-color": ["get", "color"],
           "circle-stroke-color": ["case", ["==", ["get", "visited"], 1], "#ffffff", ["==", ["get", "planned"], 1], "#c6f432", "#2a323c"],
           "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 5, ["case", ["==", ["get", "planned"], 1], 2.5, 1.2], 9, ["case", ["==", ["get", "planned"], 1], 3, 2]],
@@ -163,6 +163,7 @@ export default function StadiumMap(props: StadiumMapProps) {
         });
       label("labels-top", [1, 2], 6.5);
       label("labels-low", [3, 4], 9);
+      label("labels-amateur", [5], 11);
 
       map.on("mouseenter", "points", () => (map.getCanvas().style.cursor = "pointer"));
       map.on("mouseleave", "points", () => (map.getCanvas().style.cursor = ""));

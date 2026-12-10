@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { fmtDate, fmtEuro, fmtInt, score } from "../lib/format";
-import { useStore } from "../lib/store";
+import { clubNum, useStore } from "../lib/store";
 import type { Stadium, Visit } from "../lib/types";
 import { stadiumImages, wikiSummary, type CommonsImage, type WikiSummary } from "../lib/wiki";
 import { ClubLogo } from "./ClubLogo";
@@ -87,7 +87,7 @@ export default function StadiumSheet({ stadium, onClose, visitsOverride }: { sta
             <div className="rounded-2xl border border-dashed border-line px-4 py-3 text-sm text-muted">Noch nicht besucht – das Stadion ist auf der Karte grau.</div>
           )}
           {!visitsOverride && (
-            <Link to={`/spiele/neu${homeClub?.openligadb_id ? `?team=${homeClub.openligadb_id}` : ""}`} className="btn-primary mt-3 w-full">
+            <Link to={`/spiele/neu${homeClub ? `?team=${clubNum(homeClub)}` : ""}`} className="btn-primary mt-3 w-full">
               <Icon name="plus" className="h-4 w-4" /> Spiel in diesem Stadion eintragen
             </Link>
           )}

@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router";
+import { useNavigate, useSearchParams } from "react-router";
 import { ClubLogo } from "../components/ClubLogo";
 import { Icon } from "../components/Icon";
 import { FriendsGoing, PlanButton, useFriendsGoing } from "../components/PlanButton";
-import { compOf, distanceKm, fixturesBetween, type Fixture } from "../lib/fixtures";
+import { compShort, distanceKm, fixturesBetween, type Fixture } from "../lib/fixtures";
 import { fmtDate, fmtKm, fmtTime } from "../lib/format";
 import { matchExtId } from "../lib/openligadb";
 import { useStore, type Settings } from "../lib/store";
@@ -119,17 +119,6 @@ export default function FinderPage() {
     };
     return inRange.sort(cmp[sort]);
   }, [all, place, km, sort]);
-
-  // Stadien im Umkreis, für deren Liga es (noch) keinen Spielplan gibt
-  const noSchedule = useMemo(() => {
-    if (!catalog || !place) return [];
-    const withSchedule = new Set(catalog.leagues.filter((l) => l.openligadb).map((l) => l.id));
-    return catalog.clubs
-      .filter((c) => c.league_id && !withSchedule.has(c.league_id) && c.stadium_id)
-      .map((c) => ({ c, s: catalog.stadiumById.get(c.stadium_id!) }))
-      .filter((x): x is { c: (typeof x)["c"]; s: NonNullable<(typeof x)["s"]> } => !!x.s && distanceKm(place, x.s) <= km)
-      .sort((a, b) => distanceKm(place, a.s) - distanceKm(place, b.s));
-  }, [catalog, place, km]);
 
   if (!catalog) return null;
 
@@ -259,7 +248,7 @@ export default function FinderPage() {
                           {f.home.short || f.home.name} – {f.away.short || f.away.name}
                         </div>
                         <div className="truncate text-xs text-muted">
-                          <span className="font-semibold text-text/80">{compOf(f.comp)?.short}</span> · {f.stadium!.name} · {fmtKm(d)}
+                          <span className="font-semibold text-text/80">{compShort(f)}</span> · {f.stadium!.name} · {fmtKm(d)}
                         </div>
                         <FriendsGoing plans={going(matchExtId(f))} />
                       </div>
@@ -277,20 +266,6 @@ export default function FinderPage() {
                   })()}{" "}
                   Vergrößere den Umkreis oder den Zeitraum.
                 </div>
-              )}
-              {noSchedule.length > 0 && (
-                <p className="mt-4 text-xs leading-relaxed text-muted">
-                  Ohne Spielplan in der App (Regionalliga West, Südwest, Bayern) liegen im Umkreis:{" "}
-                  {noSchedule.slice(0, 6).map((x, i) => (
-                    <span key={x.c.id}>
-                      {i > 0 && ", "}
-                      <Link to={`/?stadion=${x.s.id}`} className="text-text underline">
-                        {x.c.name}
-                      </Link>
-                    </span>
-                  ))}
-                  {noSchedule.length > 6 && ` und ${noSchedule.length - 6} weitere`}. Termine dort bitte beim Verein nachsehen.
-                </p>
               )}
             </>
           )}

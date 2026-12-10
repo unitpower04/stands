@@ -121,7 +121,8 @@ export function Quellen({ back }: { back?: string }) {
         <li>Satellitenbilder: Esri World Imagery (Esri, Maxar, Earthstar Geographics).</li>
         <li>Stadionlagen: OpenStreetMap (© OpenStreetMap-Mitwirkende, ODbL).</li>
         <li>Stadion-Fakten: Wikidata (CC0). Texte: Wikipedia (CC BY-SA). Bilder: Wikimedia Commons (Lizenz und Urheber am Bild).</li>
-        <li>Spielpläne und Ergebnisse: OpenLigaDB (Community-Projekt).</li>
+        <li>Spielpläne und Ergebnisse: OpenLigaDB (Community-Projekt); Regionalliga West/Südwest/Bayern und Oberligen: fussball.de (werden nachts auf unserem Server abgeglichen, die App ruft fussball.de nicht auf).</li>
+        <li>Lage der Amateur-Sportplätze: © OpenStreetMap-Mitwirkende (Nominatim, ODbL).</li>
         <li>Bundesliga 1990–2001: footballcsv/openfootball (CC0). 2. Bundesliga 1993–2005: football-data.co.uk.</li>
         <li>Adresssuche: Photon (komoot) auf Basis von OpenStreetMap.</li>
       </ul>

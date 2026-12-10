@@ -3,10 +3,10 @@ import { Link, useNavigate, useSearchParams } from "react-router";
 import { ClubLogo } from "../components/ClubLogo";
 import { Icon } from "../components/Icon";
 import { fmtDate, fmtTime, score } from "../lib/format";
-import { COMPS, enrich, loadSeason, type CompCode, type Match } from "../lib/fixtures";
+import { COMPS, compLabel, compShort, enrich, loadSeason, type CompCode, type Match } from "../lib/fixtures";
 import { currentSeason, FIRST_SEASON, matchExtId, seasonLabel, teamsOf, type OLMatch, type OLTeam } from "../lib/openligadb";
 import { FriendsGoing, PlanButton, useFriendsGoing } from "../components/PlanButton";
-import { stadiumIdFor, useStore } from "../lib/store";
+import { clubNum, stadiumIdFor, useStore } from "../lib/store";
 import { supabase } from "../lib/supabase";
 import type { Club, Stadium } from "../lib/types";
 
@@ -37,16 +37,17 @@ export default function AddVisitPage() {
   const toastTimer = useRef<number | null>(null);
 
   useEffect(() => {
+    if (!catalog) return;
     let alive = true;
     setMatches(null);
     setError(null);
-    loadSeason(season)
+    loadSeason(season, catalog)
       .then((m) => alive && setMatches(m))
       .catch((e) => alive && setError((e as Error).message));
     return () => {
       alive = false;
     };
-  }, [season]);
+  }, [season, catalog]);
 
   // Teams der Ligen (Pokal-Amateure nicht in der Vereinsauswahl)
   const leagueTeams = useMemo(() => {
@@ -59,7 +60,7 @@ export default function AddVisitPage() {
     return out;
   }, [matches]);
   const favOld = useMemo(
-    () => new Set(favorites.map((id) => catalog?.clubById.get(id)?.openligadb_id).filter((x): x is number => x != null)),
+    () => new Set(favorites.map((id) => catalog?.clubById.get(id)).filter((c): c is Club => !!c).map(clubNum)),
     [favorites, catalog],
   );
   const logged = useMemo(() => new Map(visits.filter((v) => v.external_id).map((v) => [v.external_id!, v.id])), [visits]);
@@ -323,10 +324,10 @@ function visitRow(m: Match, catalog: { clubByOld: Map<number, Club>; stadiumById
       away_club_id: awayClub?.id ?? null,
       home_goals: m.homeGoals,
       away_goals: m.awayGoals,
-      competition: COMPS.find((c) => c.code === m.comp)?.label ?? m.league,
+      competition: compLabel(m),
       season: m.season,
-      round: m.round,
-      source: m.ext ? "history" : "openligadb",
+      round: m.round || null,
+      source: m.ext?.startsWith("fd:") ? "fussballde" : m.ext ? "history" : "openligadb",
       external_id: extId(m),
       note: note?.trim() || null,
     },
@@ -362,7 +363,6 @@ function MatchList({
         const isHome = m.home.id === team.id;
         const opp = isHome ? m.away : m.home;
         const done = isDone(m);
-        const c = COMPS.find((x) => x.code === m.comp)!;
         const pending = !future && !done && !!planned?.(m); // vorgemerkt, Spiel vorbei, noch nicht bestätigt
         return (
           <li key={m.id} className={`card flex items-center gap-3 py-2 pr-2 pl-3 ${done ? "border-accent/50" : ""} ${pending ? "border-dashed border-accent" : ""}`}>
@@ -377,7 +377,7 @@ function MatchList({
                   {isHome ? "vs." : "@"} {opp.name}
                 </div>
                 <div className="text-xs text-muted">
-                  {isHome ? "Heim" : "Auswärts"} · {c.short}
+                  {isHome ? "Heim" : "Auswärts"} · {compShort(m)}
                 </div>
                 {pending ? <div className="text-xs font-semibold text-accent">Vorgemerkt – warst du da?</div> : <FriendsGoing plans={going(extId(m))} />}
               </div>
@@ -429,7 +429,7 @@ function ConfirmSheet({ match, logged, onClose, onSave }: { match: Match; logged
     <div className="fixed inset-0 z-40 flex items-end justify-center bg-black/60 md:items-center" onClick={onClose}>
       <div className="animate-sheet safe-bottom w-full max-w-md rounded-t-3xl border border-line bg-panel p-5 md:rounded-3xl" onClick={(e) => e.stopPropagation()}>
         <p className="text-xs text-muted">
-          {fmtDate(match.date, { weekday: "short", day: "2-digit", month: "long", year: "numeric" })} · {COMPS.find((c) => c.code === match.comp)?.label} · {match.round}
+          {fmtDate(match.date, { weekday: "short", day: "2-digit", month: "long", year: "numeric" })} · {compLabel(match)}{match.round ? ` · ${match.round}` : ""}
         </p>
         <div className="my-4 flex items-center justify-between gap-2">
           <div className="flex flex-1 flex-col items-center gap-1 text-center">

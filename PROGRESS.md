@@ -36,12 +36,18 @@
 - Einstellungen: Profil, Lieblingsvereine, Privatsphäre (Spiele/Pläne für Freunde), App (Umkreis, Zeitraum, Sortierung), Konto (Passwort, Export, Löschen),
   Datenschutz, Impressum (Betreiberangaben fehlen noch → `src/config.ts`), Datenquellen.
 
+## Phase 6 – Amateurligen aus fussball.de (10.12.2026) ✅
+- Nächtlicher Abgleich (Supabase Edge Function + pg_cron, zweimal täglich) für Regionalliga West/Südwest/Bayern und alle 14 Oberligen: Spielpläne, Ergebnisse, Vereine, Spielorte (Geocoding OSM).
+- App: Eintragen (Chips „RL“/„Oberliga“), Vormerken, Spiele finden, nächste Spiele im Stadion, Karte (Oberliga-Punkte ab mittlerem Zoom) nutzen die neuen Daten.
+- Vorbereitet bis Bezirksliga (211 Staffeln): `FD_MAX_LEVEL` anheben, sobald gewünscht/lizenziert.
+
 ## Offen / nächste Schritte
+- Lizenz von DFB-Medien/FuPa klären (Mails vorbereitet); App-Store-Richtlinie 5.2.2 (Inhalte Dritter) vor Store-Release beachten.
 - Feedback zur Optik einholen, dann 2. Bundesliga, 3. Liga, Regionalligen (4.), Oberligen (5.), 6. Liga; danach international.
   - Ab 4. Liga liefert OpenLigaDB kaum Daten → Spiele manuell oder andere Quelle; Stadionliste aus Wikidata/OSM.
 - 3D-Modelle ggf. später wieder einblenden (Daten liegen in `stadiums.model`).
-- Internationale Ligen/Europapokal/Nationalteams: API-Football (Edge Function + Cache) oder football-data.org; Kreisliga nur per Nutzer-Eintrag (fussball.de verbietet Scraping).
-- 2. Bundesliga 1990–1992 und 3. Liga/DFB-Pokal vor 2008/2015 fehlen noch (Quelle suchen); Regionalliga-Spielpläne West/Südwest/Bayern.
+- Internationale Ligen/Europapokal/Nationalteams: API-Football (Edge Function + Cache) oder football-data.org; Kreisligen bisher nicht abgeglichen.
+- 2. Bundesliga 1990–1992 und 3. Liga/DFB-Pokal vor 2008/2015 fehlen noch (Quelle suchen); Amateurspiele erst ab Saison 2026/27.
 - Stadien ohne Koordinaten: elm-stadion, manfred-werner-stadion, sportanlage-bandsbusch, sportzentrum-haarwasen-haiger, xaver-bertsch-sportpark.
 - Beschriftungen der Karte sind englisch (Esri); ggf. eigene deutsche Labels.
 - Passwort vergessen (braucht Mailversand / SMTP), Profilbild, Statistiken (Länderpunkte, Groundhopper-Ranking).

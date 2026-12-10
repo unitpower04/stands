@@ -99,7 +99,7 @@ function Planned() {
         competition: p.competition,
         season: p.season,
         round: p.round,
-        source: "openligadb",
+        source: p.external_id.startsWith("fd:") ? "fussballde" : "openligadb",
         external_id: p.external_id,
         note: p.note,
       });

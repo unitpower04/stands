@@ -11,7 +11,9 @@
     "typecheck": "tsc -b",
     "data:wikidata": "node scripts/fetch-wikidata.mjs",
     "data:build": "node scripts/build-stadiums.mjs",
-    "data:import": "node --env-file-if-exists=.env.local scripts/import.mjs"
+    "data:import": "node --env-file-if-exists=.env.local scripts/import.mjs",
+    "sync:fd": "node --env-file-if-exists=.env.local scripts/sync-fussballde.mjs",
+    "fn:copy": "cp scripts/lib/fd-sync.mjs scripts/lib/fd-discover.mjs scripts/lib/fussballde.mjs supabase/functions/sync-fixtures/"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",
@@ -28,6 +30,7 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
+    "opentype.js": "^2.0.0",
     "oxlint": "^1.94.0",
     "tailwindcss": "^4.3.5",
     "typescript": "~7.0.2",

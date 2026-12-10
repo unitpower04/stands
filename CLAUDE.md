@@ -4,17 +4,24 @@ Groundhopping-App: Spiele eintragen, Stadien auf einer Satellitenkarte sammeln (
 Vite + React 19 + TypeScript + Tailwind 4 + MapLibre GL 6, Supabase (Projekt `stands`, ref `iwjyrsidqyjvxppxznet`). Reine SPA, später Capacitor (iOS/Android) – **keine Server-Features** (kein SSR, keine API-Routen) einbauen.
 
 ## Befehle
-siehe README (`dev`, `build`, `typecheck`, `lint`, `data:wikidata`, `data:build`, `data:import`).
+siehe README (`dev`, `build`, `typecheck`, `lint`, `data:wikidata`, `data:build`, `data:import`, `sync:fd`, `fn:copy`).
 Daten-Skripte in der Sandbox mit `NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt` ausführen.
 
 ## Architektur
 - `src/lib/store.tsx` – Session, Katalog (Ligen/Stadien/Vereine), Profil, Favoriten, eigene Besuche.
-- `src/components/StadiumMap.tsx` – Karte: Esri-Satellit + Punkte. Punktgröße nach Liga-Ebene (`catalog.stadiumTier`), Regionalliga erst ab Zoom ~6,5; grau = unbesucht, Vereinsfarbe = besucht, grüner Ring = geplant. **3D-Modelle vorerst ausgeblendet** (Pipeline/`stadiums.model` bleiben, werden nicht mehr geladen).
-- `src/lib/fixtures.ts` – alle Wettbewerbe (`COMPS`) zusammen, `fixturesBetween` (Zeitraum), `enrich` (Verein/Stadion/Wichtigkeit), `planRow`, `distanceKm`.
+- `src/components/StadiumMap.tsx` – Karte: Esri-Satellit + Punkte. Punktgröße nach Liga-Ebene (`catalog.stadiumTier`), Regionalliga erst ab Zoom ~6,5, Oberliga (Tier 5, auch frühere Stadien) ab ~8; grau = unbesucht, Vereinsfarbe = besucht, grüner Ring = geplant. **3D-Modelle vorerst ausgeblendet** (Pipeline/`stadiums.model` bleiben, werden nicht mehr geladen).
+- `src/lib/fixtures.ts` – alle Wettbewerbe (`COMPS`) zusammen: OpenLigaDB (bl1–3, rln, rlno, dfb) + Datenbank-Tabelle `fixtures` (Codes `rl` = Regionalliga West/Südwest/Bayern, `ol` = Oberligen; Spiel-ID `fd:<id>` als `ext`, Vereine ohne OpenLigaDB-ID bekommen per `clubNum()` eine negative Zahlen-ID), `fixturesBetween` (Zeitraum), `enrich` (Verein/Stadion/Wichtigkeit), `planRow`, `distanceKm`.
 - Geplante Spiele: Tabelle `plans`, `components/PlanButton.tsx` („Hinfahren“, „Ich auch“, `FriendsGoing`, `PlanCard`), `components/NextGames.tsx` (Stadion-Sheet). Store: `plans`, `friendPlans`, `settings` (localStorage).
 - `src/components/StadiumSheet.tsx` – Stadion-Infos (Commons-Bilder, Wikipedia, Fakten, Besuche).
 - `src/lib/openligadb.ts` – Spiele je Liga/Saison, Cache; vor OpenLigaDB-Beginn (`HISTORY_UNTIL`: bl1 ≤ 2001, bl2 ≤ 2005) aus statischen Dateien `public/history/<liga>-<saison>.json` (erzeugt von `scripts/build-history.mjs` aus footballcsv/football-data.co.uk, Namens-Zuordnung `data/history-teams.json`, Kunst-IDs 9000xx für Vereine ohne OpenLigaDB-ID). `src/lib/stats.ts` – alle Statistiken (Seite `StatsPage`, Tab „Statistik“). `src/components/ClubPicker.tsx` – Lieblingsvereine per Suche + Land › Liga › Verein. `src/lib/wiki.ts` – Wikipedia/Commons.
 - Seiten: `FinderPage` (`/finden`: Ort per Standort oder Photon-Adresssuche, Zeitraum, Umkreis, Sortierung Liga/Entfernung/Datum – Zustand in der URL), `SettingsPage` (`/einstellungen/:section`: Profil, Vereine, Privatsphäre, App, Konto inkl. Export/Löschen, Datenschutz/Impressum/Quellen aus `LegalPages.tsx`; Betreiberangaben in `src/config.ts` → `OPERATOR`), `MapPage`, `AddVisitPage` (Verein → alle Wettbewerbe der Saison: bl1, bl2, bl3, Regionalliga Nord/Nordost, DFB-Pokal; „+“ speichert sofort, Toast mit Rückgängig/Zur Karte; manuell), `VisitsPage`, `StatsPage`, `FriendsPage`, `FriendPage`, `AuthPage`. `/datenschutz` und `/impressum` sind ohne Login erreichbar.
+
+## Amateur-Spielpläne (fussball.de-Abgleich)
+- **Läuft nur auf dem Server**, nie in der App: Edge Function `sync-fixtures` (Supabase), gestartet von pg_cron (`03:17` und `21:17` UTC, Migration `amateur_sync_cron`, Schlüssel aus `private.settings` im Header `x-sync-key`). Die App liest nur `fixtures`.
+- Logik in `scripts/lib/`: `fussballde.mjs` (Abruf, Font-Entschlüsselung der verschleierten Zahlen per opentype.js, Spielplan, Spielort), `fd-discover.mjs` (alle Herren-Staffeln je Landesverband, Ebene 4–9, `maxLevel` Standard 5 = bis Oberliga), `fd-sync.mjs` (Vereine zuordnen/anlegen `fd-<slug>`, Spielort einmalig je Verein, Geocoding über Nominatim, Import per `import_fixtures`).
+- Änderungen an `scripts/lib/*` → `npm run fn:copy` und Edge Function neu deployen (Supabase-MCP `deploy_edge_function`, `verify_jwt: false`, Dateien aus `supabase/functions/sync-fixtures/`).
+- Manuell: `npm run sync:fd` (`-- --dry` zum Testen, `FD_MAX_LEVEL=7` für tiefere Ligen). Regionalliga Nord/Nordost kommen weiter von OpenLigaDB. Keine Logos von fussball.de übernehmen.
+- Rechtlich heikel (fussball.de-Nutzungsbedingungen verbieten Scraping) – Lizenzanfrage an DFB-Medien läuft; bei Absage Abgleich abschalten (`select cron.unschedule('sync-fixtures')`).
 
 ## Daten-Pipeline (neue Liga/Stadien)
 1. `data/<liga>.json` anlegen (vorhanden: `bundesliga`, `2bundesliga`, `3liga`, `rl-nord`, `rl-nordost`, `rl-west`, `rl-suedwest`, `rl-bayern`) (Format wie `data/bundesliga.json`: Liga + Vereine mit `openligadb_id`, Farben, Stadion-`id` + deutschem Wikipedia-Titel `dewiki`).
@@ -27,6 +34,7 @@ Modell-Features: `{k: pitch|pitch2|stand|roof|facade|tower|pylon|cube|bank|mast|
 ## Datenbank (`supabase/migrations`, per Supabase-MCP eingespielt)
 - Stammdaten: `leagues`, `stadiums` (inkl. `model` jsonb), `clubs` – öffentlich lesbar, Schreiben nur über `import_catalog(secret, payload)` (Schlüssel in `private.settings`, lokal `.env.local` → `IMPORT_SECRET`).
 - Nutzer: `profiles` (friend_code), `favorite_clubs`, `visits`, `friendships`; RLS: eigene Daten + angenommene Freunde lesen (`are_friends`).
+- `fixtures` (Amateur-Spielpläne aus dem Abgleich, öffentlich lesbar; `import_fixtures(secret, payload)`, `fixtures_near(p_lat, p_lng, p_km, d_from, d_to)`), Zusatzspalten `leagues.region/fd_staffel`, `clubs.fd_team`, `stadiums.source` (`fd` = aus dem Abgleich, wird überschrieben; kuratierte Stadien nie).
 - `plans` (geplante Spiele, Notiz für Freunde). Privatsphäre: `profiles.share_visits` / `share_plans`, geprüft in `can_see(owner, kind)` (RLS von visits/plans).
 - RPCs: `send_friend_request(code)`, `respond_friend_request(other, accept)`, `remove_friend(other)`, `friends_overview()`, `delete_my_account()`.
 - Registrierung offen; Trigger bestätigt E-Mail automatisch (kein Mailversand) und legt Profil an.

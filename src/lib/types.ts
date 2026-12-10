@@ -32,6 +32,7 @@ export interface Club {
   color_secondary: string | null;
   logo_url: string | null;
   openligadb_id: number | null;
+  fd_team?: string | null;
   /** frühere Heimstätten: bis einschließlich `until` gilt `stadium_id` */
   stadium_history?: { stadium_id: string; until: string }[];
 }
@@ -42,6 +43,9 @@ export interface League {
   country: string;
   level: number;
   openligadb: string | null;
+  /** Landesverband (Ligen aus dem fussball.de-Abgleich) */
+  region?: string | null;
+  fd_staffel?: string | null;
 }
 
 export interface Visit {
