@@ -3,30 +3,12 @@ import { Link, useNavigate, useSearchParams } from "react-router";
 import { ClubLogo } from "../components/ClubLogo";
 import { Icon } from "../components/Icon";
 import { fmtDate, score } from "../lib/format";
-import { currentSeason, FIRST_SEASON, matchExtId, seasonLabel, seasonMatches, teamsOf, type OLMatch, type OLTeam } from "../lib/openligadb";
+import { COMPS, enrich, loadSeason, type CompCode, type Match } from "../lib/fixtures";
+import { currentSeason, FIRST_SEASON, matchExtId, seasonLabel, teamsOf, type OLMatch, type OLTeam } from "../lib/openligadb";
+import { FriendsGoing, PlanButton, useFriendsGoing } from "../components/PlanButton";
 import { stadiumIdFor, useStore } from "../lib/store";
 import { supabase } from "../lib/supabase";
 import type { Club, Stadium } from "../lib/types";
-
-// Wettbewerbe, die für einen Verein zusammen angezeigt werden (OpenLigaDB-Kürzel)
-const COMPS = [
-  { code: "bl1", label: "Bundesliga", short: "BL" },
-  { code: "bl2", label: "2. Bundesliga", short: "2. BL" },
-  { code: "bl3", label: "3. Liga", short: "3. L" },
-  { code: "rln", label: "Regionalliga Nord", short: "RL Nord" },
-  { code: "rlno", label: "Regionalliga Nordost", short: "RL NO" },
-  { code: "dfb", label: "DFB-Pokal", short: "Pokal" },
-] as const;
-type CompCode = (typeof COMPS)[number]["code"];
-type Match = OLMatch & { comp: CompCode };
-
-/** Alle Wettbewerbe einer Saison laden; fehlende (z. B. 3. Liga vor 2008) einfach auslassen */
-async function loadSeason(season: number): Promise<Match[]> {
-  const res = await Promise.allSettled(COMPS.map((c) => seasonMatches(c.code, season).then((ms) => ms.map((m) => ({ ...m, comp: c.code })))));
-  const ok = res.filter((r): r is PromiseFulfilledResult<Match[]> => r.status === "fulfilled");
-  if (!ok.length) throw new Error((res[0] as PromiseRejectedResult).reason?.message || "keine Daten");
-  return ok.flatMap((r) => r.value);
-}
 
 const isFuture = (m: OLMatch, now: number) => new Date(m.utc || m.date).getTime() > now;
 const extId = matchExtId;
@@ -229,7 +211,7 @@ export default function AddVisitPage() {
             </p>
             {favTeams.length === 0 && (
               <p className="mt-3 text-xs text-muted">
-                Tipp: Unter <Link to="/profil" className="text-accent underline">Profil</Link> Lieblingsvereine wählen – die stehen dann hier ganz oben.
+                Tipp: Unter <Link to="/einstellungen/vereine" className="text-accent underline">Einstellungen</Link> Lieblingsvereine wählen – die stehen dann hier ganz oben.
               </p>
             )}
           </section>
@@ -241,8 +223,8 @@ export default function AddVisitPage() {
           {teamMatches.length === 0 && <p className="text-sm text-muted">Keine Spiele in dieser Saison (Liga nicht bei OpenLigaDB?).</p>}
           <MatchList matches={played} team={team} done={isDone} busy={busy} onToggle={toggle} onDetail={setDetail} />
           {upcoming.length > 0 && (
-            <details className="mt-5">
-              <summary className="label cursor-pointer">Kommende Spiele ({upcoming.length})</summary>
+            <details className="mt-5" open={played.length === 0}>
+              <summary className="label cursor-pointer">Kommende Spiele ({upcoming.length}) – planen, wohin du fährst</summary>
               <MatchList matches={upcoming} team={team} done={isDone} busy={busy} onToggle={toggle} onDetail={setDetail} future />
             </details>
           )}
@@ -331,6 +313,8 @@ function MatchList({
   onDetail: (m: Match) => void;
   future?: boolean;
 }) {
+  const { catalog } = useStore();
+  const going = useFriendsGoing();
   return (
     <ul className="space-y-1.5">
       {matches.map((m) => {
@@ -353,9 +337,11 @@ function MatchList({
                 <div className="text-xs text-muted">
                   {isHome ? "Heim" : "Auswärts"} · {c.short}
                 </div>
+                <FriendsGoing plans={going(extId(m))} />
               </div>
               <span className="text-base font-extrabold tabular-nums">{future ? "–:–" : score(m.homeGoals, m.awayGoals)}</span>
             </button>
+            {future && catalog && <PlanButton item={enrich(m, catalog)} compact />}
             {!future && (
               <button
                 onClick={() => onToggle(m)}

@@ -23,3 +23,17 @@ export function isLight(hex: string | null | undefined) {
   const [r, g, b] = [0, 2, 4].map((i) => parseInt(m.slice(i, i + 2), 16));
   return (r * 299 + g * 587 + b * 114) / 1000 > 160;
 }
+
+/** Anstoßzeit "15:30" (ohne Zeit bzw. 00:00 → null) */
+export function fmtTime(iso: string | null | undefined) {
+  if (!iso || iso.length <= 10) return null;
+  // mit Zeitzone (UTC) → deutsche Ortszeit des Stadions; ohne Zone ist es schon Ortszeit
+  const t = /Z$|[+-]\d\d:?\d\d$/.test(iso)
+    ? new Date(iso).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Berlin" })
+    : iso.slice(11, 16);
+  return t === "00:00" ? null : t;
+}
+
+export function fmtKm(km: number) {
+  return km < 10 ? `${km.toLocaleString("de-DE", { maximumFractionDigits: 1 })} km` : `${Math.round(km).toLocaleString("de-DE")} km`;
+}

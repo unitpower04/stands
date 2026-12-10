@@ -108,9 +108,27 @@ export default function AuthPage() {
             <button className="btn-primary w-full py-3" disabled={busy}>
               {busy ? "Moment …" : mode === "login" ? "Anmelden" : "Konto erstellen"}
             </button>
+            {mode === "register" && (
+              <p className="text-center text-xs text-muted">
+                Mit der Registrierung gilt die{" "}
+                <a href="/datenschutz" className="underline">
+                  Datenschutzerklärung
+                </a>
+                .
+              </p>
+            )}
           </form>
         </div>
         <p className="mt-6 text-center text-xs text-muted">Satellitenbilder © Esri · Stadiondaten © OpenStreetMap, Wikidata · Spieldaten OpenLigaDB</p>
+        <p className="mt-2 text-center text-xs text-muted">
+          <a href="/datenschutz" className="underline">
+            Datenschutz
+          </a>
+          {" · "}
+          <a href="/impressum" className="underline">
+            Impressum
+          </a>
+        </p>
       </div>
     </div>
   );

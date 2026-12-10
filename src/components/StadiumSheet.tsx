@@ -5,6 +5,7 @@ import { useStore } from "../lib/store";
 import type { Stadium, Visit } from "../lib/types";
 import { stadiumImages, wikiSummary, type CommonsImage, type WikiSummary } from "../lib/wiki";
 import { ClubLogo } from "./ClubLogo";
+import { NextGames } from "./NextGames";
 import { Icon } from "./Icon";
 
 export default function StadiumSheet({ stadium, onClose, visitsOverride }: { stadium: Stadium; onClose: () => void; visitsOverride?: Visit[] }) {
@@ -92,6 +93,8 @@ export default function StadiumSheet({ stadium, onClose, visitsOverride }: { sta
           )}
         </div>
 
+        {!visitsOverride && <NextGames stadiumId={stadium.id} />}
+
         {/* Bilder */}
         <div className="mt-5">
           <div className="no-scrollbar flex snap-x gap-2 overflow-x-auto px-5">
@@ -153,7 +156,7 @@ export default function StadiumSheet({ stadium, onClose, visitsOverride }: { sta
         )}
 
         <div className="mt-5 px-5 text-[10px] text-muted">
-          3D-Modell: {stadium.model_source === "osm" ? "aus OpenStreetMap-Gebäudedaten" : "vereinfacht (in OSM fehlen Details)"} · Fakten: Wikidata
+          Fakten: Wikidata
           {stadium.website && (
             <>
               {" · "}

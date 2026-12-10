@@ -9,3 +9,11 @@ export const LABEL_TILES = "https://server.arcgisonline.com/ArcGIS/rest/services
 export const GLYPHS = "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf";
 
 export const OPENLIGADB = "https://api.openligadb.de";
+
+// Betreiber für Impressum und Datenschutzerklärung – BITTE AUSFÜLLEN, bevor die App öffentlich wird
+// (Name und ladungsfähige Anschrift sind Pflicht, § 5 DDG; ein Postfach reicht nicht).
+export const OPERATOR = {
+  name: "", // z. B. "Max Mustermann"
+  address: "", // z. B. "Musterstraße 1, 12345 Musterstadt"
+  email: "", // Kontakt-E-Mail
+};

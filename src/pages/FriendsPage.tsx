@@ -8,7 +8,7 @@ import { supabase } from "../lib/supabase";
 import type { FriendRow } from "../lib/types";
 
 export default function FriendsPage() {
-  const { profile, catalog } = useStore();
+  const { profile, catalog, friendPlans } = useStore();
   const [params, setParams] = useSearchParams();
   const [rows, setRows] = useState<FriendRow[] | null>(null);
   const [code, setCode] = useState(params.get("code") || "");
@@ -70,6 +70,17 @@ export default function FriendsPage() {
         <h1 className="flex-1 text-2xl font-extrabold">Freunde</h1>
         <ProfileButton />
       </header>
+
+      {friendPlans.length > 0 && (
+        <Link to="/spiele?tab=geplant" className="card flex items-center gap-3 border-accent/40 px-4 py-3">
+          <Icon name="calendar" className="h-5 w-5 text-accent" />
+          <span className="flex-1 text-sm">
+            <b>{new Set(friendPlans.map((p) => p.user_id)).size === 1 ? "Ein Freund plant" : `${new Set(friendPlans.map((p) => p.user_id)).size} Freunde planen`}</b>{" "}
+            {friendPlans.length === 1 ? "ein Spiel" : `${friendPlans.length} Spiele`} – schließ dich an
+          </span>
+          <Icon name="chevron" className="h-4 w-4 text-muted" />
+        </Link>
+      )}
 
       <section className="card p-4">
         <div className="label">Dein Freundes-Code</div>

@@ -8,11 +8,12 @@ import { useStore, visitCounts } from "../lib/store";
 import { supabase } from "../lib/supabase";
 import type { Visit } from "../lib/types";
 import { Avatar } from "./FriendsPage";
+import { PlanButton, PlanCard } from "../components/PlanButton";
 
 export default function FriendPage() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { catalog, visits: mine } = useStore();
+  const { catalog, visits: mine, friendPlans } = useStore();
   const [name, setName] = useState<string | null>(null);
   const [visits, setVisits] = useState<Visit[] | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
@@ -72,12 +73,28 @@ export default function FriendPage() {
       </header>
       {tab === "karte" ? (
         <div className="relative flex-1">
-          <StadiumMap stadiums={catalog.stadiums} clubsByStadium={catalog.clubsByStadium} visited={counts} selectedId={selected} onSelect={setSelected} />
+          <StadiumMap stadiums={catalog.stadiums} clubsByStadium={catalog.clubsByStadium} tiers={catalog.stadiumTier} visited={counts} selectedId={selected} onSelect={setSelected} />
           {sel && <StadiumSheet stadium={sel} onClose={() => setSelected(null)} visitsOverride={visits} />}
         </div>
       ) : (
         <div className="flex-1 overflow-y-auto">
           <div className="mx-auto max-w-xl space-y-6 px-4 py-4">
+            {friendPlans.some((p) => p.user_id === id) && (
+              <section>
+                <h2 className="label">Fährt demnächst zu</h2>
+                <ul className="space-y-2">
+                  {friendPlans
+                    .filter((p) => p.user_id === id)
+                    .map((p) => (
+                      <li key={p.id}>
+                        <PlanCard plan={p}>
+                          <PlanButton item={p} />
+                        </PlanCard>
+                      </li>
+                    ))}
+                </ul>
+              </section>
+            )}
             <StatsRow visits={visits} total={catalog.stadiums.length} />
             {visits.length ? <VisitList visits={visits} /> : <p className="text-sm text-muted">{name} hat noch keine Spiele eingetragen.</p>}
           </div>

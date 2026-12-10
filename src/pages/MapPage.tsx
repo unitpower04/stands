@@ -7,12 +7,16 @@ import StadiumSheet from "../components/StadiumSheet";
 import { useStore, visitCounts } from "../lib/store";
 
 export default function MapPage() {
-  const { catalog, catalogError, visits, favorites, visitsLoaded } = useStore();
+  const { catalog, catalogError, visits, favorites, visitsLoaded, plans } = useStore();
   const [params, setParams] = useSearchParams();
   const selectedId = params.get("stadion");
   const [searchOpen, setSearchOpen] = useState(false);
   const [q, setQ] = useState("");
   const visited = useMemo(() => visitCounts(visits), [visits]);
+  const planned = useMemo(() => {
+    const today = new Date().toISOString().slice(0, 10);
+    return new Set(plans.filter((p) => p.match_date >= today && p.stadium_id).map((p) => p.stadium_id!));
+  }, [plans]);
 
   if (catalogError) return <p className="p-6 text-danger">Daten konnten nicht geladen werden: {catalogError}</p>;
   if (!catalog) return <Splash />;
@@ -32,7 +36,15 @@ export default function MapPage() {
 
   return (
     <>
-      <StadiumMap stadiums={catalog.stadiums} clubsByStadium={catalog.clubsByStadium} visited={visited} selectedId={selectedId} onSelect={select} />
+      <StadiumMap
+        stadiums={catalog.stadiums}
+        clubsByStadium={catalog.clubsByStadium}
+        tiers={catalog.stadiumTier}
+        visited={visited}
+        planned={planned}
+        selectedId={selectedId}
+        onSelect={select}
+      />
 
       {/* Kopfzeile */}
       <div className="safe-top pointer-events-none absolute inset-x-0 top-0 z-10 p-3">
@@ -78,13 +90,23 @@ export default function MapPage() {
         )}
 
         {!selected && !searchOpen && visitsLoaded && favorites.length === 0 && (
-          <Link to="/profil" className="pointer-events-auto mt-2 flex max-w-md items-center gap-3 rounded-2xl border border-accent/40 bg-bg/85 px-4 py-3 text-sm shadow-xl backdrop-blur">
+          <Link to="/einstellungen/vereine" className="pointer-events-auto mt-2 flex max-w-md items-center gap-3 rounded-2xl border border-accent/40 bg-bg/85 px-4 py-3 text-sm shadow-xl backdrop-blur">
             <Icon name="star" className="h-5 w-5 text-accent" />
             <span className="flex-1">Wähle deine Lieblingsvereine – dann findest du deine Spiele schneller.</span>
             <Icon name="chevron" className="h-4 w-4 text-muted" />
           </Link>
         )}
       </div>
+
+      {!selected && !searchOpen && (
+        <Link
+          to="/finden"
+          className="absolute right-3 bottom-10 z-10 flex items-center gap-2 rounded-full border border-line bg-bg/90 px-4 py-2.5 text-sm font-semibold shadow-xl backdrop-blur hover:border-accent"
+        >
+          <Icon name="radar" className="h-4 w-4 text-accent" />
+          Spiele finden
+        </Link>
+      )}
 
       {selected && <StadiumSheet stadium={selected} onClose={() => select(null)} />}
     </>

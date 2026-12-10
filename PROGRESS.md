@@ -28,10 +28,19 @@
 - Eigener Statistik-Tab: Ergebnisse, Zeit (Jahr/Wochentag/Monat), Rekorde & Serien, Wege/Extrempunkte, Ligen komplett, Bilanz der Lieblingsvereine, Tops.
 - Weserstadion und BayArena als runde Schüsseln mit richtiger Dachform; Weserstadion mit Flutlichtmasten.
 
+## Phase 5 – Planen, Finden, Einstellungen (10.12.2026) ✅
+- Karte ohne 3D: Punkte nach Liga (Bundesliga groß … Regionalliga klein, erst beim Reinzoomen), geplante Stadien mit grünem Ring.
+- Kommende Spiele: „Hinfahren“ beim Eintragen, im Stadion-Sheet und in der Suche; Spiele-Tab „Besucht | Geplant“ mit Notiz für Freunde,
+  „Freunde unterwegs“ + „Ich auch“, nach dem Spiel „Warst du da?“ → Besuch mit Ergebnis.
+- Spiele finden: Standort/Adresse, Zeitraum, Umkreis; Sortierung nach Liga (Standard), Entfernung oder Datum.
+- Einstellungen: Profil, Lieblingsvereine, Privatsphäre (Spiele/Pläne für Freunde), App (Umkreis, Zeitraum, Sortierung), Konto (Passwort, Export, Löschen),
+  Datenschutz, Impressum (Betreiberangaben fehlen noch → `src/config.ts`), Datenquellen.
+
 ## Offen / nächste Schritte
 - Feedback zur Optik einholen, dann 2. Bundesliga, 3. Liga, Regionalligen (4.), Oberligen (5.), 6. Liga; danach international.
   - Ab 4. Liga liefert OpenLigaDB kaum Daten → Spiele manuell oder andere Quelle; Stadionliste aus Wikidata/OSM.
-- Weitere Stadien-Designs verfeinern; optional echte Low-Poly-Modelle (glTF) über three.js-Layer.
+- 3D-Modelle ggf. später wieder einblenden (Daten liegen in `stadiums.model`).
+- Internationale Ligen/Europapokal/Nationalteams: API-Football (Edge Function + Cache) oder football-data.org; Kreisliga nur per Nutzer-Eintrag (fussball.de verbietet Scraping).
 - 2. Bundesliga 1990–1992 und 3. Liga/DFB-Pokal vor 2008/2015 fehlen noch (Quelle suchen); Regionalliga-Spielpläne West/Südwest/Bayern.
 - Stadien ohne Koordinaten: elm-stadion, manfred-werner-stadion, sportanlage-bandsbusch, sportzentrum-haarwasen-haiger, xaver-bertsch-sportpark.
 - Beschriftungen der Karte sind englisch (Esri); ggf. eigene deutsche Labels.

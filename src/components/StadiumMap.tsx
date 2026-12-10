@@ -1,107 +1,72 @@
 import { Map as MLMap, NavigationControl, setWorkerUrl, type ExpressionSpecification, type GeoJSONSource, type MapLayerMouseEvent, type StyleSpecification } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
-import type { Feature, FeatureCollection, Geometry, Point } from "geojson";
+import type { FeatureCollection, Point } from "geojson";
 import { useEffect, useRef } from "react";
 import { GLYPHS, LABEL_TILES, SAT_TILES } from "../config";
 import type { Club, Stadium } from "../lib/types";
 
 setWorkerUrl(workerUrl);
 
-// Farben für noch nicht besuchte Stadien (Grautöne wie ein unbemaltes Modell)
-type Palette = Record<string, string>;
-const GREY: Palette = {
-  stand: "#9ea5ad",
-  roof: "#dfe3e7",
-  facade: "#7f868e",
-  pitch: "#4d545b",
-  pitch2: "#575e65",
-  tower: "#bfc5cb",
-  pylon: "#c9ced3",
-  cube: "#3a4047",
-  bank: "#6e757c",
-  mast: "#8d949c",
-  lamp: "#e9ecef",
-};
+// Hinweis: Die stilisierten 3D-Modelle (scripts/lib/designer.mjs, Spalte stadiums.model) sind vorerst ausgeblendet –
+// die Karte zeigt Punkte, deren Größe sich nach der Liga richtet.
+
 const DE_BOUNDS: [[number, number], [number, number]] = [
   [5.6, 47.2],
   [15.2, 55.1],
 ];
+const UNVISITED = "#8b929b";
 
 export interface StadiumMapProps {
   stadiums: Stadium[];
   clubsByStadium: Map<string, Club[]>;
+  /** Liga-Ebene je Stadion (1 = Bundesliga) – bestimmt die Punktgröße */
+  tiers: Map<string, number>;
   visited: Map<string, number>;
+  /** Stadien, zu denen ein Spiel geplant ist (Ring in Akzentfarbe) */
+  planned?: Set<string>;
   selectedId?: string | null;
   onSelect?: (id: string | null) => void;
   className?: string;
 }
 
-function lighten(hex: string, amt: number) {
-  const m = hex.replace("#", "");
-  const c = [0, 2, 4].map((i) => parseInt(m.slice(i, i + 2), 16));
-  const l = c.map((v) => Math.round(v + (255 - v) * amt));
-  return `#${l.map((v) => v.toString(16).padStart(2, "0")).join("")}`;
-}
-
-function darken(hex: string, amt: number) {
-  const m = hex.replace("#", "");
-  const c = [0, 2, 4].map((i) => Math.round(parseInt(m.slice(i, i + 2), 16) * (1 - amt)));
-  return `#${c.map((v) => v.toString(16).padStart(2, "0")).join("")}`;
-}
-
-// Besucht: Ränge + Fassade in Vereinsfarbe, weißes Dach, grüner Rasen – wie ein bemaltes Modell
-function colorsFor(clubs: Club[] | undefined): Palette {
+/** Vereinsfarbe für besuchte Stadien (bei sehr dunkler Primärfarbe die Zweitfarbe) */
+export function clubColor(clubs: Club[] | undefined) {
   const c = clubs?.[0];
   const primary = c?.color_primary || "#c6f432";
   const secondary = c?.color_secondary || "#ffffff";
-  const dark = primary.toLowerCase() === "#1a1a1a";
-  const accent = dark && secondary.toLowerCase() !== "#ffffff" ? secondary : primary;
-  return {
-    stand: dark ? "#3a3f45" : darken(primary, 0.15),
-    roof: "#f3f4f6",
-    facade: accent,
-    pitch: "#3f9a3c",
-    pitch2: "#4aa847",
-    tower: "#e8e9eb",
-    pylon: lighten(accent, 0.1),
-    cube: "#20252b",
-    bank: "#5d8a3e",
-    mast: "#b9bec4",
-    lamp: "#fffbe6",
-  };
+  const dark = ["#1a1a1a", "#000000", "#111111"].includes(primary.toLowerCase());
+  return dark && secondary.toLowerCase() !== "#ffffff" ? secondary : primary;
 }
 
-function modelData(stadiums: Stadium[], clubsByStadium: Map<string, Club[]>, visited: Map<string, number>): FeatureCollection {
-  const features: Feature[] = [];
-  for (const s of stadiums) {
-    if (!s.model) continue;
-    const isVisited = (visited.get(s.id) || 0) > 0;
-    const col = isVisited ? colorsFor(clubsByStadium.get(s.id)) : GREY;
-    for (const f of s.model.features) {
-      features.push({
-        type: "Feature",
-        geometry: f.geometry as Geometry,
-        properties: { sid: s.id, k: f.properties.k, h: f.properties.h, b: f.properties.b, color: col[f.properties.k] || col.stand },
-      });
-    }
-  }
-  return { type: "FeatureCollection", features };
-}
+type DataProps = Pick<StadiumMapProps, "stadiums" | "clubsByStadium" | "tiers" | "visited" | "planned">;
 
-function pointData(stadiums: Stadium[], clubsByStadium: Map<string, Club[]>, visited: Map<string, number>): FeatureCollection<Point> {
+function pointData(p: DataProps): FeatureCollection<Point> {
   return {
     type: "FeatureCollection",
-    features: stadiums.map((s) => {
-      const n = visited.get(s.id) || 0;
+    features: p.stadiums.map((s) => {
+      const n = p.visited.get(s.id) || 0;
+      const tier = Math.min(p.tiers.get(s.id) ?? 5, 4);
       return {
         type: "Feature",
         geometry: { type: "Point", coordinates: [s.lng, s.lat] },
-        properties: { sid: s.id, name: s.name, visited: n > 0 ? 1 : 0, count: n, color: n > 0 ? colorsFor(clubsByStadium.get(s.id)).stand : "#8b929b" },
+        properties: {
+          sid: s.id,
+          name: s.name,
+          tier,
+          visited: n > 0 ? 1 : 0,
+          planned: p.planned?.has(s.id) ? 1 : 0,
+          color: n > 0 ? clubColor(p.clubsByStadium.get(s.id)) : UNVISITED,
+        },
       };
     }),
   };
 }
+
+/** Wert je Liga-Ebene: Bundesliga, 2. Liga, 3. Liga, Regionalliga */
+const byTier = (t1: number, t2: number, t3: number, t4: number): ExpressionSpecification => ["match", ["get", "tier"], 1, t1, 2, t2, 3, t3, t4];
+/** Sichtbarkeit: Regionalliga erst ab Zoom ~6,5; ganz nah ausblenden, damit das Stadion im Satellitenbild frei ist */
+const fade = (v: number): ExpressionSpecification => ["interpolate", ["linear"], ["zoom"], 5.6, byTier(v, v, v, 0), 6.6, v, 14.5, v, 16, 0];
 
 const STYLE: StyleSpecification = {
   version: 8,
@@ -112,7 +77,7 @@ const STYLE: StyleSpecification = {
       tiles: [SAT_TILES],
       tileSize: 256,
       maxzoom: 19,
-      attribution: "Satellit © Esri, Maxar, Earthstar Geographics · Stadionmodelle © OpenStreetMap-Mitwirkende",
+      attribution: "Satellit © Esri, Maxar, Earthstar Geographics · Stadionlagen © OpenStreetMap-Mitwirkende",
     },
     labels: { type: "raster", tiles: [LABEL_TILES], tileSize: 256, maxzoom: 19 },
   },
@@ -122,17 +87,16 @@ const STYLE: StyleSpecification = {
   ],
 };
 
-export default function StadiumMap({ stadiums, clubsByStadium, visited, selectedId, onSelect, className }: StadiumMapProps) {
+export default function StadiumMap(props: StadiumMapProps) {
+  const { stadiums, clubsByStadium, tiers, visited, planned, selectedId, className } = props;
   const ref = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MLMap | null>(null);
   const readyRef = useRef(false);
-  const onSelectRef = useRef(onSelect);
-  const dataRef = useRef({ stadiums, clubsByStadium, visited });
-  const animRef = useRef<number | null>(null);
+  const propsRef = useRef(props);
   const pendingRef = useRef<(() => void)[]>([]);
-  const whenReady = (fn: () => void) => (readyRef.current ? fn() : pendingRef.current.push(fn));
-  onSelectRef.current = onSelect;
-  dataRef.current = { stadiums, clubsByStadium, visited };
+  useEffect(() => {
+    propsRef.current = props;
+  });
 
   // Karte einmalig anlegen
   useEffect(() => {
@@ -142,87 +106,83 @@ export default function StadiumMap({ stadiums, clubsByStadium, visited, selected
       style: STYLE,
       bounds: DE_BOUNDS,
       fitBoundsOptions: { padding: 24 },
-      maxPitch: 75,
+      maxPitch: 60,
       attributionControl: { compact: true },
     });
     mapRef.current = map;
     map.addControl(new NavigationControl({ visualizePitch: true }), "top-right");
 
     map.on("load", () => {
-      const { stadiums: st, clubsByStadium: cbs, visited: vis } = dataRef.current;
-      map.addSource("models", { type: "geojson", data: modelData(st, cbs, vis) });
-      map.addSource("points", { type: "geojson", data: pointData(st, cbs, vis) });
+      // Quellenhinweis eingeklappt starten (Tipp auf "i" klappt ihn auf)
+      ref.current?.querySelector(".maplibregl-ctrl-attrib")?.classList.remove("maplibregl-compact-show");
+      map.addSource("points", { type: "geojson", data: pointData(propsRef.current) });
 
-      map.addLayer({
-        id: "models",
-        type: "fill-extrusion",
-        source: "models",
-        minzoom: 12,
-        paint: {
-          "fill-extrusion-color": ["get", "color"],
-          "fill-extrusion-height": ["get", "h"],
-          "fill-extrusion-base": ["get", "b"],
-          "fill-extrusion-opacity": ["interpolate", ["linear"], ["zoom"], 12, 0, 13.5, 0.96],
-          "fill-extrusion-vertical-gradient": true,
-        },
-      });
       map.addLayer({
         id: "points-halo",
         type: "circle",
         source: "points",
+        filter: ["==", ["get", "visited"], 1],
         paint: {
-          "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, 9, 10, 15],
+          "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, byTier(13, 9, 7, 0), 7.5, byTier(17, 13, 10, 8), 12, byTier(22, 18, 15, 13)],
           "circle-color": ["get", "color"],
-          "circle-opacity": ["interpolate", ["linear"], ["zoom"], 13, ["*", 0.28, ["get", "visited"]], 15, 0],
-          "circle-blur": 0.6,
+          "circle-opacity": fade(0.3),
+          "circle-blur": 0.7,
         },
       });
       map.addLayer({
         id: "points",
         type: "circle",
         source: "points",
+        layout: { "circle-sort-key": ["-", 5, ["get", "tier"]] },
         paint: {
-          "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, 4.5, 10, 7.5, 14, 9],
+          "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, byTier(7, 4.5, 3, 0), 6, byTier(9, 6, 4.2, 2.5), 7.5, byTier(10, 7.5, 5.5, 4), 11, byTier(12, 10, 8, 6.5), 15, byTier(14, 12, 10.5, 9)],
           "circle-color": ["get", "color"],
-          "circle-stroke-color": ["case", ["==", ["get", "visited"], 1], "#ffffff", "#2a323c"],
-          "circle-stroke-width": 2,
-          "circle-opacity": ["interpolate", ["linear"], ["zoom"], 13.5, 1, 15, 0],
-          "circle-stroke-opacity": ["interpolate", ["linear"], ["zoom"], 13.5, 1, 15, 0],
+          "circle-stroke-color": ["case", ["==", ["get", "visited"], 1], "#ffffff", ["==", ["get", "planned"], 1], "#c6f432", "#2a323c"],
+          "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 5, ["case", ["==", ["get", "planned"], 1], 2.5, 1.2], 9, ["case", ["==", ["get", "planned"], 1], 3, 2]],
+          "circle-opacity": fade(1),
+          "circle-stroke-opacity": fade(1),
         },
       });
-      map.addLayer({
-        id: "points-label",
-        type: "symbol",
-        source: "points",
-        minzoom: 6.5,
-        layout: {
-          "text-field": ["get", "name"],
-          "text-font": ["Noto Sans Bold"],
-          "text-size": ["interpolate", ["linear"], ["zoom"], 6.5, 11, 14, 14],
-          "text-offset": [0, 1.3],
-          "text-anchor": "top",
-          "text-optional": true,
-        },
-        paint: {
-          "text-color": "#ffffff",
-          "text-halo-color": "rgba(0,0,0,0.85)",
-          "text-halo-width": 1.6,
-          "text-opacity": ["interpolate", ["linear"], ["zoom"], 15, 1, 16.5, 0],
-        },
-      });
+      const label = (id: string, tiersIn: number[], minzoom: number) =>
+        map.addLayer({
+          id,
+          type: "symbol",
+          source: "points",
+          minzoom,
+          filter: ["in", ["get", "tier"], ["literal", tiersIn]],
+          layout: {
+            "text-field": ["get", "name"],
+            "text-font": ["Noto Sans Bold"],
+            "text-size": ["interpolate", ["linear"], ["zoom"], minzoom, 11, 14, 14],
+            "text-offset": [0, 1.3],
+            "text-anchor": "top",
+            "text-optional": true,
+            "symbol-sort-key": ["get", "tier"],
+          },
+          paint: { "text-color": "#ffffff", "text-halo-color": "rgba(0,0,0,0.85)", "text-halo-width": 1.6 },
+        });
+      label("labels-top", [1, 2], 6.5);
+      label("labels-low", [3, 4], 9);
 
-      const pick = (e: MapLayerMouseEvent) => {
-        const id = e.features?.[0]?.properties?.sid as string | undefined;
-        if (id) onSelectRef.current?.(id);
-      };
-      for (const l of ["points", "models"]) {
-        map.on("click", l, pick);
-        map.on("mouseenter", l, () => (map.getCanvas().style.cursor = "pointer"));
-        map.on("mouseleave", l, () => (map.getCanvas().style.cursor = ""));
-      }
+      map.on("mouseenter", "points", () => (map.getCanvas().style.cursor = "pointer"));
+      map.on("mouseleave", "points", () => (map.getCanvas().style.cursor = ""));
       map.on("click", (e: MapLayerMouseEvent) => {
-        const hits = map.queryRenderedFeatures(e.point, { layers: ["points", "models"] });
-        if (!hits.length) onSelectRef.current?.(null);
+        // etwas großzügiger als der Punkt selbst (Finger); der nächste Punkt gewinnt
+        const r = 12;
+        const hits = map.queryRenderedFeatures(
+          [
+            [e.point.x - r, e.point.y - r],
+            [e.point.x + r, e.point.y + r],
+          ],
+          { layers: ["points"] },
+        );
+        if (!hits.length) return propsRef.current.onSelect?.(null);
+        const dist = (f: (typeof hits)[number]) => {
+          const p = map.project((f.geometry as Point).coordinates as [number, number]);
+          return Math.hypot(p.x - e.point.x, p.y - e.point.y);
+        };
+        const best = hits.reduce((a, b) => (dist(b) < dist(a) ? b : a));
+        propsRef.current.onSelect?.(best.properties?.sid as string);
       });
       readyRef.current = true;
       const fns = pendingRef.current;
@@ -232,65 +192,38 @@ export default function StadiumMap({ stadiums, clubsByStadium, visited, selected
 
     return () => {
       readyRef.current = false;
-      if (animRef.current) cancelAnimationFrame(animRef.current);
       map.remove();
       mapRef.current = null;
     };
   }, []);
 
-  // Daten aktualisieren (Besuche ändern Farben)
+  // Daten aktualisieren (Besuche/Pläne ändern Farben)
   useEffect(() => {
-    const map = mapRef.current;
-    if (!map) return;
-    const apply = () => {
-      (map.getSource("models") as GeoJSONSource | undefined)?.setData(modelData(stadiums, clubsByStadium, visited));
-      (map.getSource("points") as GeoJSONSource | undefined)?.setData(pointData(stadiums, clubsByStadium, visited));
-    };
-    whenReady(apply);
-  }, [stadiums, clubsByStadium, visited]);
+    const apply = () => (mapRef.current?.getSource("points") as GeoJSONSource | undefined)?.setData(pointData({ stadiums, clubsByStadium, tiers, visited, planned }));
+    if (readyRef.current) apply();
+    else pendingRef.current.push(apply);
+  }, [stadiums, clubsByStadium, tiers, visited, planned]);
 
-  // Auswahl: hinfliegen und das Modell "aufbauen" (wächst aus dem Boden auf das echte Stadion)
+  // Auswahl: zum Stadion fliegen (Satellitenbild von schräg oben)
   useEffect(() => {
-    const map = mapRef.current;
-    if (!map || !selectedId) return;
-    const s = dataRef.current.stadiums.find((x) => x.id === selectedId);
-    if (!s) return;
+    if (!selectedId) return;
     const go = () => {
-      const rise = () => {
-        if (animRef.current) cancelAnimationFrame(animRef.current);
-        const t0 = performance.now();
-        const dur = 1400;
-        const step = (now: number) => {
-          const t = Math.min((now - t0) / dur, 1);
-          const f = 1 - Math.pow(1 - t, 3); // ease-out
-          const sel: ExpressionSpecification = ["==", ["get", "sid"], s.id];
-          map.setPaintProperty("models", "fill-extrusion-height", ["case", sel, ["*", ["get", "h"], f], ["get", "h"]] as ExpressionSpecification);
-          map.setPaintProperty("models", "fill-extrusion-base", ["case", sel, ["*", ["get", "b"], f], ["get", "b"]] as ExpressionSpecification);
-          if (t < 1) animRef.current = requestAnimationFrame(step);
-          else {
-            map.setPaintProperty("models", "fill-extrusion-height", ["get", "h"]);
-            map.setPaintProperty("models", "fill-extrusion-base", ["get", "b"]);
-            animRef.current = null;
-          }
-        };
-        animRef.current = requestAnimationFrame(step);
-      };
+      const map = mapRef.current;
+      const s = propsRef.current.stadiums.find((x) => x.id === selectedId);
+      if (!map || !s) return;
       const mobile = window.innerWidth < 768;
       map.flyTo({
         center: [s.lng, s.lat],
-        zoom: 16.1,
-        pitch: 58,
-        bearing: (s.bearing || 0) - 25,
-        duration: 2600,
+        zoom: 16,
+        pitch: 45,
+        bearing: (s.bearing || 0) - 20,
+        duration: 2400,
         essential: true,
         padding: mobile ? { top: 0, bottom: Math.round(window.innerHeight * 0.45), left: 0, right: 0 } : { top: 0, bottom: 0, left: 420, right: 0 },
       });
-      // Modell vor der Landung flach machen, nach der Landung wachsen lassen
-      map.setPaintProperty("models", "fill-extrusion-height", ["case", ["==", ["get", "sid"], s.id], 0, ["get", "h"]]);
-      map.setPaintProperty("models", "fill-extrusion-base", ["case", ["==", ["get", "sid"], s.id], 0, ["get", "b"]]);
-      map.once("moveend", rise);
     };
-    whenReady(go);
+    if (readyRef.current) go();
+    else pendingRef.current.push(go);
   }, [selectedId]);
 
   return (

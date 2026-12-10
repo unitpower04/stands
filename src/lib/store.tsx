@@ -1,7 +1,7 @@
 import type { Session } from "@supabase/supabase-js";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { supabase } from "./supabase";
-import type { Club, League, Profile, Stadium, Visit } from "./types";
+import type { Club, League, Plan, Profile, Stadium, Visit } from "./types";
 
 export interface Catalog {
   stadiums: Stadium[];
@@ -11,6 +11,9 @@ export interface Catalog {
   clubById: Map<string, Club>;
   clubByOld: Map<number, Club>; // OpenLigaDB-Team-ID -> Verein
   clubsByStadium: Map<string, Club[]>;
+  /** Wichtigkeit je Stadion: Liga-Ebene des höchstklassigen aktuellen Vereins (1 = Bundesliga); nur frühere Stadien: 5 */
+  stadiumTier: Map<string, number>;
+  leagueLevel: Map<string, number>;
 }
 
 interface Store {
@@ -25,12 +28,34 @@ interface Store {
   refreshVisits: () => Promise<void>;
   refreshProfile: () => Promise<void>;
   toggleFavorite: (clubId: string) => Promise<void>;
+  /** eigene geplante Spiele (alle) */
+  plans: Plan[];
+  /** kommende geplante Spiele von Freunden (mit Namen) */
+  friendPlans: Plan[];
+  refreshPlans: () => Promise<void>;
+  settings: Settings;
+  setSettings: (s: Partial<Settings>) => void;
+}
+
+/** Geräte-Einstellungen (localStorage) */
+export interface Settings {
+  radius: number; // km, Standard für "Spiele finden"
+  sort: "liga" | "entfernung" | "datum";
+  days: number; // Standard-Zeitraum in Tagen
+}
+const DEFAULT_SETTINGS: Settings = { radius: 50, sort: "liga", days: 14 };
+function loadSettings(): Settings {
+  try {
+    return { ...DEFAULT_SETTINGS, ...JSON.parse(localStorage.getItem("stands:settings") || "{}") };
+  } catch {
+    return DEFAULT_SETTINGS;
+  }
 }
 
 const Ctx = createContext<Store | null>(null);
 
 const STADIUM_COLS =
-  "id,name,city,country,lat,lng,bearing,capacity,opened,architect,owner,cost_eur,address,website,wikidata,wikipedia_de,commons_category,image,model,model_source,historic";
+  "id,name,city,country,lat,lng,bearing,capacity,opened,architect,owner,cost_eur,address,website,wikidata,wikipedia_de,commons_category,image,historic";
 
 function buildCatalog(stadiums: Stadium[], clubs: Club[], leagues: League[]): Catalog {
   const clubsByStadium = new Map<string, Club[]>();
@@ -44,9 +69,17 @@ function buildCatalog(stadiums: Stadium[], clubs: Club[], leagues: League[]): Ca
       const list = clubsByStadium.get(h.stadium_id) || [];
       if (!list.includes(c)) clubsByStadium.set(h.stadium_id, [...list, c]);
     }
+  const leagueLevel = new Map(leagues.map((l) => [l.id, l.level]));
+  const stadiumTier = new Map<string, number>();
+  for (const st of stadiums) {
+    const lv = clubs.filter((c) => c.stadium_id === st.id).map((c) => leagueLevel.get(c.league_id || "") ?? 5);
+    stadiumTier.set(st.id, lv.length ? Math.min(...lv) : 5);
+  }
   return {
     stadiums,
     clubs,
+    stadiumTier,
+    leagueLevel,
     leagues,
     stadiumById: new Map(stadiums.map((s) => [s.id, s])),
     clubById: new Map(clubs.map((c) => [c.id, c])),
@@ -64,6 +97,16 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [favorites, setFavorites] = useState<string[]>([]);
   const [visits, setVisits] = useState<Visit[]>([]);
   const [visitsLoaded, setVisitsLoaded] = useState(false);
+  const [plans, setPlans] = useState<Plan[]>([]);
+  const [friendPlans, setFriendPlans] = useState<Plan[]>([]);
+  const [settings, setSettingsState] = useState<Settings>(loadSettings);
+  const setSettings = useCallback((patch: Partial<Settings>) => {
+    setSettingsState((old) => {
+      const next = { ...old, ...patch };
+      localStorage.setItem("stands:settings", JSON.stringify(next));
+      return next;
+    });
+  }, []);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
@@ -96,7 +139,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const refreshProfile = useCallback(async () => {
     if (!uid) return;
     const [p, f] = await Promise.all([
-      supabase.from("profiles").select("id,display_name,friend_code").eq("id", uid).single(),
+      supabase.from("profiles").select("id,display_name,friend_code,share_visits,share_plans").eq("id", uid).single(),
       supabase.from("favorite_clubs").select("club_id").eq("user_id", uid),
     ]);
     if (p.data) setProfile(p.data as Profile);
@@ -110,8 +153,21 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     setVisitsLoaded(true);
   }, [uid]);
 
+  const refreshPlans = useCallback(async () => {
+    if (!uid) return;
+    const today = new Date().toISOString().slice(0, 10);
+    const [mine, friends] = await Promise.all([
+      supabase.from("plans").select("*").eq("user_id", uid).order("match_date"),
+      supabase.from("plans").select("*, profiles(display_name)").neq("user_id", uid).gte("match_date", today).order("match_date").limit(300),
+    ]);
+    setPlans((mine.data as Plan[]) || []);
+    setFriendPlans((friends.data as Plan[]) || []);
+  }, [uid]);
+
   useEffect(() => {
     if (!uid) {
+      setPlans([]);
+      setFriendPlans([]);
       setProfile(null);
       setFavorites([]);
       setVisits([]);
@@ -120,7 +176,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     }
     refreshProfile();
     refreshVisits();
-  }, [uid, refreshProfile, refreshVisits]);
+    refreshPlans();
+  }, [uid, refreshProfile, refreshVisits, refreshPlans]);
 
   const toggleFavorite = useCallback(
     async (clubId: string) => {
@@ -137,8 +194,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   );
 
   const value = useMemo<Store>(
-    () => ({ session, authReady, catalog, catalogError, profile, favorites, visits, visitsLoaded, refreshVisits, refreshProfile, toggleFavorite }),
-    [session, authReady, catalog, catalogError, profile, favorites, visits, visitsLoaded, refreshVisits, refreshProfile, toggleFavorite],
+    () => ({ session, authReady, catalog, catalogError, profile, favorites, visits, visitsLoaded, refreshVisits, refreshProfile, toggleFavorite, plans, friendPlans, refreshPlans, settings, setSettings }),
+    [session, authReady, catalog, catalogError, profile, favorites, visits, visitsLoaded, refreshVisits, refreshProfile, toggleFavorite, plans, friendPlans, refreshPlans, settings, setSettings],
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

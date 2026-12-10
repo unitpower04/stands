@@ -1,7 +1,3 @@
-import type { FeatureCollection, Geometry } from "geojson";
-
-export type ModelProps = { k: "stand" | "roof" | "pitch"; h: number; b: number };
-
 export interface Stadium {
   id: string;
   name: string;
@@ -21,8 +17,6 @@ export interface Stadium {
   wikipedia_de: string | null;
   commons_category: string | null;
   image: string | null;
-  model: FeatureCollection<Geometry, ModelProps> | null;
-  model_source: string | null;
   historic?: boolean;
 }
 
@@ -75,6 +69,30 @@ export interface Profile {
   id: string;
   display_name: string;
   friend_code: string;
+  share_visits: boolean;
+  share_plans: boolean;
+}
+
+/** Geplantes Spiel ("Ich fahre hin") */
+export interface Plan {
+  id: string;
+  user_id: string;
+  external_id: string;
+  league: string | null;
+  stadium_id: string | null;
+  match_date: string;
+  kickoff: string | null;
+  home_name: string;
+  away_name: string;
+  home_club_id: string | null;
+  away_club_id: string | null;
+  competition: string | null;
+  season: number | null;
+  round: string | null;
+  note: string | null;
+  created_at: string;
+  /** nur bei Plänen von Freunden */
+  profiles?: { display_name: string } | null;
 }
 
 export interface FriendRow {

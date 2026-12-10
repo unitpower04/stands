@@ -6,13 +6,15 @@ Satellitenkarte mit 3D-Modellen aller Stadien: **grau** = noch nicht besucht, **
 Stand: Grundlage mit der **1. Bundesliga 2026/27** (18 Stadien). Aufgebaut für weitere Ligen (2.–6. Liga, international).
 
 ## Funktionen
-- **Karte**: Satellitenbild (Esri World Imagery), rund 120 Stadien (1. Bundesliga bis Regionalliga) als stilisierte 3D-Modelle aus OpenStreetMap-Gebäudedaten; Tippen fliegt zum Stadion, das Modell „wächst“ auf das echte Stadion.
+- **Karte**: Satellitenbild (Esri World Imagery), rund 130 Stadien (1. Bundesliga bis Regionalliga) als Punkte – je höher die Liga, desto größer aus OpenStreetMap-Gebäudedaten; Tippen fliegt zum Stadion, das Modell „wächst“ auf das echte Stadion.
 - **Stadion-Infos**: freie Bilder (Wikimedia Commons, mit Urheber/Lizenz), Fakten (Wikidata), Kurztext (Wikipedia), eigene Besuche.
 - **Spiel eintragen**: Saison + Verein wählen (Lieblingsvereine oben), Spiel antippen (Bundesliga ab 1990, 2. Bundesliga ab 1993, 3. Liga ab 2008, DFB-Pokal ab 2015, Regionalliga Nord/Nordost aktuell), Notiz; oder manuell (Pokal, Testspiel, Amateure …).
 - **Meine Spiele**: Kurzstatistik und Liste nach Jahren.
 - **Statistik**: eigener Tab mit Nerd-Statistiken (Ergebnisse, Wochentage, Serien, Strecken, Ligen komplett, Bilanz der Lieblingsvereine …).
+- **Planen**: kommende Spiele mit „Hinfahren“ markieren; Freunde sehen das (inkl. Notiz) und können sich anschließen.
+- **Spiele finden**: Standort oder Adresse, Zeitraum und Umkreis – sortiert nach Liga oder Entfernung.
 - **Freunde**: eigener 6-stelliger Code / Link teilen, Anfragen annehmen, Karte und Spiele von Freunden ansehen, Rangliste nach Stadien.
-- **Profil**: Anzeigename, Lieblingsvereine, Datenquellen.
+- **Einstellungen**: Profil, Lieblingsvereine, Privatsphäre, App, Konto (Export, Löschen), Datenschutz, Impressum.
 
 ## Technik
 - Vite + React 19 + TypeScript + Tailwind 4, MapLibre GL 6 (WebGL, `fill-extrusion` für 3D)
