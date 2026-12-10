@@ -77,7 +77,9 @@ function Planned() {
   const { plans, friendPlans, refreshPlans, refreshVisits } = useStore();
   const today = new Date().toISOString().slice(0, 10);
   const mine = plans.filter((p) => p.match_date >= today);
-  const past = plans.filter((p) => p.match_date < today).reverse();
+  const { visits } = useStore();
+  const loggedExt = new Set(visits.map((v) => v.external_id));
+  const past = plans.filter((p) => p.match_date < today && !loggedExt.has(p.external_id)).reverse();
   const myExt = new Set(plans.map((p) => p.external_id));
   const friends = friendPlans.filter((p) => !myExt.has(p.external_id));
 

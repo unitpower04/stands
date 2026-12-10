@@ -30,7 +30,7 @@
 
 ## Phase 5 – Planen, Finden, Einstellungen (10.12.2026) ✅
 - Karte ohne 3D: Punkte nach Liga (Bundesliga groß … Regionalliga klein, erst beim Reinzoomen), geplante Stadien mit grünem Ring.
-- Kommende Spiele: „Hinfahren“ beim Eintragen, im Stadion-Sheet und in der Suche; Spiele-Tab „Besucht | Geplant“ mit Notiz für Freunde,
+- Kommende Spiele: „Vormerken“ beim Eintragen (je Verein oben, vergangene Vormerkungen gestrichelt mit Bestätigen/✕, Zähler am Spiele-Tab), im Stadion-Sheet und in der Suche; Spiele-Tab „Besucht | Geplant“ mit Notiz für Freunde,
   „Freunde unterwegs“ + „Ich auch“, nach dem Spiel „Warst du da?“ → Besuch mit Ergebnis.
 - Spiele finden: Standort/Adresse, Zeitraum, Umkreis; Sortierung nach Liga (Standard), Entfernung oder Datum.
 - Einstellungen: Profil, Lieblingsvereine, Privatsphäre (Spiele/Pläne für Freunde), App (Umkreis, Zeitraum, Sortierung), Konto (Passwort, Export, Löschen),

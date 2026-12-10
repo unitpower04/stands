@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } fro
 import { Link, useNavigate, useSearchParams } from "react-router";
 import { ClubLogo } from "../components/ClubLogo";
 import { Icon } from "../components/Icon";
-import { fmtDate, score } from "../lib/format";
+import { fmtDate, fmtTime, score } from "../lib/format";
 import { COMPS, enrich, loadSeason, type CompCode, type Match } from "../lib/fixtures";
 import { currentSeason, FIRST_SEASON, matchExtId, seasonLabel, teamsOf, type OLMatch, type OLTeam } from "../lib/openligadb";
 import { FriendsGoing, PlanButton, useFriendsGoing } from "../components/PlanButton";
@@ -16,7 +16,8 @@ const extId = matchExtId;
 type Toast = { text: string; stadiumId: string | null; undo?: () => void };
 
 export default function AddVisitPage() {
-  const { catalog, favorites, visits, refreshVisits } = useStore();
+  const { catalog, favorites, visits, refreshVisits, plans, refreshPlans } = useStore();
+  const [showAllUpcoming, setShowAllUpcoming] = useState(false);
   const [params, setParams] = useSearchParams();
   const navigate = useNavigate();
   const [manual, setManual] = useState(false);
@@ -91,6 +92,19 @@ export default function AddVisitPage() {
   const played = teamMatches.filter((m) => !isFuture(m, now));
   const upcoming = teamMatches.filter((m) => isFuture(m, now)).reverse();
   const loggedCount = played.filter(isDone).length;
+  // vorgemerkte Spiele: Plan vorhanden; nach dem Spiel noch zu bestätigen
+  const planByExt = new Map(plans.map((p) => [p.external_id, p]));
+  const plannedCount = upcoming.filter((m) => planByExt.has(extId(m))).length;
+  const today = new Date().toISOString().slice(0, 10);
+  const toConfirm = plans.filter((p) => p.match_date < today && !logged.has(p.external_id));
+
+  async function discardPlan(m: Match) {
+    const p = planByExt.get(extId(m));
+    if (!p) return;
+    await supabase.from("plans").delete().eq("id", p.id);
+    await refreshPlans();
+    showToast({ text: `Vormerkung entfernt: ${m.home.short} – ${m.away.short}`, stadiumId: null });
+  }
 
   // Ein Tipp auf "+" speichert sofort – man bleibt in der Liste
   async function toggle(m: Match, note?: string) {
@@ -108,6 +122,11 @@ export default function AddVisitPage() {
       const { data, error } = await supabase.from("visits").insert(row).select("id").single();
       err = error && error.code !== "23505" ? error.message : null;
       if (!err) {
+        const plan = plans.find((p) => p.external_id === extId(m));
+        if (plan) {
+          await supabase.from("plans").delete().eq("id", plan.id);
+          refreshPlans();
+        }
         const id = data?.id as string | undefined;
         showToast({
           text: stadium ? `Gespeichert · ${stadium.name}` : "Gespeichert",
@@ -149,9 +168,21 @@ export default function AddVisitPage() {
         {team && <ClubLogo name={team.name} url={team.icon} size={34} />}
         <div className="min-w-0 flex-1">
           <h1 className="truncate text-2xl font-extrabold">{team ? team.name : "Spiel eintragen"}</h1>
-          <p className="text-sm text-muted">{team ? `${loggedCount} von ${played.length} Spielen dabei` : "Verein wählen, dann einfach auf + tippen"}</p>
+          <p className="text-sm text-muted">
+            {team ? `${loggedCount} von ${played.length} Spielen dabei${plannedCount ? ` · ${plannedCount} vorgemerkt` : ""}` : "Verein wählen, dann auf + (war da) oder Vormerken (fahre hin) tippen"}
+          </p>
         </div>
       </header>
+
+      {!team && toConfirm.length > 0 && (
+        <Link to="/spiele?tab=geplant" className="card mb-4 flex items-center gap-3 border-accent/50 px-4 py-3">
+          <Icon name="calendar" className="h-5 w-5 text-accent" />
+          <span className="flex-1 text-sm">
+            <b>{toConfirm.length === 1 ? "1 vorgemerktes Spiel" : `${toConfirm.length} vorgemerkte Spiele`}</b> vorbei – warst du da?
+          </span>
+          <Icon name="chevron" className="h-4 w-4 text-muted" />
+        </Link>
+      )}
 
       {/* Saison schnell wechseln – der Verein bleibt ausgewählt */}
       <div className="mb-4 flex items-center gap-2">
@@ -221,13 +252,19 @@ export default function AddVisitPage() {
       {team && matches && (
         <>
           {teamMatches.length === 0 && <p className="text-sm text-muted">Keine Spiele in dieser Saison (Liga nicht bei OpenLigaDB?).</p>}
-          <MatchList matches={played} team={team} done={isDone} busy={busy} onToggle={toggle} onDetail={setDetail} />
           {upcoming.length > 0 && (
-            <details className="mt-5" open={played.length === 0}>
-              <summary className="label cursor-pointer">Kommende Spiele ({upcoming.length}) – planen, wohin du fährst</summary>
-              <MatchList matches={upcoming} team={team} done={isDone} busy={busy} onToggle={toggle} onDetail={setDetail} future />
-            </details>
+            <section className="mb-5">
+              <h2 className="label">Kommende Spiele – vormerken, wenn du hinfährst</h2>
+              <MatchList matches={showAllUpcoming ? upcoming : upcoming.slice(0, 3)} team={team} done={isDone} busy={busy} onToggle={toggle} onDetail={setDetail} future />
+              {upcoming.length > 3 && (
+                <button className="mt-1.5 w-full py-1.5 text-xs font-semibold text-muted hover:text-text" onClick={() => setShowAllUpcoming((v) => !v)}>
+                  {showAllUpcoming ? "Weniger anzeigen" : `Alle ${upcoming.length} kommenden Spiele anzeigen`}
+                </button>
+              )}
+            </section>
           )}
+          {played.length > 0 && upcoming.length > 0 && <h2 className="label">Gespielt</h2>}
+          <MatchList matches={played} team={team} done={isDone} busy={busy} onToggle={toggle} onDetail={setDetail} planned={(m) => planByExt.has(extId(m))} onDiscard={discardPlan} />
         </>
       )}
 
@@ -304,6 +341,8 @@ function MatchList({
   onToggle,
   onDetail,
   future,
+  planned,
+  onDiscard,
 }: {
   matches: Match[];
   team: OLTeam;
@@ -312,6 +351,8 @@ function MatchList({
   onToggle: (m: Match) => void;
   onDetail: (m: Match) => void;
   future?: boolean;
+  planned?: (m: Match) => boolean;
+  onDiscard?: (m: Match) => void;
 }) {
   const { catalog } = useStore();
   const going = useFriendsGoing();
@@ -322,12 +363,13 @@ function MatchList({
         const opp = isHome ? m.away : m.home;
         const done = isDone(m);
         const c = COMPS.find((x) => x.code === m.comp)!;
+        const pending = !future && !done && !!planned?.(m); // vorgemerkt, Spiel vorbei, noch nicht bestätigt
         return (
-          <li key={m.id} className={`card flex items-center gap-3 py-2 pr-2 pl-3 ${done ? "border-accent/50" : ""}`}>
+          <li key={m.id} className={`card flex items-center gap-3 py-2 pr-2 pl-3 ${done ? "border-accent/50" : ""} ${pending ? "border-dashed border-accent" : ""}`}>
             <button className="flex min-w-0 flex-1 items-center gap-3 text-left" onClick={() => onDetail(m)} disabled={future}>
               <div className="w-12 shrink-0 text-center">
                 <div className="text-xs font-semibold">{fmtDate(m.date, { day: "2-digit", month: "2-digit" })}</div>
-                <div className="truncate text-[10px] text-muted">{m.comp === "dfb" ? "Pokal" : m.round.replace(". Spieltag", ". ST")}</div>
+                <div className="truncate text-[10px] text-muted">{future ? (fmtTime(m.date) ?? "offen") : m.comp === "dfb" ? "Pokal" : m.round.replace(". Spieltag", ". ST")}</div>
               </div>
               <ClubLogo name={opp.name} url={opp.icon} size={26} />
               <div className="min-w-0 flex-1">
@@ -337,22 +379,27 @@ function MatchList({
                 <div className="text-xs text-muted">
                   {isHome ? "Heim" : "Auswärts"} · {c.short}
                 </div>
-                <FriendsGoing plans={going(extId(m))} />
+                {pending ? <div className="text-xs font-semibold text-accent">Vorgemerkt – warst du da?</div> : <FriendsGoing plans={going(extId(m))} />}
               </div>
-              <span className="text-base font-extrabold tabular-nums">{future ? "–:–" : score(m.homeGoals, m.awayGoals)}</span>
+              {!future && <span className="text-base font-extrabold tabular-nums">{score(m.homeGoals, m.awayGoals)}</span>}
             </button>
-            {future && catalog && <PlanButton item={enrich(m, catalog)} compact />}
+            {future && catalog && <PlanButton item={enrich(m, catalog)} />}
+            {pending && onDiscard && (
+              <button onClick={() => onDiscard(m)} aria-label="War nicht da" className="p-1 text-muted hover:text-danger">
+                <Icon name="close" className="h-4 w-4" />
+              </button>
+            )}
             {!future && (
               <button
                 onClick={() => onToggle(m)}
                 disabled={busy.has(m.id)}
-                aria-label={done ? "Eintrag entfernen" : "Ich war dabei"}
+                aria-label={done ? "Eintrag entfernen" : pending ? "Ich war da – bestätigen" : "Ich war dabei"}
                 aria-pressed={done}
                 className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition active:scale-90 disabled:opacity-50 ${
-                  done ? "bg-accent text-black" : "border border-line bg-panel-2 text-white hover:border-accent"
+                  done ? "bg-accent text-black" : pending ? "border-2 border-accent bg-accent/15 text-accent" : "border border-line bg-panel-2 text-white hover:border-accent"
                 }`}
               >
-                <Icon name={done ? "check" : "plus"} className="h-5 w-5" />
+                <Icon name={done || pending ? "check" : "plus"} className="h-5 w-5" />
               </button>
             )}
           </li>

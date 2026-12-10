@@ -58,13 +58,13 @@ export function PlanButton({ item, compact }: { item: Fixture | Plan; compact?: 
       }}
       disabled={busy === ext}
       aria-pressed={on}
-      aria-label={on ? "Nicht mehr hinfahren" : "Ich fahre hin"}
+      aria-label={on ? "Vormerkung entfernen" : "Vormerken"}
       className={`flex shrink-0 items-center justify-center gap-1.5 rounded-full text-xs font-semibold transition active:scale-95 disabled:opacity-50 ${
         compact ? "h-10 w-10" : "h-9 px-3"
       } ${on ? "bg-accent text-black" : "border border-line bg-panel-2 text-text hover:border-accent"}`}
     >
       <Icon name={on ? "check" : "calendar"} className="h-4 w-4" />
-      {!compact && (on ? "Dabei" : "Hinfahren")}
+      {!compact && (on ? "Geplant" : "Vormerken")}
     </button>
   );
 }
