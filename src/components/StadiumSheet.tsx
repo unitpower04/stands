@@ -7,6 +7,7 @@ import { nearbyImages, stadiumImages, wikiSummary, type CommonsImage, type WikiS
 import { ClubLogo } from "./ClubLogo";
 import { NextGames } from "./NextGames";
 import { CommunityMatches, GroundStatsBox } from "./GroundCommunity";
+import { ClubSheet, GroundSuggest } from "./ClubSheet";
 import { useAttendance } from "../lib/community";
 import { Icon } from "./Icon";
 
@@ -21,6 +22,8 @@ export default function StadiumSheet({ stadium, onClose, visitsOverride, matchEx
   const [nearby, setNearby] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const [lightbox, setLightbox] = useState<CommonsImage | null>(null);
+  const [clubOpen, setClubOpen] = useState<string | null>(null);
+  const [fixGround, setFixGround] = useState(false);
 
   useEffect(() => {
     let alive = true;
@@ -78,10 +81,10 @@ export default function StadiumSheet({ stadium, onClose, visitsOverride, matchEx
             <h2 className="text-xl leading-tight font-extrabold">{stadium.name}</h2>
             <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
               {clubs.map((c) => (
-                <span key={c.id} className="inline-flex items-center gap-1.5">
+                <button key={c.id} onClick={() => setClubOpen(c.id)} className="inline-flex items-center gap-1.5 hover:text-text">
                   <ClubLogo name={c.name} url={c.logo_url} color={c.color_primary} size={18} />
-                  {c.name}
-                </span>
+                  <span className="underline decoration-line underline-offset-2">{c.name}</span>
+                </button>
               ))}
             </div>
           </div>
@@ -107,6 +110,12 @@ export default function StadiumSheet({ stadium, onClose, visitsOverride, matchEx
               <Icon name="plus" className="h-4 w-4" /> Spiel {amateur ? "auf diesem Platz" : "in diesem Stadion"} eintragen
             </Link>
           )}
+          {!visitsOverride && (stadium.source === "osm" || stadium.source === "wd" || stadium.source === "user") && !fixGround && (
+            <button className="mt-2 text-xs text-muted underline" onClick={() => setFixGround(true)}>
+              Name oder Lage des Platzes falsch? Korrektur vorschlagen
+            </button>
+          )}
+          {fixGround && <GroundSuggest stadiumId={stadium.id} defaults={{ name: stadium.name, city: stadium.city || "" }} onClose={() => setFixGround(false)} />}
           {stadium.active === false && <p className="mt-2 text-xs text-muted">Dieser Platz ist im aktuellen Verzeichnis nicht mehr enthalten – deine Besuche bleiben erhalten.</p>}
           {!visitsOverride && <GroundStatsBox stadiumId={stadium.id} ext={matchExt} />}
         </div>
@@ -192,6 +201,7 @@ export default function StadiumSheet({ stadium, onClose, visitsOverride, matchEx
         </div>
       </div>
 
+      {clubOpen && <ClubSheet clubId={clubOpen} onClose={() => setClubOpen(null)} />}
       {lightbox && (
         <div className="fixed inset-0 z-50 flex flex-col bg-black/95 p-4" onClick={() => setLightbox(null)}>
           <div className="flex justify-end">

@@ -4,6 +4,8 @@ import { Splash } from "../App";
 import { Icon } from "../components/Icon";
 import StadiumMap from "../components/StadiumMap";
 import StadiumSheet from "../components/StadiumSheet";
+import { ClubSheet } from "../components/ClubSheet";
+import { ClubLogo } from "../components/ClubLogo";
 import { useStore, visitCounts } from "../lib/store";
 
 export default function MapPage() {
@@ -12,6 +14,7 @@ export default function MapPage() {
   const selectedId = params.get("stadion");
   const [searchOpen, setSearchOpen] = useState(false);
   const [q, setQ] = useState("");
+  const [clubOpen, setClubOpen] = useState<string | null>(null);
   const visited = useMemo(() => visitCounts(visits), [visits]);
   // Plätze, die der Monatsabgleich nicht mehr findet, nur zeigen, wenn man dort war
   const shown = useMemo(() => (catalog ? catalog.stadiums.filter((s) => s.active !== false || visited.has(s.id)) : []), [catalog, visited]);
@@ -40,7 +43,14 @@ export default function MapPage() {
       return hay.includes(t);
     })
     .sort((a, b) => (catalog.stadiumTier.get(a.id) ?? 6) - (catalog.stadiumTier.get(b.id) ?? 6))
-    .slice(0, 80);
+    .slice(0, t ? 30 : 80);
+  const clubHits =
+    t.length >= 2
+      ? catalog.clubs
+          .filter((c) => c.active !== false && `${c.name} ${c.city || ""}`.toLowerCase().includes(t))
+          .sort((a, b) => (a.name.toLowerCase().startsWith(t) ? 0 : 1) - (b.name.toLowerCase().startsWith(t) ? 0 : 1))
+          .slice(0, 25)
+      : [];
 
   return (
     <>
@@ -92,7 +102,21 @@ export default function MapPage() {
                   </li>
                 );
               })}
-              {!results.length && <li className="px-4 py-3 text-sm text-muted">Nichts gefunden.</li>}
+              {clubHits.length > 0 && <li className="bg-panel-2/60 px-4 py-1.5 text-[11px] font-semibold tracking-wide text-muted uppercase">Vereine</li>}
+              {clubHits.map((c) => (
+                <li key={c.id}>
+                  <button onClick={() => setClubOpen(c.id)} className="flex w-full items-center gap-3 px-4 py-2.5 text-left hover:bg-panel-2">
+                    <ClubLogo name={c.name} url={c.logo_url} color={c.color_primary} size={24} />
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-sm font-semibold">{c.name}</span>
+                      <span className="block truncate text-xs text-muted">
+                        {[c.city, c.stadium_id ? catalog.stadiumById.get(c.stadium_id)?.name : "Platz unbekannt"].filter(Boolean).join(" · ")}
+                      </span>
+                    </span>
+                  </button>
+                </li>
+              ))}
+              {!results.length && !clubHits.length && <li className="px-4 py-3 text-sm text-muted">Nichts gefunden.</li>}
             </ul>
           </div>
         )}
@@ -116,6 +140,15 @@ export default function MapPage() {
         </Link>
       )}
 
+      {clubOpen && (
+        <ClubSheet
+          clubId={clubOpen}
+          onClose={() => {
+            setClubOpen(null);
+            setSearchOpen(false);
+          }}
+        />
+      )}
       {selected && <StadiumSheet stadium={selected} matchExt={params.get("spiel")} onClose={() => select(null)} />}
     </>
   );

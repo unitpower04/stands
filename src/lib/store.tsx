@@ -100,7 +100,7 @@ interface AmateurRaw {
   clubs: [string, string, string | null, string | null, string | null, string | null, boolean, string][];
 }
 const AMATEUR_KEY = "stands:amateur:v1";
-const AMATEUR_TTL = 3 * 864e5;
+const AMATEUR_TTL = 12 * 36e5; // 12 h – freigegebene Vorschläge erscheinen bald bei allen
 
 function parseAmateur(raw: AmateurRaw): { stadiums: Stadium[]; clubs: Club[] } {
   const stadiums = raw.stadiums.map(
@@ -240,7 +240,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const refreshProfile = useCallback(async () => {
     if (!uid) return;
     const [p, f] = await Promise.all([
-      supabase.from("profiles").select("id,display_name,friend_code,share_visits,share_plans,public_profile").eq("id", uid).single(),
+      supabase.from("profiles").select("id,display_name,friend_code,share_visits,share_plans,public_profile,is_admin").eq("id", uid).single(),
       supabase.from("favorite_clubs").select("club_id").eq("user_id", uid),
     ]);
     if (p.data) setProfile(p.data as Profile);

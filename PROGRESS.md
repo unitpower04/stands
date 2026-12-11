@@ -51,6 +51,12 @@
 - Spiele selbst eintragen, „Ich war auch da“, Vereine/Plätze ergänzen; Besucherzahl je Spiel, Top-Besucher und längste Serie je Stadion (öffentliches Profil).
 - Erfolge: ~140 Abzeichen in 8 Kategorien + Liga komplett, Glückwunsch-Animation mit Konfetti, Seite `/erfolge`.
 
+## Phase 8 – Wappen und Plätze für alle Vereine, Nutzer-Vorschläge (11.12.2026) ✅
+- Vereinskatalog bis in die Kreisligen: alle Fußballvereine aus Wikidata (+3.900) und Sportplatz-Betreiber aus OSM (laufender Abgleich je Bundesland).
+- Heimplätze per Koordinaten verknüpft; Wappen aus Wikipedia und Wikimedia Commons (laufend), sonst Platzhalter-Wappen.
+- Nutzer schlagen Wappen, Heimplatz, Name/Ort und Platzkorrekturen vor; Admin übernimmt unter Einstellungen → Vorschläge.
+- „Selbst eintragen“ als großer Umschalter auf der Eintragen-Seite; Vereinssuche auf der Karte mit Vereinsseite.
+
 ## Offen / nächste Schritte
 - Lizenz von DFB-Medien/FuPa klären (Mails vorbereitet); App-Store-Richtlinie 5.2.2 (Inhalte Dritter) vor Store-Release beachten.
 - Feedback zur Optik einholen, dann 2. Bundesliga, 3. Liga, Regionalligen (4.), Oberligen (5.), 6. Liga; danach international.

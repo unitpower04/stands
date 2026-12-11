@@ -85,6 +85,23 @@ export interface Profile {
   share_plans: boolean;
   /** Name darf in Stadion-Bestenlisten (Top-Besucher, längste Serie) erscheinen */
   public_profile: boolean;
+  /** darf Änderungsvorschläge freigeben */
+  is_admin?: boolean;
+}
+
+/** Änderungsvorschlag eines Nutzers (Wappen, Name/Ort, Heimplatz, Platz) */
+export interface ChangeRequest {
+  id: string;
+  user_id: string;
+  kind: "logo" | "club" | "club_ground" | "ground";
+  club_id: string | null;
+  stadium_id: string | null;
+  payload: { path?: string; name?: string; city?: string; stadium_id?: string; lat?: number; lng?: number };
+  note: string | null;
+  status: "pending" | "approved" | "rejected";
+  created_at: string;
+  reviewed_at: string | null;
+  review_note: string | null;
 }
 
 /** Von Nutzern eingetragenes Spiel (alles ohne Spielplan-Quelle) */

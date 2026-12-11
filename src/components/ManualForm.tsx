@@ -15,6 +15,9 @@ const norm = (s: string) =>
     .replace(/ß/g, "ss")
     .trim();
 
+/** Mannschafts-Zusatz am Vereinsnamen (Reserve, Jugend, Frauen, Alte Herren …) */
+const TEAM_SUFFIX = /\s+(I{2,4}|[2-4]|[2-4]\.\s?Mannschaft|U\s?\d{2}|[A-G]-?(Jugend|Junioren|Juniorinnen)|Frauen|Damen|Juniorinnen|Ü\s?\d{2}|Alte Herren|AH|Reserve|Res\.?)\s*$/i;
+
 /**
  * Spiel selbst eintragen (alles ohne Spielplan-Quelle). Das Spiel wird für alle sichtbar angelegt
  * (community_matches) – andere können "Ich war auch da" sagen. Gibt es das Spiel schon, wird man nur dazugebucht.
@@ -37,8 +40,10 @@ export function ManualForm({ onCancel, initialGround }: { onCancel: () => void; 
     return m;
   }, [catalog]);
   const activeClubs = useMemo(() => (catalog?.clubs || []).filter((c) => c.active !== false), [catalog]);
-  const homeClub = clubByName.get(norm(f.home));
-  const awayClub = clubByName.get(norm(f.away));
+  // "TSV Musterdorf II", "… U19", "… Frauen" → Verein "TSV Musterdorf" (Wappen, Platz)
+  const findClub = (n: string) => clubByName.get(norm(n)) ?? clubByName.get(norm(n.replace(TEAM_SUFFIX, "")));
+  const homeClub = findClub(f.home);
+  const awayClub = findClub(f.away);
   const stadium = ground ? catalog?.stadiumById.get(ground) : undefined;
 
   // Heimverein gewählt → Platz automatisch (inkl. früherer Stadien je nach Datum)
@@ -65,7 +70,7 @@ export function ManualForm({ onCancel, initialGround }: { onCancel: () => void; 
   const mine = new Set(visits.map((v) => v.external_id));
 
   if (!catalog) return null;
-  const unknown = [f.home, f.away].filter((n) => n.trim().length >= 2 && !clubByName.get(norm(n)));
+  const unknown = [f.home, f.away].filter((n) => n.trim().length >= 2 && !findClub(n));
 
   async function join(m: CommunityMatch) {
     setBusy(true);
@@ -87,7 +92,7 @@ export function ManualForm({ onCancel, initialGround }: { onCancel: () => void; 
     try {
       let created = false;
       const idFor = async (name: string, isHome: boolean) => {
-        const c = clubByName.get(norm(name));
+        const c = findClub(name);
         if (c) return c.id;
         if (!newClubs) return null;
         const { data, error } = await supabase.rpc("add_club", { p_name: name.trim(), p_city: stadium?.city ?? null, p_stadium: isHome ? ground : null });
@@ -134,8 +139,9 @@ export function ManualForm({ onCancel, initialGround }: { onCancel: () => void; 
         </button>
         <h1 className="text-2xl font-extrabold">Spiel eintragen</h1>
       </header>
+      <EntryTabs manual onChange={(m) => !m && onCancel()} />
       <p className="text-sm text-muted">
-        Für alles ohne Spielplan: Landesliga bis Kreisklasse, Jugend, Frauen, Testspiele, Länderspiele, Spiele vor 1990. Das Spiel wird für alle sichtbar – wer auch da war, tippt
+        Für alles ohne Spielplan: Landesliga bis Kreisliga C, Jugend, Frauen, Testspiele, Länderspiele, Spiele vor 1990. Das Spiel wird für alle sichtbar – wer auch da war, tippt
         „Ich war auch da“.
       </p>
       <div className="grid grid-cols-[1fr_7rem] gap-2">
@@ -233,8 +239,28 @@ export function ManualForm({ onCancel, initialGround }: { onCancel: () => void; 
   );
 }
 
+/** Umschalter oben auf der Eintragen-Seite: Spielplan (bis Oberliga) oder selbst eintragen (alle Ligen) */
+export function EntryTabs({ manual, onChange }: { manual: boolean; onChange: (manual: boolean) => void }) {
+  const tab = (on: boolean, title: string, sub: string, value: boolean) => (
+    <button
+      type="button"
+      onClick={() => onChange(value)}
+      className={`flex flex-1 flex-col items-start rounded-xl px-3 py-2.5 text-left transition ${on ? "bg-accent text-accent-ink shadow-lg shadow-accent/20" : "text-muted hover:text-text"}`}
+    >
+      <span className="text-sm font-extrabold">{title}</span>
+      <span className={`text-[11px] ${on ? "opacity-80" : ""}`}>{sub}</span>
+    </button>
+  );
+  return (
+    <div className="mb-4 flex gap-1 rounded-2xl border border-line bg-panel-2 p-1">
+      {tab(!manual, "Aus Spielplan", "Bundesliga bis Oberliga", false)}
+      {tab(manual, "Selbst eintragen", "Alle Ligen bis Kreisliga C", true)}
+    </div>
+  );
+}
+
 /** Platz suchen (alle Stadien und Sportplätze) oder neu anlegen */
-function GroundPicker({ value, onChange }: { value: string | null; onChange: (id: string | null) => void }) {
+export function GroundPicker({ value, onChange }: { value: string | null; onChange: (id: string | null) => void }) {
   const { catalog, refreshAmateur } = useStore();
   const [q, setQ] = useState("");
   const [adding, setAdding] = useState(false);

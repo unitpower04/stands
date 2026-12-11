@@ -6,11 +6,13 @@ import { useStore, type Settings } from "../lib/store";
 import { supabase } from "../lib/supabase";
 import { Datenschutz, Impressum, LegalShell, Quellen } from "./LegalPages";
 import { Avatar } from "./FriendsPage";
+import ReviewPage from "./ReviewPage";
 
 const SECTIONS: { id: string; label: string; icon: IconName; group: string }[] = [
   { id: "profil", label: "Profil", icon: "user", group: "Du" },
   { id: "vereine", label: "Lieblingsvereine", icon: "star", group: "Du" },
   { id: "privatsphaere", label: "Privatsphäre", icon: "lock", group: "Du" },
+  { id: "vorschlaege", label: "Vorschläge (Wappen & Plätze)", icon: "star", group: "Du" },
   { id: "app", label: "App", icon: "sliders", group: "Einstellungen" },
   { id: "konto", label: "Konto", icon: "gear", group: "Einstellungen" },
   { id: "datenschutz", label: "Datenschutz", icon: "doc", group: "Rechtliches" },
@@ -21,6 +23,15 @@ const SECTIONS: { id: string; label: string; icon: IconName; group: string }[] =
 export default function SettingsPage() {
   const { section } = useParams();
   const { profile, session, favorites } = useStore();
+  const [pendingCount, setPendingCount] = useState(0);
+  useEffect(() => {
+    if (!profile?.is_admin) return;
+    supabase
+      .from("change_requests")
+      .select("id", { count: "exact", head: true })
+      .eq("status", "pending")
+      .then(({ count }) => setPendingCount(count || 0));
+  }, [profile?.is_admin]);
 
   if (section) {
     switch (section) {
@@ -32,6 +43,8 @@ export default function SettingsPage() {
         return <PrivacySection />;
       case "app":
         return <AppSection />;
+      case "vorschlaege":
+        return <ReviewPage />;
       case "konto":
         return <AccountSection />;
       case "datenschutz":
@@ -49,6 +62,7 @@ export default function SettingsPage() {
   const hint: Record<string, string | undefined> = {
     profil: profile?.display_name,
     vereine: favorites.length ? String(favorites.length) : undefined,
+    vorschlaege: profile?.is_admin ? (pendingCount ? `${pendingCount} offen` : "Admin") : undefined,
     privatsphaere: profile ? (profile.public_profile ? "öffentlich" : profile.share_visits && profile.share_plans ? "Freunde" : "eingeschränkt") : undefined,
   };
 

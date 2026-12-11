@@ -67,7 +67,7 @@ export function Datenschutz({ back }: { back?: string }) {
           <b>Konto:</b> E-Mail-Adresse, Passwort (nur verschlüsselt als Hash), Anzeigename, Freundes-Code.
         </li>
         <li>
-          <b>Deine Inhalte:</b> eingetragene Spiele (inkl. Notizen), geplante Spiele, Lieblingsvereine, Freundschaften.
+          <b>Deine Inhalte:</b> eingetragene Spiele (inkl. Notizen), geplante Spiele, Lieblingsvereine, Freundschaften, Vorschläge für Wappen und Plätze (inkl. hochgeladener Bilder). Übernommene Wappen bleiben auch nach Löschen deines Kontos sichtbar, ohne Bezug zu dir.
         </li>
         <li>
           <b>Technisch:</b> Anmelde-Sitzung, App-Einstellungen und zwischengespeicherte Spielpläne liegen nur lokal auf deinem Gerät (Local Storage). Es gibt keine
@@ -124,6 +124,7 @@ export function Quellen({ back }: { back?: string }) {
         <li>Satellitenbilder: Esri World Imagery (Esri, Maxar, Earthstar Geographics).</li>
         <li>Stadionlagen: OpenStreetMap (© OpenStreetMap-Mitwirkende, ODbL).</li>
         <li>Stadion-Fakten: Wikidata (CC0). Texte: Wikipedia (CC BY-SA). Bilder: Wikimedia Commons (Lizenz und Urheber am Bild). Vereinswappen kleinerer Vereine: Wikidata/Wikimedia Commons bzw. Wikipedia.</li>
+        <li>Vereinswappen kleinerer Vereine von Nutzern: hochgeladen von Nutzern der App, die bestätigen, dass sie das Bild teilen dürfen; Prüfung vor der Übernahme. Rechteinhaber können die Entfernung verlangen (Kontakt im Impressum). Ohne Wappen zeigt die App ein selbst erzeugtes Platzhalter-Wappen.</li>
         <li>Spielpläne und Ergebnisse: OpenLigaDB (Community-Projekt). Alle übrigen Spiele tragen Nutzerinnen und Nutzer selbst ein.</li>
         <li>Verzeichnis der Vereine und Sportplätze: Wikidata (CC0) und OpenStreetMap (© OpenStreetMap-Mitwirkende, Open Database License ODbL 1.0, openstreetmap.org/copyright). Die abgeleitete Datenbank steht ebenfalls unter der ODbL.</li>
         <li>Lage der Amateur-Sportplätze: © OpenStreetMap-Mitwirkende (Nominatim, ODbL).</li>

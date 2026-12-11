@@ -8,7 +8,7 @@ import { currentSeason, FIRST_SEASON, matchExtId, seasonLabel, teamsOf, type OLM
 import { FriendsGoing, PlanButton, useFriendsGoing } from "../components/PlanButton";
 import { clubNum, stadiumIdFor, useStore } from "../lib/store";
 import { supabase } from "../lib/supabase";
-import { ManualForm } from "../components/ManualForm";
+import { EntryTabs, ManualForm } from "../components/ManualForm";
 import type { Club, Stadium } from "../lib/types";
 
 const isFuture = (m: OLMatch, now: number) => new Date(m.utc || m.date).getTime() > now;
@@ -189,6 +189,8 @@ export default function AddVisitPage() {
           </p>
         </div>
       </header>
+
+      {!team && <EntryTabs manual={false} onChange={(m) => m && setManual(true)} />}
 
       {!team && toConfirm.length > 0 && (
         <Link to="/spiele?tab=geplant" className="card mb-4 flex items-center gap-3 border-accent/50 px-4 py-3">
